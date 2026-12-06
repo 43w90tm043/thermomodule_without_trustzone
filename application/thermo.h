@@ -166,8 +166,7 @@ struct channel_config
     float rref_min_ohms = 100.0F;
     float rref_max_ohms = 4'800.0F;
 
-    std::optional<calibration_point> factory_point =
-       calibration_point{-1.201484F, 0.0F};
+    std::optional<calibration_point> factory_point = std::nullopt;
 };
 
 // ============================================================================
@@ -408,7 +407,28 @@ public:
 
         return insert_point({raw_measured_c, reference_c});
     }
+    
+    [[nodiscard]] static pt1000_error
+    set_calibration(std::span<const calibration_point> pts) noexcept
+    {
+        if (pts.size() > MaxCalibrationPoints) { return pt1000_error::table_full; }
+        if (Adc::async_active())               { return pt1000_error::busy; }
 
+        for (const auto& p : pts)
+        {
+            if (!std::isfinite(p.raw_c) || !std::isfinite(p.ref_c))
+            {
+                return pt1000_error::invalid_argument;
+            }
+        }
+
+        cal_count_ = 0;
+        for (const auto& p : pts)
+        {
+            if (const auto e = insert_point(p); e != pt1000_error::ok) { return e; }
+        }
+        return pt1000_error::ok;
+    }
     [[nodiscard]] static pt1000_error clear_calibration() noexcept
     {
         if (Adc::async_active()) { return pt1000_error::busy; }

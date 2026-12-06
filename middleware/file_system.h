@@ -1,48 +1,7 @@
 #pragma once
 
 /// @file file_system.h
-/// @brief norfs: small log-structured, power-fail-safe file system for NOR flash.
-///
-/// Execution model
-///  - Fully asynchronous and non-blocking: every *_start() call only begins an
-///    operation; process() advances it one step each time a hardware transfer
-///    has finished. No call ever waits for hardware.
-///  - Single context: every member function must be called from the same
-///    context (normally the main loop). irq() is the only exception - it is
-///    ISR-safe and merely records that hardware finished (see irq_pending()).
-///  - No heap, no exceptions, no RTTI, no virtual dispatch; the NOR and CRC
-///    back ends are template parameters constrained by concepts.
-///
-/// Contract of the back ends (see AsyncNor / AsyncCrc32)
-///  - start_*() returns false without side effects if it cannot start;
-///    otherwise state() must read `busy` as soon as it returns true, and keep
-///    reading done/error until the next start_*().
-///  - Buffers handed to start_program() / start() must stay valid until the
-///    operation has finished (the file system guarantees this for its own
-///    buffers; the buffer given to write_start() must stay valid until
-///    is_busy() is false).
-///  - start_program() must accept any address/length inside the device and
-///    split page-boundary crossings itself; a record is never programmed
-///    over non-erased bytes.
-///  - mapped(address) is a read-only (memory-mapped / XIP) view of the device.
-///
-/// Power-fail behaviour
-///  - A record becomes visible only after its header (with CRCs) is programmed;
-///    a torn record is ignored on mount, its magic is zeroed, and its block is
-///    retired. A block becomes valid only when its commit word is programmed.
-///  - GC copies the live image into an erased block, commits it, and only then
-///    erases the oldest block, so a cut at any point leaves a complete image.
-///  - One erased block is always kept in reserve for GC; no_space means "run
-///    gc_start() and repeat". Mount reclaims blocks left uncommitted by a cut.
-///
-/// RAM: file table + staging buffers + one MaxDataPerRecord buffer used by GC.
-///
-/// On-flash format (little-endian, version 2)
-///  block  : BlockHeader (32 B) | records...        (header committed last)
-///  record : RecordHeader (40 B) padded to program_size | payload
-///           (whole record padded to program_size)
-///  Block generations and record sequence numbers only ever increase, so
-///  replaying blocks in generation order replays history in order.
+/// @brief 
 
 #include <algorithm>
 #include <array>

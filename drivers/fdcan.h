@@ -7,6 +7,7 @@
 #include <concepts>
 #include <cstddef>
 #include <cstdint>
+#include <cstring>
 #include <optional>
 #include <span>
 #include <type_traits>
@@ -14,6 +15,8 @@
 #include "stm32u3xx.h"
 
 static_assert(__cplusplus >= 202002L, "stm32u3::fdcan requires C++20");
+static_assert(std::endian::native == std::endian::little,
+              "Rx/Tx payload copy relies on little-endian word layout");
 
 namespace stm32u3::fdcan {
 
@@ -30,12 +33,16 @@ template <class E>
 
 namespace detail {
 
-// Volatile-safe read-modify-write helpers (`|=` on volatile is deprecated in C++20).
 inline void set_bits(volatile uint32_t& r, uint32_t m) noexcept   { r = r | m; }
 inline void clear_bits(volatile uint32_t& r, uint32_t m) noexcept { r = r & ~m; }
 inline void modify(volatile uint32_t& r, uint32_t clear, uint32_t set) noexcept
 {
     r = (r & ~clear) | set;
+}
+
+inline void bump(std::atomic<uint32_t>& c) noexcept
+{
+    c.store(c.load(std::memory_order_relaxed) + 1U, std::memory_order_relaxed);
 }
 
 } // namespace detail
@@ -165,7 +172,6 @@ inline constexpr uint32_t      max_extended_id = 0x1FFFFFFFUL;
 inline constexpr std::array<uint8_t, 16> dlc_to_length{
     0, 1, 2, 3, 4, 5, 6, 7, 8, 12, 16, 20, 24, 32, 48, 64};
 
-// Valid CAN FD payload length -> DLC. nullopt for illegal lengths.
 [[nodiscard]] constexpr std::optional<uint8_t>
 dlc_from_length(std::size_t length) noexcept
 {
@@ -185,7 +191,7 @@ enum class ErrorStateIndicator : uint8_t { Active = 0, Passive = 1 };
 struct Frame
 {
     uint32_t id = 0; // 29-bit extended identifier
-    std::array<uint8_t, max_payload> data{};
+    alignas(4) std::array<uint8_t, max_payload> data{};
     uint8_t length = 0; // 0..8, 12, 16, 20, 24, 32, 48, 64
 
     BitRateSwitch       brs = BitRateSwitch::On;
@@ -238,9 +244,6 @@ enum class Mode : uint8_t
 // ============================================================================
 // Filters (extended)
 // ============================================================================
-// EFT: 00 range | 01 dual | 10 filter+mask | 11 range without EIDM
-// EFEC: 000 off | 001 FIFO0 | 010 FIFO1 | 011 reject | 100 high prio
-//       101 high prio + FIFO0 | 110 high prio + FIFO1
 
 enum class FilterType : uint32_t
 {
@@ -424,12 +427,29 @@ struct Config
 // Lock-free SPSC queue (producer: ISR, consumer: thread)
 // ============================================================================
 
+// Producer (ISR) and consumer (thread) run on the same core. Then only
+// compiler ordering is needed and relaxed accesses + signal fences compile
+// to plain LDR/STR (no DMB / LDA / STL). Set to false on a multi-core part.
+inline constexpr bool single_core = true;
+
 template <class T, std::size_t N>
     requires(std::has_single_bit(N) && std::is_trivially_copyable_v<T>)
 class SpscQueue
 {
     static_assert(std::atomic<uint32_t>::is_always_lock_free);
     static constexpr uint32_t mask_ = static_cast<uint32_t>(N - 1);
+
+    static void fence(std::memory_order o) noexcept
+    {
+        if constexpr (single_core)
+        {
+            std::atomic_signal_fence(o);
+        }
+        else
+        {
+            std::atomic_thread_fence(o);
+        }
+    }
 
 public:
     // Producer side. `fill` writes directly into the slot (no extra copy).
@@ -438,15 +458,17 @@ public:
     bool try_produce(F&& fill) noexcept
     {
         const uint32_t h = head_.load(std::memory_order_relaxed);
-        const uint32_t t = tail_.load(std::memory_order_acquire);
+        const uint32_t t = tail_.load(std::memory_order_relaxed);
 
         if (h - t == N)
         {
             return false;
         }
 
+        fence(std::memory_order_acquire); // slot is free before we write it
         fill(buf_[h & mask_]);
-        head_.store(h + 1U, std::memory_order_release);
+        fence(std::memory_order_release); // slot is complete before publishing
+        head_.store(h + 1U, std::memory_order_relaxed);
         return true;
     }
 
@@ -454,22 +476,24 @@ public:
     [[nodiscard]] std::optional<T> try_pop() noexcept
     {
         const uint32_t t = tail_.load(std::memory_order_relaxed);
-        const uint32_t h = head_.load(std::memory_order_acquire);
+        const uint32_t h = head_.load(std::memory_order_relaxed);
 
         if (t == h)
         {
             return std::nullopt;
         }
 
+        fence(std::memory_order_acquire);
         T out = buf_[t & mask_];
-        tail_.store(t + 1U, std::memory_order_release);
+        fence(std::memory_order_release);
+        tail_.store(t + 1U, std::memory_order_relaxed);
         return out;
     }
 
     [[nodiscard]] bool empty() const noexcept
     {
-        return head_.load(std::memory_order_acquire) ==
-               tail_.load(std::memory_order_acquire);
+        return head_.load(std::memory_order_relaxed) ==
+               tail_.load(std::memory_order_relaxed);
     }
 
 private:
@@ -649,6 +673,7 @@ public:
     }
 
     // Returns and clears accumulated bus/controller events.
+    // Must be an atomic RMW: the ISR may fire between load and store.
     [[nodiscard]] static BusEvent take_events() noexcept
     {
         return static_cast<BusEvent>(
@@ -735,19 +760,17 @@ public:
     {
         auto& r = regs();
         const uint32_t ir = r.IR;
-
-        // Clear first, drain afterwards: a frame arriving in-between
-        // re-raises the interrupt instead of being lost.
         r.IR = ir & irq_clear_mask;
 
-        const uint32_t ev = ir & event_mask;
-        if (ev != 0U)
+        if (const uint32_t ev = ir & event_mask; ev != 0U)
         {
-            events_.fetch_or(ev, std::memory_order_relaxed);
+            events_.store(events_.load(std::memory_order_relaxed) | ev,
+                          std::memory_order_relaxed);
         }
 
-        drain<0>();
-        drain<1>();
+        // Touch a FIFO only if it raised something.
+        if ((ir & rx0_mask) != 0U) { drain<0>(); }
+        if ((ir & rx1_mask) != 0U) { drain<1>(); }
     }
 
 private:
@@ -758,6 +781,11 @@ private:
         FDCAN_IR_RF0F | FDCAN_IR_RF0L | FDCAN_IR_RF1F | FDCAN_IR_RF1L |
         FDCAN_IR_BO   | FDCAN_IR_EP   | FDCAN_IR_EW    |
         FDCAN_IR_MRAF | FDCAN_IR_PEA  | FDCAN_IR_PED;
+
+    static constexpr uint32_t rx0_mask =
+        FDCAN_IR_RF0N | FDCAN_IR_RF0F | FDCAN_IR_RF0L;
+    static constexpr uint32_t rx1_mask =
+        FDCAN_IR_RF1N | FDCAN_IR_RF1F | FDCAN_IR_RF1L;
 
     static constexpr uint32_t irq_clear_mask =
         event_mask | FDCAN_IR_RF0N | FDCAN_IR_RF1N;
@@ -865,37 +893,43 @@ private:
     // ------------------------------------------------------------------
     // Rx decoding / draining
     // ------------------------------------------------------------------
+
+    // Copies whole 32-bit words straight from message RAM into the frame.
+    // Message RAM is little-endian, so the byte order matches memory order.
+    // Bytes of `f.data` at index >= f.length are left untouched.
     static void decode(const hw::RxElement& e,
                        uint32_t r0,
                        uint32_t r1,
                        Frame& f) noexcept
     {
-        const auto dlc = static_cast<uint8_t>(
-            (r1 & hw::elem::DLC) >> hw::elem::DLC_POS);
+        const std::size_t dlc =
+            (r1 & hw::elem::DLC) >> hw::elem::DLC_POS; // 0..15 by mask
+        const std::size_t len = dlc_to_length[dlc];
 
         f.id  = r0 & hw::elem::ID;
         f.esi = (r0 & hw::elem::ESI) ? ErrorStateIndicator::Passive
                                      : ErrorStateIndicator::Active;
         f.brs = (r1 & hw::elem::BRS) ? BitRateSwitch::On
                                      : BitRateSwitch::Off;
-        f.length    = dlc_to_length[dlc & 0x0FU];
+        f.length    = static_cast<uint8_t>(len);
         f.timestamp = static_cast<uint16_t>(r1 & hw::elem::TS);
         f.filter_index = static_cast<uint8_t>(
             (r1 & hw::elem::FIDX) >> hw::elem::FIDX_POS);
         f.accepted_non_matching = (r1 & hw::elem::ANMF) != 0U;
 
-        for (std::size_t w = 0; w * 4U < f.length; ++w)
+        const std::size_t words = (len + 3U) >> 2U;
+        uint8_t* dst = f.data.data();
+
+        for (std::size_t w = 0; w < words; ++w)
         {
             const uint32_t v = e.data[w];
-            for (std::size_t b = 0; b < 4U && (w * 4U + b) < f.length; ++b)
-            {
-                f.data[w * 4U + b] = static_cast<uint8_t>(v >> (8U * b));
-            }
+            std::memcpy(dst + w * 4U, &v, sizeof v);
         }
-
-        std::fill(f.data.begin() + f.length, f.data.end(), uint8_t{0});
     }
 
+    // Drains one Rx FIFO. The fill level is read once; frames that arrive
+    // meanwhile set RFxN again (IR was cleared before we got here) and the
+    // interrupt fires again, so no re-read of the status is needed.
     template <unsigned Fifo>
     static void drain() noexcept
     {
@@ -904,60 +938,59 @@ private:
         auto& r     = regs();
         auto& elems = (Fifo == 0U) ? ram().rx_fifo0 : ram().rx_fifo1;
 
-        for (;;)
-        {
-            uint32_t level;
-            uint32_t idx;
+        uint32_t level;
+        uint32_t idx;
 
-            if constexpr (Fifo == 0U)
+        if constexpr (Fifo == 0U)
+        {
+            const uint32_t s = r.RXF0S;
+            level = s & FDCAN_RXF0S_F0FL_Msk;
+            idx   = (s & FDCAN_RXF0S_F0GI_Msk) >> FDCAN_RXF0S_F0GI_Pos;
+        }
+        else
+        {
+            const uint32_t s = r.RXF1S;
+            level = s & FDCAN_RXF1S_F1FL_Msk;
+            idx   = (s & FDCAN_RXF1S_F1GI_Msk) >> FDCAN_RXF1S_F1GI_Pos;
+        }
+
+        if (level == 0U || idx >= hw::rx_fifo_count)
+        {
+            return;
+        }
+
+        do
+        {
+            const hw::RxElement& e = elems[idx];
+            const uint32_t r0 = e.r0;
+            const uint32_t r1 = e.r1;
+
+            const bool fd_ext = ((r1 & hw::elem::FDF) != 0U) &&
+                                ((r0 & hw::elem::XTD) != 0U);
+
+            if (!fd_ext)
             {
-                const uint32_t s = r.RXF0S;
-                level = s & FDCAN_RXF0S_F0FL_Msk;
-                idx   = (s & FDCAN_RXF0S_F0GI_Msk) >> FDCAN_RXF0S_F0GI_Pos;
+                detail::bump(stats_.rx_rejected_format);
+            }
+            else if (rx_queue_.try_produce(
+                         [&](Frame& f) { decode(e, r0, r1, f); }))
+            {
+                detail::bump(stats_.rx_frames);
             }
             else
             {
-                const uint32_t s = r.RXF1S;
-                level = s & FDCAN_RXF1S_F1FL_Msk;
-                idx   = (s & FDCAN_RXF1S_F1GI_Msk) >> FDCAN_RXF1S_F1GI_Pos;
+                detail::bump(stats_.rx_queue_overruns);
             }
 
-            if (level == 0U)
-            {
-                return;
-            }
-
-            if (idx < hw::rx_fifo_count)
-            {
-                const hw::RxElement& e = elems[idx];
-                const uint32_t r0 = e.r0;
-                const uint32_t r1 = e.r1;
-
-                const bool fd_ext = ((r1 & hw::elem::FDF) != 0U) &&
-                                    ((r0 & hw::elem::XTD) != 0U);
-
-                if (!fd_ext)
-                {
-                    stats_.rx_rejected_format.fetch_add(
-                        1U, std::memory_order_relaxed);
-                }
-                else if (rx_queue_.try_produce(
-                             [&](Frame& f) { decode(e, r0, r1, f); }))
-                {
-                    stats_.rx_frames.fetch_add(1U, std::memory_order_relaxed);
-                }
-                else
-                {
-                    stats_.rx_queue_overruns.fetch_add(
-                        1U, std::memory_order_relaxed);
-                }
-            }
-
+            // Release the element only after all reads of it are done.
             __DMB();
 
             if constexpr (Fifo == 0U) { r.RXF0A = idx; }
             else                      { r.RXF1A = idx; }
+
+            idx = (idx + 1U == hw::rx_fifo_count) ? 0U : idx + 1U;
         }
+        while (--level != 0U);
     }
 
     // ------------------------------------------------------------------

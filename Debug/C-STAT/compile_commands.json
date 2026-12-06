@@ -4,6 +4,8 @@
 		[
 			"C:\\iar\\ewarm-10.10.2\\arm\\bin\\iccarm.exe",
 			"C:\\Documents\\IAREWARM\\thermomodule_without_trustzone\\CMSIS\\system_stm32u3xx.c",
+			"--diag_suppress",
+			"Pe3012",
 			"-o",
 			"C:\\Documents\\IAREWARM\\thermomodule_without_trustzone\\Debug\\Obj\\CMSIS_13545061835669826545.dir",
 			"--debug",
@@ -42,6 +44,8 @@
 		[
 			"C:\\iar\\ewarm-10.10.2\\arm\\bin\\iccarm.exe",
 			"C:\\Documents\\IAREWARM\\thermomodule_without_trustzone\\main.cpp",
+			"--diag_suppress",
+			"Pe3012",
 			"-o",
 			"C:\\Documents\\IAREWARM\\thermomodule_without_trustzone\\Debug\\Obj\\",
 			"--debug",

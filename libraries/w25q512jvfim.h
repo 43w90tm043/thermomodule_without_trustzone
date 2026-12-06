@@ -437,6 +437,7 @@ public:
     read(uint32_t address, std::span<uint8_t> dst) noexcept
     {
         if (!in_range(address, dst.size())) { return error::out_of_range; }
+        if (dst.size() > 0xFFFFU) { return error::invalid_argument; }
         if (dst.empty()) { return error::ok; }
 
         if (const error e = prepare_indirect(); e != error::ok) { return e; }

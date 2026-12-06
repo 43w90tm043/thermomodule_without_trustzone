@@ -8,6 +8,7 @@
 #include <cstdint>
 #include <cstddef>
 #include <span>
+#include "swo.h"
 
 namespace stm32u3::qspi {
 namespace pins {
@@ -139,15 +140,18 @@ class controller {
 
 public:
     using completion_cb = void (*)(bool success) noexcept;
+    
 
 private:
     static constinit inline std::atomic<bool>          s_busy{false};
     static constinit inline std::atomic<completion_cb> s_callback{nullptr};
+    static constinit inline std::atomic<uint32_t>      s_irq_count{0};
+    static constinit inline std::atomic<bool>          s_dma_read{false};
 
-    static constexpr uint32_t base_cr =
-        (FifoThreshold << XSPI_CR_FTHRES_Pos) |
-        XSPI_CR_TEIE |
-        XSPI_CR_TCIE;
+       static constexpr uint32_t base_cr =
+        (FifoThreshold << XSPI_CR_FTHRES_Pos);
+    static constexpr uint32_t irq_cr = XSPI_CR_TEIE | XSPI_CR_TCIE;
+    static constexpr uint32_t max_dma_bytes = 0xFFFFU;   
 
     static constexpr uint32_t memory_mapped_cr =
         (FifoThreshold << XSPI_CR_FTHRES_Pos);
@@ -189,22 +193,22 @@ private:
         OCTOSPI1->CCR = cmd.ccr();
         OCTOSPI1->TCR = cmd.tcr();
 
-        if (cmd.has_alt()) {
-            OCTOSPI1->ABR = alt_bytes;
-        }
-        if (cmd.has_data()) {
-            OCTOSPI1->DLR = data_length - 1;
-        }
+        if (cmd.has_alt())  { OCTOSPI1->ABR = alt_bytes; }
+        if (cmd.has_data()) { OCTOSPI1->DLR = data_length - 1; }
+
         if (cmd.has_address()) {
-            OCTOSPI1->AR = address;
+            OCTOSPI1->IR = cmd.instruction;   // IR раньше AR
+            OCTOSPI1->AR = address;           // старт транзакции
+        } else {
+            OCTOSPI1->IR = cmd.instruction;   // без адреса старт по IR
         }
-        OCTOSPI1->IR = cmd.instruction;
     }
 
     [[gnu::always_inline]]
     static inline void set_functional_mode(functional_mode mode,
                                            bool dma) noexcept
     {
+        OCTOSPI1->FCR = XSPI_FCR_CTCF | XSPI_FCR_CTEF;
         OCTOSPI1->CR = base_cr
                  | (static_cast<uint32_t>(mode) << XSPI_CR_FMODE_Pos)
                  | (dma ? XSPI_CR_DMAEN : 0u)
@@ -270,11 +274,25 @@ public:
     [[nodiscard]] static inline bool busy() noexcept {
         return s_busy.load(std::memory_order_acquire);
     }
+        [[nodiscard]] static inline uint32_t irq_count() noexcept {
+        return s_irq_count.load(std::memory_order_relaxed);
+    }
 
-    // All entry points return false if the command is invalid for the
-    // operation (bad dummy cycles, data phase mismatch, ...).
+    static inline void abort() noexcept
+    {
+        RxChannel::reset();
+        TxChannel::reset();
 
-    // Command with no data phase (write-enable, reset, erase, ...).
+        OCTOSPI1->CR |= XSPI_CR_ABORT;
+        while (OCTOSPI1->CR & XSPI_CR_ABORT) { /* wait */ }
+
+        OCTOSPI1->CR &= ~(XSPI_CR_DMAEN | irq_cr);
+        OCTOSPI1->FCR = XSPI_FCR_CTCF | XSPI_FCR_CTEF;
+
+        s_callback.store(nullptr, std::memory_order_release);
+        s_busy.store(false, std::memory_order_release);
+    }
+
     [[nodiscard]]
     static inline bool send(const command& cmd,
                             uint32_t address = 0,
@@ -327,14 +345,32 @@ public:
         set_functional_mode(functional_mode::indirect_write, false);
         load_command(cmd, address, alt_bytes, static_cast<uint32_t>(src.size()));
 
-        auto* dr = reinterpret_cast<volatile uint8_t*>(&OCTOSPI1->DR);
+          auto* dr = reinterpret_cast<volatile uint8_t*>(&OCTOSPI1->DR);
         for (const uint8_t b : src) {
-            while ((OCTOSPI1->SR & XSPI_SR_FLEVEL) >= 16) { /* wait */ }
+            uint32_t guard = 2'000'000U;
+            while (((OCTOSPI1->SR & XSPI_SR_FLEVEL) >> XSPI_SR_FLEVEL_Pos) >= 16U) {
+                if (--guard == 0U) { goto fail; }
+            }
             *dr = b;
         }
-        wait_not_busy();
+
+        {
+            uint32_t guard = 4'000'000U;
+            while (OCTOSPI1->SR & XSPI_SR_BUSY) {
+                if (--guard == 0U) { goto fail; }
+            }
+        }
         OCTOSPI1->FCR = XSPI_FCR_CTCF;
         return true;
+
+    fail:
+        swo::out << "ospi write stuck SR=" << swo::hex(OCTOSPI1->SR)
+                 << " CR=" << swo::hex(OCTOSPI1->CR)
+                 << " DLR=" << swo::hex(OCTOSPI1->DLR) << "\r\n";
+        OCTOSPI1->CR |= XSPI_CR_ABORT;
+        while (OCTOSPI1->CR & XSPI_CR_ABORT) { }
+        OCTOSPI1->FCR = XSPI_FCR_CTCF | XSPI_FCR_CTEF;
+        return false;
     }
 
     [[nodiscard]]
@@ -398,10 +434,11 @@ public:
                                   completion_cb callback) noexcept
     {
         if (!cmd.valid() || !cmd.has_data()) return false;
-        if (dst.empty() || !try_begin(callback)) return false;
+        if (dst.empty() || dst.size() > max_dma_bytes || !try_begin(callback)) return false;
+
+        s_dma_read.store(true, std::memory_order_relaxed);
 
         RxChannel::template configure<rx_cfg>();
-
         wait_not_busy();
 
         RxChannel::start_raw(
@@ -409,9 +446,9 @@ public:
             reinterpret_cast<uintptr_t>(dst.data()),
             static_cast<uint32_t>(dst.size()));
 
-        set_functional_mode(functional_mode::indirect_read, /*dma=*/true);
+        set_functional_mode(functional_mode::indirect_read, /*dma=*/false);
         load_command(cmd, address, alt_bytes, static_cast<uint32_t>(dst.size()));
-
+        OCTOSPI1->CR |= XSPI_CR_DMAEN | XSPI_CR_TEIE;
         return true;
     }
 
@@ -422,10 +459,11 @@ public:
                                    completion_cb callback) noexcept
     {
         if (!cmd.valid() || !cmd.has_data()) return false;
-        if (src.empty() || !try_begin(callback)) return false;
+        if (src.empty() || src.size() > max_dma_bytes || !try_begin(callback)) return false;
+
+        s_dma_read.store(false, std::memory_order_relaxed);
 
         TxChannel::template configure<tx_cfg>();
-
         wait_not_busy();
 
         TxChannel::start_raw(
@@ -433,29 +471,76 @@ public:
             reinterpret_cast<uintptr_t>(&OCTOSPI1->DR),
             static_cast<uint32_t>(src.size()));
 
-        set_functional_mode(functional_mode::indirect_write, /*dma=*/true);
+        set_functional_mode(functional_mode::indirect_write, /*dma=*/false);
         load_command(cmd, address, alt_bytes, static_cast<uint32_t>(src.size()));
 
+        OCTOSPI1->CR |= XSPI_CR_DMAEN | irq_cr;
         return true;
     }
 
-    static inline void irq_handler() noexcept {
-        const uint32_t sr = OCTOSPI1->SR;
-        const bool ok  = (sr & XSPI_SR_TCF) != 0;
-        const bool err = (sr & XSPI_SR_TEF) != 0;
-
-        if (!ok && !err) return; // spurious/other-flag IRQ, ignore
-
+    // Общее завершение: без циклов, вызывается из любого из трёх обработчиков.
+    static inline void finish(bool ok) noexcept {
+        OCTOSPI1->CR &= ~(XSPI_CR_DMAEN | irq_cr);
         OCTOSPI1->FCR = XSPI_FCR_CTCF | XSPI_FCR_CTEF;
-        OCTOSPI1->CR &= ~(XSPI_CR_DMAEN);
 
-        // Take the callback *before* releasing busy, so a new transfer
-        // started from a higher-priority IRQ can't have its callback
-        // stolen by this completion.
+        // callback забираем до освобождения busy
         const completion_cb cb = s_callback.exchange(nullptr, std::memory_order_acq_rel);
         s_busy.store(false, std::memory_order_release);
-        if (cb) {
-            cb(ok && !err);
+        if (cb) { cb(ok); }
+    }
+
+    // OCTOSPI1_IRQHandler: конец записи (TCF) и ошибки XSPI.
+    static inline void irq_handler() noexcept {
+        s_irq_count.fetch_add(1U, std::memory_order_relaxed);
+
+        const uint32_t sr  = OCTOSPI1->SR;
+        const bool     tc  = (sr & XSPI_SR_TCF) != 0U;
+        const bool     err = (sr & XSPI_SR_TEF) != 0U;
+        if (!tc && !err) return;
+
+        if (!s_busy.load(std::memory_order_acquire)) {
+            OCTOSPI1->FCR = XSPI_FCR_CTCF | XSPI_FCR_CTEF;   // чужой/запоздавший флаг
+            return;
+        }
+
+        if (s_dma_read.load(std::memory_order_relaxed)) {
+            if (!err) return;            // чтение завершает DMA TC, не TCF
+            RxChannel::reset();
+        } else if (err) {
+            TxChannel::reset();
+        }
+        finish(tc && !err);
+    }
+
+    // GPDMA1_Channel9_IRQHandler (RX): конец чтения и ошибки DMA.
+    static inline void dma_rx_irq_handler() noexcept {
+        const uint32_t csr = RxChannel::regs()->CSR;
+        const bool tc  = (csr & DMA_CSR_TCF) != 0U;
+        const bool err = (csr & (DMA_CSR_DTEF | DMA_CSR_USEF |
+                                 DMA_CSR_ULEF | DMA_CSR_TOF)) != 0U;
+        if (!tc && !err) return;
+
+        RxChannel::clear_flags();
+        if (!s_busy.load(std::memory_order_acquire) ||
+            !s_dma_read.load(std::memory_order_relaxed)) return;
+
+        if (err) { RxChannel::reset(); }
+        finish(tc && !err);
+    }
+
+    // GPDMA1_Channel10_IRQHandler (TX), необязательный: только ошибки DMA.
+    // TC здесь игнорируется, запись завершается по TCF XSPI.
+    static inline void dma_tx_irq_handler() noexcept {
+        const uint32_t csr = TxChannel::regs()->CSR;
+        TxChannel::clear_flags();
+
+        const bool err = (csr & (DMA_CSR_DTEF | DMA_CSR_USEF |
+                                 DMA_CSR_ULEF | DMA_CSR_TOF)) != 0U;
+        if (err && s_busy.load(std::memory_order_acquire) &&
+            !s_dma_read.load(std::memory_order_relaxed))
+        {
+            TxChannel::reset();
+            finish(false);
         }
     }
 };
