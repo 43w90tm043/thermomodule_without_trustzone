@@ -428,7 +428,7 @@ struct can_bus
 };
 
 // 4 MiB, ~29 часов при 2.5 SPS. Область не должна использоваться файловой системой.
-using temperature_log = app::flash_log<flash, 0x02000000UL, 0x00400000UL>;
+using temperature_log = app::flash_log<flash, flash_controller, 0x02000000UL, 0x00400000UL>;
 
 static temperature_log                              g_log;
 static app::controller<can_bus, temperature_log>    g_control{g_log};
@@ -453,10 +453,7 @@ static void handle_hcan_event(const HcanProtocol::Event& event)
     switch (event.type)
     {
     case Type::Publish:
-        if (!g_control.on_command(event.id.message_id))
-        {
-            swo::out << "hcan publish, id=" << swo::hex(event.id.message_id) << "\r\n";
-        }
+        swo::out << "hcan publish, id=" << swo::hex(event.id.message_id) << "\r\n";
         break;
     case Type::Request:
         swo::out << "hcan request\r\n";
@@ -477,6 +474,20 @@ static void handle_hcan_event(const HcanProtocol::Event& event)
     }
 }
 
+
+// Разбор команды прямо из 29-битного ID: message 23..14, destination 6..0.
+[[nodiscard]] static bool handle_command(uint32_t can_id)
+{
+    const uint32_t destination = can_id & 0x7FU;
+    const uint32_t message     = (can_id >> 14) & 0x3FFU;
+
+    if (destination != k_local_node || !g_control.on_command(message))
+    {
+        return false;
+    }
+    swo::out << "command " << swo::hex(message) << "\r\n";
+    return true;
+}
 
 static void service_can()
 {
@@ -507,6 +518,11 @@ for (uint32_t i = 0; i < k_max_can_frames_per_iteration; ++i)
     }
 
     print_can_frame(*rx);
+
+    if (handle_command(rx->id))
+    {
+        continue;
+    }
 
     const auto event = g_hcan.receive(
         to_hcan(*rx),
@@ -736,7 +752,6 @@ int main()
     {
         swo::out << "fdcan init failed, err=" << static_cast<uint32_t>(e) << "\r\n";
     }
-    // SysTick не отключаем: millis() нужен для меток времени лога и таймаутов
 
     wdg::Iwdg::init<
             wdg::IwdgPrescaler::div256,
@@ -750,9 +765,11 @@ int main()
             service_temperature();
             service_can();
             g_hcan.tick(clock::millis().count(), k_hcan_tick_period_ms);
-            g_control.poll();                       // выгрузка лога порциями
+            g_control.poll(static_cast<uint32_t>(clock::millis().count()));
             wdg::Iwdg::refresh();
-            if (!g_control.busy()) { __WFI(); }
+            __disable_irq();
+            if (!g_control.needs_cpu()) { __WFI(); }
+            __enable_irq();
     }
 }
 

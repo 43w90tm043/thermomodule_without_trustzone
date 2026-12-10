@@ -147,10 +147,13 @@ private:
     static constinit inline std::atomic<completion_cb> s_callback{nullptr};
     static constinit inline std::atomic<uint32_t>      s_irq_count{0};
     static constinit inline std::atomic<bool>          s_dma_read{false};
+    static constinit inline std::atomic<bool>          s_polling{false};
 
        static constexpr uint32_t base_cr =
         (FifoThreshold << XSPI_CR_FTHRES_Pos);
     static constexpr uint32_t irq_cr = XSPI_CR_TEIE | XSPI_CR_TCIE;
+    static constexpr uint32_t poll_cr = XSPI_CR_SMIE | XSPI_CR_APMS;
+    static constexpr uint32_t poll_interval_cycles = 0x1000U;   // такты OCTOSPI между опросами
     static constexpr uint32_t max_dma_bytes = 0xFFFFU;   
 
     static constexpr uint32_t memory_mapped_cr =
@@ -286,9 +289,10 @@ public:
         OCTOSPI1->CR |= XSPI_CR_ABORT;
         while (OCTOSPI1->CR & XSPI_CR_ABORT) { /* wait */ }
 
-        OCTOSPI1->CR &= ~(XSPI_CR_DMAEN | irq_cr);
-        OCTOSPI1->FCR = XSPI_FCR_CTCF | XSPI_FCR_CTEF;
+        OCTOSPI1->CR &= ~(XSPI_CR_DMAEN | irq_cr | poll_cr);
+        OCTOSPI1->FCR = XSPI_FCR_CTCF | XSPI_FCR_CTEF | XSPI_FCR_CSMF;
 
+        s_polling.store(false, std::memory_order_release);
         s_callback.store(nullptr, std::memory_order_release);
         s_busy.store(false, std::memory_order_release);
     }
@@ -478,10 +482,37 @@ public:
         return true;
     }
 
+    // -------------------------------------------------------------------
+    //  Auto-polling: OCTOSPI сам читает регистр статуса, пока
+    //  (value & mask) != match, и даёт прерывание по совпадению (SMF).
+    // -------------------------------------------------------------------
+    [[nodiscard]]
+    static inline bool poll_async(const command& cmd,
+                                  uint32_t mask, uint32_t match,
+                                  completion_cb callback) noexcept
+    {
+        if (!cmd.valid() || !cmd.has_data() || cmd.has_address()) return false;
+        if (!try_begin(callback)) return false;
+
+        wait_not_busy();
+        s_polling.store(true, std::memory_order_release);
+
+        OCTOSPI1->FCR   = XSPI_FCR_CTCF | XSPI_FCR_CTEF | XSPI_FCR_CSMF;
+        OCTOSPI1->PSMKR = mask;
+        OCTOSPI1->PSMAR = match;
+        OCTOSPI1->PIR   = poll_interval_cycles;
+        OCTOSPI1->CR    = base_cr
+            | (static_cast<uint32_t>(functional_mode::auto_polling) << XSPI_CR_FMODE_Pos)
+            | poll_cr | XSPI_CR_TEIE | XSPI_CR_EN;
+        load_command(cmd, 0, 0, 1);    // 1 байт статуса, старт по записи IR
+        return true;
+    }
+
     // Общее завершение: без циклов, вызывается из любого из трёх обработчиков.
     static inline void finish(bool ok) noexcept {
-        OCTOSPI1->CR &= ~(XSPI_CR_DMAEN | irq_cr);
-        OCTOSPI1->FCR = XSPI_FCR_CTCF | XSPI_FCR_CTEF;
+        OCTOSPI1->CR &= ~(XSPI_CR_DMAEN | irq_cr | poll_cr);
+        OCTOSPI1->FCR = XSPI_FCR_CTCF | XSPI_FCR_CTEF | XSPI_FCR_CSMF;
+        s_polling.store(false, std::memory_order_release);
 
         // callback забираем до освобождения busy
         const completion_cb cb = s_callback.exchange(nullptr, std::memory_order_acq_rel);
@@ -496,6 +527,12 @@ public:
         const uint32_t sr  = OCTOSPI1->SR;
         const bool     tc  = (sr & XSPI_SR_TCF) != 0U;
         const bool     err = (sr & XSPI_SR_TEF) != 0U;
+
+        if (s_polling.load(std::memory_order_acquire)) {
+            const bool match = (sr & XSPI_SR_SMF) != 0U;
+            if (match || err) { finish(match && !err); }
+            return;
+        }
         if (!tc && !err) return;
 
         if (!s_busy.load(std::memory_order_acquire)) {

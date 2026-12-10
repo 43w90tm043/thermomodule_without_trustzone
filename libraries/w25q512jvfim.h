@@ -429,6 +429,16 @@ public:
         }
     }
 
+    // Неблокирующее ожидание WIP = 0: cb вызывается из OCTOSPI IRQ.
+    [[nodiscard]] static error wait_ready_async(completion_cb cb) noexcept
+    {
+        if (const error e = prepare_indirect(); e != error::ok) { return e; }
+
+        return Controller::poll_async(cmd_read_status1, sr1_busy, 0U, cb)
+                   ? error::ok
+                   : error::controller_busy;
+    }
+
     // ------------------------------------------------------------------
     // Read
     // ------------------------------------------------------------------

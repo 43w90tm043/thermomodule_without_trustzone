@@ -3,6 +3,7 @@
 #include "logging.h"
 
 #include <cstdint>
+#include <optional>
 
 namespace app
 {
@@ -47,12 +48,15 @@ public:
         case msg::temp_start: stream_  = true;  break;
         case msg::temp_stop:  stream_  = false; break;
         case msg::log_start:
-            dump_    = dump_state::idle; // стирание ломает идущую выгрузку
-            ok       = log_.clear();
-            logging_ = ok;
-            break;
+            dump_ = dump_state::idle;    // старый лог сейчас будет стёрт
+            log_.request_clear();
+            logging_     = true;
+            fault_ack_   = false;
+            start_ack_   = std::nullopt;
+            return true;                 // ACK после окончания стирания
         case msg::log_stop:   logging_ = false; break;
         case msg::log_get:
+            log_.cancel_read();
             dump_total_ = log_.size();   // снимок: запись может продолжаться
             dump_pos_   = 0;
             dump_       = dump_state::header;
@@ -71,14 +75,59 @@ public:
     {
         if (logging_ && !log_.append(now_ms, celsius))
         {
-            logging_ = false;            // лог полон или ошибка flash
-            (void)Bus::send(msg::ack, ack_packet{msg::log_start, 0U});
+            logging_   = false;          // лог полон или очередь переполнена
+            fault_ack_ = true;
         }
         if (stream_) { (void)Bus::send(msg::temperature, celsius); }
     }
 
-    // Неблокирующая выгрузка: вызывать из main loop.
-    void poll() noexcept
+    // Вызывать из main loop: двигает flash и выгрузку, ничего не ждёт.
+    void poll(uint32_t now_ms) noexcept
+    {
+        log_.poll(now_ms);
+        report_log_events();
+        send_dump();
+        log_.poll(now_ms);               // сразу запустить запрошенное чтение
+    }
+
+    // true: засыпать нельзя.
+    [[nodiscard]] bool needs_cpu() const noexcept
+    {
+        // во время выгрузки ждём место в TX FIFO (без прерывания по TX)
+        return log_.needs_cpu() || start_ack_.has_value() || fault_ack_ ||
+               (dump_ != dump_state::idle && !log_.in_flight());
+    }
+
+    [[nodiscard]] bool busy() const noexcept { return dump_ != dump_state::idle; }
+
+private:
+    void report_log_events() noexcept
+    {
+        if (const auto r = log_.take_clear_result(); r != Log::result::none)
+        {
+            start_ack_ = (r == Log::result::ok);
+            if (r == Log::result::failed) { logging_ = false; }
+        }
+        if (log_.take_fault() && logging_)
+        {
+            logging_   = false;
+            fault_ack_ = true;
+        }
+
+        // отложенные ACK повторяются, пока не уйдут
+        if (start_ack_ &&
+            Bus::send(msg::ack, ack_packet{msg::log_start,
+                                           static_cast<uint16_t>(*start_ack_)}))
+        {
+            start_ack_ = std::nullopt;
+        }
+        if (fault_ack_ && Bus::send(msg::ack, ack_packet{msg::log_start, 0U}))
+        {
+            fault_ack_ = false;
+        }
+    }
+
+    void send_dump() noexcept
     {
         if (dump_ == dump_state::header)
         {
@@ -88,15 +137,21 @@ public:
 
         for (uint32_t i = 0; i < burst && dump_ == dump_state::data; ++i)
         {
-            if (dump_pos_ >= dump_total_)
+            if (dump_pos_ >= dump_total_ || log_.read_failed())
             {
                 dump_ = dump_state::idle;
+                log_.cancel_read();
                 break;
             }
-            const auto r = log_.read(dump_pos_);
+            if (!log_.page_has(dump_pos_))
+            {
+                if (!log_.read_pending()) { log_.request_page(dump_pos_); }
+                break;
+            }
+            const auto r = log_.record(dump_pos_);
             if (!r)
             {
-                dump_ = dump_state::idle; // хост увидит, что записей меньше
+                dump_ = dump_state::idle; // повреждённая запись
                 break;
             }
             if (!Bus::send(msg::log_data, *r)) { break; } // FIFO занят
@@ -104,9 +159,6 @@ public:
         }
     }
 
-    [[nodiscard]] bool busy() const noexcept { return dump_ != dump_state::idle; }
-
-private:
     enum class dump_state : uint8_t { idle, header, data };
 
     static constexpr uint32_t burst = 8U;
@@ -115,6 +167,8 @@ private:
     bool       stream_     = false;
     bool       logging_    = false;
     dump_state dump_       = dump_state::idle;
+    std::optional<bool> start_ack_{};
+    bool       fault_ack_  = false;
     uint32_t   dump_pos_   = 0;
     uint32_t   dump_total_ = 0;
 };
