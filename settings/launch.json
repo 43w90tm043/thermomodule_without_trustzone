@@ -31,7 +31,7 @@
             "--drv_debug_ap=0",
             "--stlink_probe=stlinkv2"
          ],
-         "handleCRunEvents" : true,
+         "handleCRunEvents" : false,
          "leaveTargetRunning" : false,
          "name" : "thermomodule_without_trustzone - Debug",
          "plugins" : [],

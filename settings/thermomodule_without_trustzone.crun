@@ -2,7 +2,18 @@
 <crun>
     <version>1</version>
     <filter_entries>
-        <filter index="0" type="default">
+        <filter index="0">
+            <type>Integer conversion failure</type>
+            <start_file>C:\Documents\IAREWARM\thermomodule_without_trustzone\main.cpp</start_file>
+            <start_line>216</start_line>
+            <start_col>25</start_col>
+            <end_file>C:\Documents\IAREWARM\thermomodule_without_trustzone\main.cpp</end_file>
+            <end_line>216</end_line>
+            <end_col>73</end_col>
+            <action_debugger>1</action_debugger>
+            <action_log>1</action_log>
+        </filter>
+        <filter index="1" type="default">
             <type>*</type>
             <start_file>*</start_file>
             <end_file>*</end_file>

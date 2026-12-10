@@ -8,7 +8,7 @@
             </col-names>
             <col-widths>
                 <item>20</item>
-                <item>1537</item>
+                <item>1891</item>
             </col-widths>
             <DebugLogLevel>2</DebugLogLevel>
             <LiveFile>$PROJ_DIR$\DebugLog.log</LiveFile>
@@ -21,16 +21,14 @@
                 <item>_I1</item>
             </col-names>
             <col-widths>
-                <item>258</item>
+                <item>261</item>
                 <item>20</item>
             </col-widths>
             <NodeDict>
-                <ExpandedNode />
+                <ExpandedNode></ExpandedNode>
                 <ExpandedNode>thermomodule_without_trustzone</ExpandedNode>
                 <ExpandedNode>thermomodule_without_trustzone/Output</ExpandedNode>
-                <ExpandedNode>thermomodule_without_trustzone/application</ExpandedNode>
                 <ExpandedNode>thermomodule_without_trustzone/drivers</ExpandedNode>
-                <ExpandedNode>thermomodule_without_trustzone/libraries</ExpandedNode>
                 <ExpandedNode>thermomodule_without_trustzone/middleware</ExpandedNode>
             </NodeDict>
         </WIN_WORKSPACE>
@@ -43,8 +41,8 @@
             </col-names>
             <col-widths>
                 <item>20</item>
-                <item>1580</item>
-                <item>256</item>
+                <item>1601</item>
+                <item>235</item>
                 <item>40</item>
             </col-widths>
             <BuildLogLevel>2</BuildLogLevel>
@@ -55,27 +53,26 @@
         <TextEditorStorage>
             <FindReplaceHistory>
                 <SearchTerms>
+                    <item>k_cal_table</item>
+                    <item>f (!std::equal(want.begin(), want.end(), img.begin()</item>
+                    <item>load_calibration_from_flash</item>
+                    <item>load_calibration_from_flash(</item>
+                    <item>start_temperature_channel</item>
+                    <item>using pt1000 = sensors::pt1000_channel&lt;adc&gt;</item>
+                    <item>nodiscard]] static pt1000_error clear_calibration()</item>
+                    <item>std::optional&lt;calibration_point&gt; factory_point</item>
+                    <item>static void test_flash()</item>
+                    <item>if (!in_range(address, dst.size())) { return error::out_of_range;</item>
+                    <item>driver::read_async</item>
+                    <item>controller</item>
+                    <item>static inline bool read_async</item>
+                    <item>static inline void set_functional_mode</item>
+                    <item>static constexpr uint32_t irq_cr = XSPI_CR_TEIE | XSPI_CR_TCIE</item>
+                    <item>rref_ohms</item>
                     <item>MISMATCH</item>
                     <item>irq_handler</item>
                     <item>read_async</item>
                     <item>scan_ospi_dma_request</item>
-                    <item>scan_ospi_tx_request</item>
-                    <item>load_command</item>
-                    <item>if (done &amp;&amp; buf[</item>
-                    <item>if (done &amp;&amp; buf[0] == w25q</item>
-                    <item>static void scan_ospi_dma_request</item>
-                    <item>swo::out &lt;&lt; "scan: no REQSEL in 0..63 works</item>
-                    <item>controller</item>
-                    <item>static constinit inline std::atomic&lt;bool&gt;          s_busy{false};
-    static constinit inline std::atomic&lt;completion_cb&gt; s_callback{nullptr};</item>
-                    <item>[[nodiscard]] static bool flash_dma_step</item>
-                    <item>static bool flash_dma_step</item>
-                    <item>static inline bool busy() noexcept</item>
-                    <item>static void dump_flash_dma_state\</item>
-                    <item>static void dump_flash_dma_state</item>
-                    <item>[[nodiscard]] static bool flash</item>
-                    <item>[[nodiscard]] static bool flash_dma_step(uint32_t step</item>
-                    <item>[[nodiscard]] static bool flash_dma_step(uint32_t step, uint32_t timeout_ms</item>
                 </SearchTerms>
                 <ReplaceTerms />
             </FindReplaceHistory>
@@ -89,17 +86,19 @@
                 <item>Line</item>
             </col-names>
             <col-widths>
-                <item>500</item>
+                <item>762</item>
                 <item>200</item>
                 <item>100</item>
                 <item>100</item>
             </col-widths>
         </WIN_CSTAT_WINDOW>
         <WIN_FIND_IN_FILES />
-        <ideStateOffline>%00%00%00%FF%00%00%00%00%FD%00%00%00%03%00%00%00%00%00%00%01%22%00%00%02%CF%FC%02%00%00%00%02%FB%00%00%00%1A%00W%00I%00N%00_%00W%00O%00R%00K%00S%00P%00A%00C%00E%01%00%00%00%40%00%00%02%CF%00%00%00%A3%00%FF%FF%FF%FB%00%00%00%1C%00W%00I%00N%00_%00C%00A%00L%00L%00_%00S%00T%00A%00C%00K%00%00%00%02b%00%00%00%AD%00%00%00%00%00%00%00%00%00%00%00%01%00%00%00l%00%00%02%CF%FC%02%00%00%00%04%FB%00%00%00%20%00W%00I%00N%00_%00S%00T%00A%00T%00I%00C%00_%00W%00A%00T%00C%00H%00%00%00%00%40%00%00%00%17%00%00%00%00%00%00%00%00%FB%00%00%00%16%00W%00I%00N%00_%00T%00E%00R%00M%00_%00I%00O%00%00%00%00%40%00%00%01%0D%00%00%00%00%00%00%00%00%FB%00%00%00%1E%00W%00I%00N%00_%00D%00I%00S%00A%00S%00S%00E%00M%00B%00L%00Y%00%00%00%01Q%00%00%01%BE%00%00%00%00%00%00%00%00%FB%00%00%00%1C%00W%00I%00N%00_%00P%00R%00O%00F%00I%00L%00I%00N%00G%002%00%00%00%00%40%00%00%02%D3%00%00%00%00%00%00%00%00%00%00%00%03%00%00%07%80%00%00%00%C0%FC%01%00%00%00%02%FC%00%00%00%00%00%00%07%80%00%00%00%7F%00%FF%FF%FF%FA%00%00%00%02%01%00%00%00%04%FB%00%00%00%12%00W%00I%00N%00_%00B%00U%00I%00L%00D%01%00%00%00%00%00%00%07%80%00%00%00l%00%FF%FF%FF%FB%00%00%00%20%00W%00I%00N%00_%00C%00S%00T%00A%00T%00_%00W%00I%00N%00D%00O%00W%01%00%00%00%00%FF%FF%FF%FF%00%00%00l%00%FF%FF%FF%FB%00%00%00%1A%00W%00I%00N%00_%00D%00E%00B%00U%00G%00_%00L%00O%00G%01%00%00%00%00%FF%FF%FF%FF%00%00%00l%00%FF%FF%FF%FB%00%00%00%22%00W%00I%00N%00_%00F%00I%00N%00D%00_%00I%00N%00_%00F%00I%00L%00E%00S%00%00%00%00%00%FF%FF%FF%FF%00%00%00%00%00%00%00%00%FB%00%00%00%28%00W%00I%00N%00_%00E%00X%00C%00E%00P%00T%00I%00O%00N%00_%00V%00I%00E%00W%00E%00R%00%00%00%060%00%00%01P%00%00%00%00%00%00%00%00%00%00%06Z%00%00%02%CF%00%00%00%04%00%00%00%04%00%00%00%08%00%00%00%08%FC%00%00%00%01%00%00%00%02%00%00%00%03%00%00%00%18%00M%00a%00i%00n%00%20%00T%00o%00o%00l%00b%00a%00r%01%00%00%00%00%FF%FF%FF%FF%00%00%00%00%00%00%00%00%00%00%00%1A%00D%00e%00b%00u%00g%00%20%00T%00o%00o%00l%00b%00a%00r%00%00%00%00%00%FF%FF%FF%FF%00%00%00%00%00%00%00%00%00%00%00%1A%00T%00r%00a%00c%00e%00%20%00T%00o%00o%00l%00b%00a%00r%01%00%00%02V%FF%FF%FF%FF%00%00%00%00%00%00%00%00</ideStateOffline>
-        <ideStateOnline>%00%00%00%FF%00%00%00%00%FD%00%00%00%03%00%00%00%00%00%00%01-%00%00%02%F3%FC%02%00%00%00%02%FB%00%00%00%1A%00W%00I%00N%00_%00W%00O%00R%00K%00S%00P%00A%00C%00E%01%00%00%00%40%00%00%02%3F%00%00%00%A3%00%FF%FF%FF%FB%00%00%00%1C%00W%00I%00N%00_%00C%00A%00L%00L%00_%00S%00T%00A%00C%00K%01%00%00%02%83%00%00%00%B0%00%00%00%83%00%FF%FF%FF%00%00%00%01%00%00%02%06%00%00%02%F3%FC%02%00%00%00%04%FC%00%00%00%40%00%00%02%F3%00%00%00%00%00%FF%FF%FF%FA%00%00%00%00%02%00%00%00%03%FB%00%00%00%10%00W%00I%00N%00_%00A%00U%00T%00O%00%00%00%00%00%FF%FF%FF%FF%00%00%00%00%00%00%00%00%FB%00%00%00%14%00W%00I%00N%00_%00L%00O%00C%00A%00L%00S%00%00%00%00%00%FF%FF%FF%FF%00%00%00%00%00%00%00%00%FB%00%00%00%16%00W%00I%00N%00_%00W%00A%00T%00C%00H%00_%001%00%00%00%00%00%FF%FF%FF%FF%00%00%00%00%00%00%00%00%FC%00%00%00%40%00%00%02-%00%00%00%A3%00%FF%FF%FF%FA%00%00%00%02%01%00%00%00%03%FB%00%00%00%1C%00W%00I%00N%00_%00P%00R%00O%00F%00I%00L%00I%00N%00G%002%00%00%00%00%00%FF%FF%FF%FF%00%00%00%00%00%00%00%00%FB%00%00%00%24%00W%00I%00N%00_%00T%00I%00M%00E%00L%00I%00N%00E%00_%00G%00R%00A%00P%00H%00%00%00%00%00%FF%FF%FF%FF%00%00%00%00%00%00%00%00%FB%00%00%00%16%00W%00I%00N%00_%00T%00E%00R%00M%00_%00I%00O%01%00%00%05%E8%00%00%01%98%00%00%00l%00%FF%FF%FF%FB%00%00%00%20%00W%00I%00N%00_%00S%00T%00A%00T%00I%00C%00_%00W%00A%00T%00C%00H%00%00%00%02%83%00%00%00%B0%00%00%00%00%00%00%00%00%FB%00%00%00%1E%00W%00I%00N%00_%00D%00I%00S%00A%00S%00S%00E%00M%00B%00L%00Y%01%00%00%02q%00%00%00%C2%00%00%00%A3%00%FF%FF%FF%00%00%00%03%00%00%07%80%00%00%00%9C%FC%01%00%00%00%02%FC%00%00%00%00%00%00%00%7F%00%00%00%00%00%FF%FF%FF%FA%FF%FF%FF%FF%01%00%00%00%02%FB%00%00%00%12%00W%00I%00N%00_%00B%00U%00I%00L%00D%00%00%00%00%00%FF%FF%FF%FF%00%00%00%2F%00%00%00%2F%FB%00%00%00%20%00W%00I%00N%00_%00C%00S%00T%00A%00T%00_%00W%00I%00N%00D%00O%00W%00%00%00%00%00%FF%FF%FF%FF%00%00%00%2F%00%00%00%2F%FC%00%00%00%00%00%00%07%80%00%00%00%7F%00%FF%FF%FF%FA%00%00%00%01%02%00%00%00%02%FB%00%00%00%1A%00W%00I%00N%00_%00D%00E%00B%00U%00G%00_%00L%00O%00G%01%00%00%00%00%FF%FF%FF%FF%00%00%00%83%00%FF%FF%FF%FB%00%00%00%28%00W%00I%00N%00_%00E%00X%00C%00E%00P%00T%00I%00O%00N%00_%00V%00I%00E%00W%00E%00R%01%00%00%037%00%00%00%9C%00%00%00%83%00%FF%FF%FF%00%00%04E%00%00%02%F3%00%00%00%04%00%00%00%04%00%00%00%08%00%00%00%08%FC%00%00%00%01%00%00%00%02%00%00%00%03%00%00%00%18%00M%00a%00i%00n%00%20%00T%00o%00o%00l%00b%00a%00r%01%00%00%00%00%FF%FF%FF%FF%00%00%00%00%00%00%00%00%00%00%00%1A%00D%00e%00b%00u%00g%00%20%00T%00o%00o%00l%00b%00a%00r%01%00%00%02%12%FF%FF%FF%FF%00%00%00%00%00%00%00%00%00%00%00%1A%00T%00r%00a%00c%00e%00%20%00T%00o%00o%00l%00b%00a%00r%01%00%00%03b%FF%FF%FF%FF%00%00%00%00%00%00%00%00</ideStateOnline>
-        <ideGeometry>%01%D9%D0%CB%00%03%00%00%00%00%00%00%FF%FF%FF%F8%00%00%07%7F%00%00%04%07%00%00%00.%00%00%00%A7%00%00%05%E6%00%00%03%EF%00%00%00%00%02%00%00%00%07%80%00%00%00%00%00%00%00%17%00%00%07%7F%00%00%04%07</ideGeometry>
-        <ideWindowRect>46,167,1465,841</ideWindowRect>
+        <WIN_C_RUN_MESSAGES />
+        <WIN_C_RUN_MESSAGE_RULES />
+        <ideStateOnline>%00%00%00%FF%00%00%00%00%FD%00%00%00%03%00%00%00%00%00%00%01-%00%00%02%E9%FC%02%00%00%00%02%FB%00%00%00%1A%00W%00I%00N%00_%00W%00O%00R%00K%00S%00P%00A%00C%00E%01%00%00%00%40%00%00%02%E9%00%00%00%A3%00%FF%FF%FF%FB%00%00%00%1C%00W%00I%00N%00_%00C%00A%00L%00L%00_%00S%00T%00A%00C%00K%00%00%00%02%83%00%00%00%B0%00%00%00%00%00%00%00%00%00%00%00%01%00%00%02%06%00%00%02%E9%FC%02%00%00%00%04%FC%00%00%00%40%00%00%02%F3%00%00%00%00%00%FF%FF%FF%FA%00%00%00%00%02%00%00%00%03%FB%00%00%00%10%00W%00I%00N%00_%00A%00U%00T%00O%00%00%00%00%00%FF%FF%FF%FF%00%00%00%00%00%00%00%00%FB%00%00%00%14%00W%00I%00N%00_%00L%00O%00C%00A%00L%00S%00%00%00%00%00%FF%FF%FF%FF%00%00%00%00%00%00%00%00%FB%00%00%00%16%00W%00I%00N%00_%00W%00A%00T%00C%00H%00_%001%00%00%00%00%00%FF%FF%FF%FF%00%00%00%00%00%00%00%00%FC%00%00%00%40%00%00%02%E9%00%00%00%A3%00%FF%FF%FF%FA%00%00%00%03%01%00%00%00%05%FB%00%00%00%24%00W%00I%00N%00_%00C%00_%00R%00U%00N%00_%00M%00E%00S%00S%00A%00G%00E%00S%00%00%00%00%00%FF%FF%FF%FF%00%00%00%00%00%00%00%00%FB%00%00%00%1C%00W%00I%00N%00_%00P%00R%00O%00F%00I%00L%00I%00N%00G%002%00%00%00%00%00%FF%FF%FF%FF%00%00%00%00%00%00%00%00%FB%00%00%00%24%00W%00I%00N%00_%00T%00I%00M%00E%00L%00I%00N%00E%00_%00G%00R%00A%00P%00H%00%00%00%00%00%FF%FF%FF%FF%00%00%00%00%00%00%00%00%FB%00%00%00%16%00W%00I%00N%00_%00T%00E%00R%00M%00_%00I%00O%01%00%00%05%E8%00%00%01%98%00%00%00l%00%FF%FF%FF%FB%00%00%00.%00W%00I%00N%00_%00C%00_%00R%00U%00N%00_%00M%00E%00S%00S%00A%00G%00E%00_%00R%00U%00L%00E%00S%01%00%00%00%00%FF%FF%FF%FF%00%00%00%00%00%00%00%00%FB%00%00%00%20%00W%00I%00N%00_%00S%00T%00A%00T%00I%00C%00_%00W%00A%00T%00C%00H%00%00%00%02%83%00%00%00%B0%00%00%00%00%00%00%00%00%FB%00%00%00%1E%00W%00I%00N%00_%00D%00I%00S%00A%00S%00S%00E%00M%00B%00L%00Y%00%00%00%02j%00%00%00%C2%00%00%00%00%00%00%00%00%00%00%00%03%00%00%07~%00%00%00%9C%FC%01%00%00%00%02%FC%00%00%00%00%00%00%00%7F%00%00%00%00%00%FF%FF%FF%FA%FF%FF%FF%FF%01%00%00%00%02%FB%00%00%00%12%00W%00I%00N%00_%00B%00U%00I%00L%00D%00%00%00%00%00%FF%FF%FF%FF%00%00%00%2F%00%00%00%2F%FB%00%00%00%20%00W%00I%00N%00_%00C%00S%00T%00A%00T%00_%00W%00I%00N%00D%00O%00W%00%00%00%00%00%FF%FF%FF%FF%00%00%00%2F%00%00%00%2F%FC%00%00%00%00%00%00%07~%00%00%00%7F%00%FF%FF%FF%FA%00%00%00%01%02%00%00%00%02%FB%00%00%00%1A%00W%00I%00N%00_%00D%00E%00B%00U%00G%00_%00L%00O%00G%01%00%00%00%00%FF%FF%FF%FF%00%00%00%83%00%FF%FF%FF%FB%00%00%00%28%00W%00I%00N%00_%00E%00X%00C%00E%00P%00T%00I%00O%00N%00_%00V%00I%00E%00W%00E%00R%01%00%00%037%00%00%00%9C%00%00%00%83%00%FF%FF%FF%00%00%04C%00%00%02%E9%00%00%00%04%00%00%00%04%00%00%00%08%00%00%00%08%FC%00%00%00%01%00%00%00%02%00%00%00%03%00%00%00%18%00M%00a%00i%00n%00%20%00T%00o%00o%00l%00b%00a%00r%01%00%00%00%00%FF%FF%FF%FF%00%00%00%00%00%00%00%00%00%00%00%1A%00D%00e%00b%00u%00g%00%20%00T%00o%00o%00l%00b%00a%00r%00%00%00%02%12%FF%FF%FF%FF%00%00%00%00%00%00%00%00%00%00%00%1A%00T%00r%00a%00c%00e%00%20%00T%00o%00o%00l%00b%00a%00r%01%00%00%03b%FF%FF%FF%FF%00%00%00%00%00%00%00%00</ideStateOnline>
+        <ideGeometry>%01%D9%D0%CB%00%03%00%00%00%00%00%00%FF%FF%FF%F8%00%00%07%7F%00%00%04%07%00%00%00%01%00%00%00%20%00%00%07~%00%00%04%06%00%00%00%00%02%00%00%00%07%80%00%00%00%00%00%00%00%17%00%00%07%7F%00%00%04%07</ideGeometry>
+        <ideWindowRect>1,32,1918,999</ideWindowRect>
+        <ideStateOffline>%00%00%00%FF%00%00%00%00%FD%00%00%00%03%00%00%00%00%00%00%01%22%00%00%02%D3%FC%02%00%00%00%02%FB%00%00%00%1A%00W%00I%00N%00_%00W%00O%00R%00K%00S%00P%00A%00C%00E%01%00%00%00%40%00%00%02%D3%00%00%00%A3%00%FF%FF%FF%FB%00%00%00%1C%00W%00I%00N%00_%00C%00A%00L%00L%00_%00S%00T%00A%00C%00K%00%00%00%02b%00%00%00%AD%00%00%00%00%00%00%00%00%00%00%00%01%00%00%00l%00%00%02%C9%FC%02%00%00%00%05%FB%00%00%00%20%00W%00I%00N%00_%00S%00T%00A%00T%00I%00C%00_%00W%00A%00T%00C%00H%00%00%00%00%40%00%00%00%17%00%00%00%00%00%00%00%00%FB%00%00%00%16%00W%00I%00N%00_%00T%00E%00R%00M%00_%00I%00O%00%00%00%00%40%00%00%02%C9%00%00%00%00%00%00%00%00%FB%00%00%00%1E%00W%00I%00N%00_%00D%00I%00S%00A%00S%00S%00E%00M%00B%00L%00Y%00%00%00%01Q%00%00%01%BE%00%00%00%00%00%00%00%00%FB%00%00%00%1C%00W%00I%00N%00_%00P%00R%00O%00F%00I%00L%00I%00N%00G%002%00%00%00%00%40%00%00%02%D3%00%00%00%00%00%00%00%00%FB%00%00%00.%00W%00I%00N%00_%00C%00_%00R%00U%00N%00_%00M%00E%00S%00S%00A%00G%00E%00_%00R%00U%00L%00E%00S%00%00%00%00%40%00%00%02%D3%00%00%00%00%00%00%00%00%00%00%00%03%00%00%07%80%00%00%00%BC%FC%01%00%00%00%02%FC%00%00%00%00%00%00%07%80%00%00%00%7F%00%FF%FF%FF%FA%00%00%00%00%01%00%00%00%04%FB%00%00%00%12%00W%00I%00N%00_%00B%00U%00I%00L%00D%01%00%00%00%00%00%00%07%80%00%00%00l%00%FF%FF%FF%FB%00%00%00%20%00W%00I%00N%00_%00C%00S%00T%00A%00T%00_%00W%00I%00N%00D%00O%00W%01%00%00%00%00%FF%FF%FF%FF%00%00%00l%00%FF%FF%FF%FB%00%00%00%1A%00W%00I%00N%00_%00D%00E%00B%00U%00G%00_%00L%00O%00G%01%00%00%00%00%FF%FF%FF%FF%00%00%00l%00%FF%FF%FF%FB%00%00%00%22%00W%00I%00N%00_%00F%00I%00N%00D%00_%00I%00N%00_%00F%00I%00L%00E%00S%00%00%00%00%00%FF%FF%FF%FF%00%00%00%00%00%00%00%00%FB%00%00%00%28%00W%00I%00N%00_%00E%00X%00C%00E%00P%00T%00I%00O%00N%00_%00V%00I%00E%00W%00E%00R%00%00%00%06.%00%00%01P%00%00%00%00%00%00%00%00%00%00%06Z%00%00%02%D3%00%00%00%04%00%00%00%04%00%00%00%08%00%00%00%08%FC%00%00%00%01%00%00%00%02%00%00%00%02%00%00%00%18%00M%00a%00i%00n%00%20%00T%00o%00o%00l%00b%00a%00r%01%00%00%00%00%FF%FF%FF%FF%00%00%00%00%00%00%00%00%00%00%00%1A%00D%00e%00b%00u%00g%00%20%00T%00o%00o%00l%00b%00a%00r%00%00%00%00%00%FF%FF%FF%FF%00%00%00%00%00%00%00%00</ideStateOffline>
     </WindowStorage>
     <Configuration>
         <CurrentConfigs>
@@ -111,7 +110,7 @@
         <numberOfDocGroups>1</numberOfDocGroups>
         <currentDocumentGroup>0</currentDocumentGroup>
         <group0>
-            <numberOfTabs>3</numberOfTabs>
+            <numberOfTabs>1</numberOfTabs>
             <currentTextView>0</currentTextView>
             <tab0>
                 <editorTabType>scintillaTab</editorTabType>
@@ -147,95 +146,13 @@
                     <item>2</item>
                     <item>0</item>
                 </splitterSizes>
-                <firstVisibleLine>561</firstVisibleLine>
+                <firstVisibleLine>715</firstVisibleLine>
                 <xOffset>0</xOffset>
-                <selectionStart>18541</selectionStart>
-                <selectionEnd>18541</selectionEnd>
+                <selectionStart>24508</selectionStart>
+                <selectionEnd>24508</selectionEnd>
                 <foldedLines />
-                <checksum>134023002</checksum>
+                <checksum>4046451494</checksum>
             </tab0>
-            <tab1>
-                <editorTabType>scintillaTab</editorTabType>
-                <file>$WS_DIR$\drivers\octospi.h</file>
-                <splitted>0</splitted>
-                <splitOrientation>horizontal</splitOrientation>
-                <splitterSizes>
-                    <item>0</item>
-                    <item>0</item>
-                    <item>0</item>
-                    <item>-1</item>
-                    <item>0</item>
-                    <item>0</item>
-                    <item>0</item>
-                    <item>1</item>
-                    <item>0</item>
-                    <item>0</item>
-                    <item>0</item>
-                    <item>1</item>
-                    <item>-1</item>
-                    <item>-1</item>
-                    <item>-1</item>
-                    <item>-1</item>
-                    <item>1</item>
-                    <item>-1</item>
-                    <item>-1</item>
-                    <item>-1</item>
-                    <item>-1</item>
-                    <item>1</item>
-                    <item>0</item>
-                    <item>0</item>
-                    <item>0</item>
-                    <item>2</item>
-                    <item>0</item>
-                </splitterSizes>
-                <firstVisibleLine>460</firstVisibleLine>
-                <xOffset>0</xOffset>
-                <selectionStart>16871</selectionStart>
-                <selectionEnd>16871</selectionEnd>
-                <foldedLines />
-                <checksum>2199302235</checksum>
-            </tab1>
-            <tab2>
-                <editorTabType>scintillaTab</editorTabType>
-                <file>$WS_DIR$\libraries\ads1262.h</file>
-                <splitted>0</splitted>
-                <splitOrientation>horizontal</splitOrientation>
-                <splitterSizes>
-                    <item>0</item>
-                    <item>0</item>
-                    <item>0</item>
-                    <item>-1</item>
-                    <item>0</item>
-                    <item>0</item>
-                    <item>0</item>
-                    <item>1</item>
-                    <item>0</item>
-                    <item>0</item>
-                    <item>0</item>
-                    <item>1</item>
-                    <item>0</item>
-                    <item>0</item>
-                    <item>0</item>
-                    <item>-64</item>
-                    <item>1</item>
-                    <item>-1</item>
-                    <item>-1</item>
-                    <item>-1</item>
-                    <item>-1</item>
-                    <item>1</item>
-                    <item>0</item>
-                    <item>0</item>
-                    <item>0</item>
-                    <item>2</item>
-                    <item>0</item>
-                </splitterSizes>
-                <firstVisibleLine>1006</firstVisibleLine>
-                <xOffset>0</xOffset>
-                <selectionStart>32828</selectionStart>
-                <selectionEnd>32828</selectionEnd>
-                <foldedLines />
-                <checksum>379503204</checksum>
-            </tab2>
         </group0>
     </TextViewStorage>
     <VisibleWindows>WIN_BUILD WIN_CSTAT_WINDOW WIN_DEBUG_LOG WIN_WORKSPACE</VisibleWindows>

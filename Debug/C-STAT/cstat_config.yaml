@@ -271,38 +271,6 @@ Rules:
       - RESOURCE-file-no-close-all
       - RESOURCE-file-use-after-close
       - RESOURCE-write-ronly-file
-      - SEC-BUFFER-memory-leak-alias
-      - SEC-BUFFER-memset-overrun
-      - SEC-BUFFER-qsort-overrun
-      - SEC-BUFFER-sprintf-overrun
-      - SEC-BUFFER-std-sort-overrun
-      - SEC-BUFFER-strcat-overrun
-      - SEC-BUFFER-strcpy-overrun
-      - SEC-BUFFER-strncat-overrun
-      - SEC-BUFFER-strncmp-overrun
-      - SEC-BUFFER-strncpy-overrun
-      - SEC-BUFFER-tainted-alloc-size
-      - SEC-BUFFER-tainted-copy
-      - SEC-BUFFER-tainted-copy-length
-      - SEC-BUFFER-tainted-index
-      - SEC-BUFFER-tainted-offset
-      - SEC-BUFFER-use-after-free-all
-      - SEC-BUFFER-use-after-free-some
-      - SEC-DIV-0*
-      - SEC-EXECUTION*
-      - SEC-FILEOP-chroot-breakout
-      - SEC-FILEOP-insecure-temp-file
-      - SEC-FILEOP-open-no-close
-      - SEC-FILEOP-use-after-close
-      - SEC-INJECTION-environment
-      - SEC-INJECTION-ldap
-      - SEC-INJECTION-os
-      - SEC-LOOP*
-      - SEC-NULL-assignment
-      - SEC-NULL-cmp-aft
-      - SEC-NULL-cmp-bef
-      - SEC-NULL-cmp-bef-fun
-      - SEC-STRING-format-string
       - SEM*
       - SIZEOF*
       - SPC-order
@@ -317,5 +285,8 @@ Rules:
       - THROW-static
       - THROW-unhandled
       - UNION*
+    Remove:
+      - "*"
+  - PathMatch: ^CMSIS.*
     Remove:
       - "*"

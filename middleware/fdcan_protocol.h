@@ -1,16 +1,5 @@
 #pragma once
 
-/// @file fdcan_protocol.h
-/// @brief hcan: lightweight application protocol on top of CAN FD (29-bit IDs).
-///
-/// Design notes
-///  - Header-only, no heap, no exceptions, no RTTI, no virtual dispatch.
-///  - Every function is noexcept; errors are reported through Result.
-///  - All buffers are fixed-size and owned by the caller / the objects below.
-///  - Views (std::span) handed out by the receive path are NON-OWNING; their
-///    lifetime is documented on each type.
-///  - Wire format is little-endian and independent of the host byte order.
-
 #include <algorithm>
 #include <array>
 #include <bit>

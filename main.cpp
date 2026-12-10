@@ -52,6 +52,7 @@ namespace
 constexpr uint8_t  k_local_node          = 1;
 constexpr uint32_t k_adc_setup_attempts  = 3;
 constexpr uint32_t k_hcan_tick_period_ms = 1000;
+constexpr bool     k_run_flash_test      = false; // тест стирает сектор и включает memory-mapped
 
 template <class T, std::size_t N>
 class spsc_queue
@@ -400,30 +401,37 @@ using HcanProtocol = hcan::Protocol<4096, 1>;
 
 static HcanProtocol g_hcan{k_local_node};
 
-[[nodiscard]] static bool fdcan_send_temperature(float temperature_celsius)
+// ----------------------------------------------------------------------------
+//  Управление: старт/стоп температуры и логгирования, выгрузка лога
+// ----------------------------------------------------------------------------
+struct can_bus
 {
-    hcan::CanFdFrame frame{};
-
-    const auto result = hcan::Tx::make_publish(
-        4,
-        0x001,
-        k_local_node,
-        hcan::Config::BroadcastNode,
-        hcan::to_bytes(temperature_celsius),
-        frame);
-
-    if (result != hcan::Result::Ok) { return false; }
-
-    const auto tx = to_fdcan(frame);
-    if (!tx) { return false; }
-
-    if (const auto e = fdcan::Fdcan1::send(*tx); e != fdcan::Error::Ok)
+    // false = кадр не принят (например, TX FIFO занят)
+    template <class T>
+    [[nodiscard]] static bool send(uint16_t id, const T& value) noexcept
     {
-        swo::out << "can tx error=" << static_cast<uint32_t>(e) << "\r\n";
-        return false;
+        hcan::CanFdFrame frame{};
+
+        const auto result = hcan::Tx::make_publish(
+            4,
+            id,
+            k_local_node,
+            hcan::Config::BroadcastNode,
+            hcan::to_bytes(value),
+            frame);
+
+        if (result != hcan::Result::Ok) { return false; }
+
+        const auto tx = to_fdcan(frame);
+        return tx && fdcan::Fdcan1::send(*tx) == fdcan::Error::Ok;
     }
-    return true;
-}
+};
+
+// 4 MiB, ~29 часов при 2.5 SPS. Область не должна использоваться файловой системой.
+using temperature_log = app::flash_log<flash, 0x02000000UL, 0x00400000UL>;
+
+static temperature_log                              g_log;
+static app::controller<can_bus, temperature_log>    g_control{g_log};
 
 static void print_can_frame(const fdcan::Frame& msg)
 {
@@ -445,7 +453,10 @@ static void handle_hcan_event(const HcanProtocol::Event& event)
     switch (event.type)
     {
     case Type::Publish:
-        swo::out << "hcan publish, id=" << swo::hex(event.id.message_id) << "\r\n";
+        if (!g_control.on_command(event.id.message_id))
+        {
+            swo::out << "hcan publish, id=" << swo::hex(event.id.message_id) << "\r\n";
+        }
         break;
     case Type::Request:
         swo::out << "hcan request\r\n";
@@ -662,12 +673,10 @@ static void service_temperature()
 
         switch (r->status)
         {
-    case sample_status::ok:
-    if (!fdcan_send_temperature(r->celsius))
-    {
-        swo::out << "temperature publish failed\r\n";
-    }
-    break;
+        case sample_status::ok:
+            g_control.on_temperature(
+                r->celsius, static_cast<uint32_t>(clock::millis().count()));
+            break;
 
         case sample_status::settling:
             break; 
@@ -698,8 +707,10 @@ int main()
       if (const auto e = flash::init(); e == w25q::error::ok)
     {
         swo::out << "flash init ok\r\n";
-        test_flash();
+        if constexpr (k_run_flash_test) { test_flash(); }
         load_calibration_from_flash();
+        if (!g_log.mount()) { swo::out << "log: flash read failed\r\n"; }
+        else { swo::out << "log records=" << g_log.size() << "\r\n"; }
     }
     else
     {
@@ -725,8 +736,7 @@ int main()
     {
         swo::out << "fdcan init failed, err=" << static_cast<uint32_t>(e) << "\r\n";
     }
-    
-    clock::systick_irq_disable();
+    // SysTick не отключаем: millis() нужен для меток времени лога и таймаутов
 
     wdg::Iwdg::init<
             wdg::IwdgPrescaler::div256,
@@ -740,8 +750,9 @@ int main()
             service_temperature();
             service_can();
             g_hcan.tick(clock::millis().count(), k_hcan_tick_period_ms);
+            g_control.poll();                       // выгрузка лога порциями
             wdg::Iwdg::refresh();
-            __WFI();
+            if (!g_control.busy()) { __WFI(); }
     }
 }
 
