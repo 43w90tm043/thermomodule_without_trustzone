@@ -753,12 +753,12 @@ int main()
         swo::out << "fdcan init failed, err=" << static_cast<uint32_t>(e) << "\r\n";
     }
 
-    wdg::Iwdg::init<
-            wdg::IwdgPrescaler::div256,
-            4095,
-            4095,
-            100,
-            wdg::Ewi::enable>();
+    //wdg::Iwdg::init<
+            //wdg::IwdgPrescaler::div256,
+            //4095,
+            //4095,
+            //100,
+            //wdg::Ewi::enable>();
 
     while (true)
     {
@@ -766,7 +766,7 @@ int main()
             service_can();
             g_hcan.tick(clock::millis().count(), k_hcan_tick_period_ms);
             g_control.poll(static_cast<uint32_t>(clock::millis().count()));
-            wdg::Iwdg::refresh();
+           // wdg::Iwdg::refresh();
             __disable_irq();
             if (!g_control.needs_cpu()) { __WFI(); }
             __enable_irq();

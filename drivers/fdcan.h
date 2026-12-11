@@ -788,13 +788,14 @@ private:
         FDCAN_IR_RF1N | FDCAN_IR_RF1F | FDCAN_IR_RF1L;
 
     static constexpr uint32_t irq_clear_mask =
-        event_mask | FDCAN_IR_RF0N | FDCAN_IR_RF1N;
+        event_mask | FDCAN_IR_RF0N | FDCAN_IR_RF1N | FDCAN_IR_TFE;
 
     static constexpr uint32_t irq_enable_mask =
         FDCAN_IE_RF0NE | FDCAN_IE_RF0FE | FDCAN_IE_RF0LE |
         FDCAN_IE_RF1NE | FDCAN_IE_RF1FE | FDCAN_IE_RF1LE |
         FDCAN_IE_BOE   | FDCAN_IE_EPE   | FDCAN_IE_EWE   |
-        FDCAN_IE_MRAFE | FDCAN_IE_PEAE  | FDCAN_IE_PEDE;
+        FDCAN_IE_MRAFE | FDCAN_IE_PEAE  | FDCAN_IE_PEDE  |
+        FDCAN_IE_TFEE; // Tx FIFO пуст: только будит ядро из WFI
 
     static constexpr uint32_t sync_spins = 100'000U;
 

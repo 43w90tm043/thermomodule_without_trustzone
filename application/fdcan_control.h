@@ -2,6 +2,7 @@
 
 #include "logging.h"
 
+#include <array>
 #include <cstdint>
 #include <optional>
 
@@ -22,8 +23,12 @@ inline constexpr uint16_t log_get    = 0x014;
 // ответы: модуль -> хост
 inline constexpr uint16_t ack        = 0x015; // ack_packet
 inline constexpr uint16_t log_header = 0x016; // uint32_t: число записей
-inline constexpr uint16_t log_data   = 0x017; // log_record
+inline constexpr uint16_t log_data   = 0x017; // log_chunk: 4 записи
 } // namespace msg
+
+// 64 байта: максимум CAN FD. Пустые места в последнем кадре заполнены нулями.
+using log_chunk = std::array<log_record, 4>;
+static_assert(sizeof(log_chunk) == 64);
 
 struct ack_packet
 {
@@ -46,7 +51,10 @@ public:
         switch (id)
         {
         case msg::temp_start: stream_  = true;  break;
-        case msg::temp_stop:  stream_  = false; break;
+        case msg::temp_stop:
+            stream_      = false;
+            temperature_ = std::nullopt;
+            break;
         case msg::log_start:
             dump_ = dump_state::idle;    // старый лог сейчас будет стёрт
             log_.request_clear();
@@ -73,12 +81,17 @@ public:
 
     void on_temperature(float celsius, uint32_t now_ms) noexcept
     {
+        ++readings_;
         if (logging_ && !log_.append(now_ms, celsius))
         {
             logging_   = false;          // лог полон или очередь переполнена
             fault_ack_ = true;
         }
-        if (stream_) { (void)Bus::send(msg::temperature, celsius); }
+        if (stream_)
+        {
+            temperature_ = celsius;      // не ушло: повторим в poll()
+            send_temperature();
+        }
     }
 
     // Вызывать из main loop: двигает flash и выгрузку, ничего не ждёт.
@@ -86,17 +99,17 @@ public:
     {
         log_.poll(now_ms);
         report_log_events();
-        send_dump();
+        send_temperature();              // раньше кадров лога
+        if (!temperature_) { send_dump(); }  // температура вперёд
         log_.poll(now_ms);               // сразу запустить запрошенное чтение
     }
 
-    // true: засыпать нельзя.
-    [[nodiscard]] bool needs_cpu() const noexcept
-    {
-        // во время выгрузки ждём место в TX FIFO (без прерывания по TX)
-        return log_.needs_cpu() || start_ack_.has_value() || fault_ack_ ||
-               (dump_ != dump_state::idle && !log_.in_flight());
-    }
+    // true: засыпать нельзя. Место в TX FIFO ждём во сне (прерывание TFE).
+    [[nodiscard]] bool needs_cpu() const noexcept { return log_.needs_cpu(); }
+
+    // диагностика: измерений получено / кадров температуры принято в TX FIFO
+    [[nodiscard]] uint32_t readings() const noexcept { return readings_; }
+    [[nodiscard]] uint32_t sent() const noexcept { return sent_; }
 
     [[nodiscard]] bool busy() const noexcept { return dump_ != dump_state::idle; }
 
@@ -127,6 +140,16 @@ private:
         }
     }
 
+    // Хранится только последнее значение: устаревшая температура не нужна.
+    void send_temperature() noexcept
+    {
+        if (temperature_ && Bus::send(msg::temperature, *temperature_))
+        {
+            temperature_ = std::nullopt;
+            ++sent_;
+        }
+    }
+
     void send_dump() noexcept
     {
         if (dump_ == dump_state::header)
@@ -135,39 +158,50 @@ private:
             dump_ = dump_state::data;
         }
 
-        for (uint32_t i = 0; i < burst && dump_ == dump_state::data; ++i)
+        // заполняем TX FIFO, пока принимает
+        while (dump_ == dump_state::data)
         {
             if (dump_pos_ >= dump_total_ || log_.read_failed())
             {
                 dump_ = dump_state::idle;
                 log_.cancel_read();
-                break;
+                return;
             }
+            // страница (16 записей) кратна кадру (4 записи)
             if (!log_.page_has(dump_pos_))
             {
                 if (!log_.read_pending()) { log_.request_page(dump_pos_); }
-                break;
+                return;
             }
-            const auto r = log_.record(dump_pos_);
-            if (!r)
+
+            log_chunk chunk{};
+            uint32_t n = 0;
+            for (; n < chunk.size() && dump_pos_ + n < dump_total_; ++n)
             {
-                dump_ = dump_state::idle; // повреждённая запись
-                break;
+                const auto r = log_.record(dump_pos_ + n);
+                if (!r)
+                {
+                    dump_ = dump_state::idle; // повреждённая запись
+                    return;
+                }
+                chunk[n] = *r;
             }
-            if (!Bus::send(msg::log_data, *r)) { break; } // FIFO занят
-            ++dump_pos_;
+            if (!Bus::send(msg::log_data, chunk)) { return; } // FIFO полон
+            dump_pos_ += n;
         }
     }
 
     enum class dump_state : uint8_t { idle, header, data };
 
-    static constexpr uint32_t burst = 8U;
 
     Log&       log_;
     bool       stream_     = false;
     bool       logging_    = false;
     dump_state dump_       = dump_state::idle;
     std::optional<bool> start_ack_{};
+    std::optional<float> temperature_{};
+    uint32_t   readings_ = 0;
+    uint32_t   sent_ = 0;
     bool       fault_ack_  = false;
     uint32_t   dump_pos_   = 0;
     uint32_t   dump_total_ = 0;

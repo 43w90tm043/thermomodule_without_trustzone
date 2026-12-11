@@ -1,6 +1,6 @@
 ###############################################################################
 #
-# IAR ELF Linker V10.10.2.628/W64 for ARM                 10/Dec/2026  16:23:31
+# IAR ELF Linker V10.10.2.628/W64 for ARM                 11/Dec/2026  19:10:01
 # Copyright 2007-2026 IAR Systems AB.
 #
 #    Output file  =
@@ -75,157 +75,153 @@ initialize by copy {  rw };
   .intvec            ro code   0x800'0000          4   0x234  startup_stm32u385xx.o [2]
                              - 0x800'0234              0x234
 
-"P1":                                                 0x6d4a
-  .text              ro code   0x800'0234          4  0x1994  main.o [1]
-  .text              ro code   0x800'1bc8          4   0x230  I64DivMod.o [5]
-  .text              ro code   0x800'1df8          4    0x78  main.o [1]
-  .text              ro code   0x800'1e70          4    0xa6  ABImemcpy.o [5]
-  .text              ro code   0x800'1f16          2    0x7e  lz77_init_single.o [5]
-  .text              ro code   0x800'1f94          4    0x9c  system_stm32u3xx.o [2]
-  .text              ro code   0x800'2030          4   0x118  main.o [1]
-  .text              ro code   0x800'2148          4    0x66  main.o [1]
-  .rodata            const     0x800'21ae                0x1  main.o [1]
-  .rodata            const     0x800'21af                0x1  unwind_debug.o [6]
-  .text              ro code   0x800'21b0          4    0x78  main.o [1]
-  .text              ro code   0x800'2228          4    0x36  strlen.o [5]
-  .text              ro code   0x800'2260          4    0x68  memcmp.o [5]
-  .text              ro code   0x800'22c8          4    0x8c  main.o [1]
-  .text              ro code   0x800'2354          4    0x7c  main.o [1]
-  .text              ro code   0x800'23d0          4    0xc0  main.o [1]
-  .text              ro code   0x800'2490          4    0x60  main.o [1]
-  .text              ro code   0x800'24f0          4   0x104  main.o [1]
-  .text              ro code   0x800'25f4          4   0x19c  main.o [1]
-  .text              ro code   0x800'2790          4    0xb0  main.o [1]
-  .text              ro code   0x800'2840          4   0x16c  main.o [1]
-  .text              ro code   0x800'29ac          4   0x900  main.o [1]
-  .text              ro code   0x800'32ac          4   0x124  main.o [1]
-  .text              ro code   0x800'33d0          4    0x90  main.o [1]
-  .text              ro code   0x800'3460          4   0x284  main.o [1]
-  .text              ro code   0x800'36e4          2     0x2  main.o [1]
-  .text              ro code   0x800'36e8          4    0xb0  main.o [1]
-  .text              ro code   0x800'3798          4     0x6  ABImemclr4.o [5]
-  .text              ro code   0x800'379e          2    0xbe  main.o [1]
-  .text              ro code   0x800'385c          2    0x60  main.o [1]
-  .text              ro code   0x800'38bc          4    0x96  ABImemmove.o [5]
-  .text              ro code   0x800'3954          4   0x46c  main.o [1]
-  .text              ro code   0x800'3dc0          4    0x70  main.o [1]
-  .text              ro code   0x800'3e30          4    0x54  main.o [1]
-  .text              ro code   0x800'3e84          4    0xc4  main.o [1]
-  .text              ro code   0x800'3f48          4    0xc4  main.o [1]
-  .text              ro code   0x800'400c          4    0x50  main.o [1]
-  .text              ro code   0x800'405c          4   0x284  main.o [1]
-  .text              ro code   0x800'42e0          4    0xc4  main.o [1]
-  .text              ro code   0x800'43a4          4    0x5c  main.o [1]
-  .text              ro code   0x800'4400          4    0x3e  main.o [1]
-  .text              ro code   0x800'4440          4    0x64  main.o [1]
-  .text              ro code   0x800'44a4          2    0x5a  main.o [1]
-  .text              ro code   0x800'4500          4    0x60  main.o [1]
-  .text              ro code   0x800'4560          4     0x6  ABImemclr.o [5]
-  .text              ro code   0x800'4568          4   0x234  main.o [1]
-  .text              ro code   0x800'479c          4    0xec  main.o [1]
-  .text              ro code   0x800'4888          4    0xa0  main.o [1]
-  .text              ro code   0x800'4928          4    0xf4  main.o [1]
-  .text              ro code   0x800'4a1c          4   0x1f0  main.o [1]
-  .text              ro code   0x800'4c0c          4   0x180  main.o [1]
-  .text              ro code   0x800'4d8c          4   0x124  main.o [1]
-  .text              ro code   0x800'4eb0          2    0x36  main.o [1]
-  .text              ro code   0x800'4ee8          4   0x10c  main.o [1]
-  .text              ro code   0x800'4ff4          4   0x218  main.o [1]
-  .text              ro code   0x800'520c          4    0x32  ABImemset48.o [5]
-  .text              ro code   0x800'5240          4    0x84  main.o [1]
-  .text              ro code   0x800'52c4          4    0xfc  main.o [1]
-  .text              ro code   0x800'53c0          2    0x3e  main.o [1]
-  .text              ro code   0x800'53fe          2    0x46  main.o [1]
-  .text              ro code   0x800'5444          4    0x64  main.o [1]
-  .text              ro code   0x800'54a8          4    0x5e  ABImemset.o [5]
-  .text              ro code   0x800'5508          4   0x1a8  main.o [1]
-  .text              ro code   0x800'56b0          4    0xb8  main.o [1]
-  .text              ro code   0x800'5768          4    0xe0  main.o [1]
-  .text              ro code   0x800'5848          2    0x52  main.o [1]
-  .text              ro code   0x800'589c          4   0x1c0  main.o [1]
-  .text              ro code   0x800'5a5c          4    0xc0  main.o [1]
-  .text              ro code   0x800'5b1c          4    0xa0  main.o [1]
-  .text              ro code   0x800'5bbc          4    0x80  main.o [1]
-  .text              ro code   0x800'5c3c          4   0x130  main.o [1]
-  .text              ro code   0x800'5d6c          4   0x134  main.o [1]
-  .text              ro code   0x800'5ea0          4   0x2fc  main.o [1]
-  .rodata            const     0x800'619c          4   0x1f4  main.o [1]
-  .rodata            const     0x800'6390          4   0x1f4  main.o [1]
-  .text              ro code   0x800'6584          4   0x160  main.o [1]
-  .text              ro code   0x800'66e4          4   0x120  main.o [1]
-  .text              ro code   0x800'6804          4    0x74  main.o [1]
-  .text              ro code   0x800'6878          4    0x1c  main.o [1]
-  .rodata            const     0x800'6894          4   0x100  main.o [1]
-  .rodata            const     0x800'6994          4    0x9c  main.o [1]
-  .rodata            const     0x800'6a30          4    0x90  main.o [1]
-  .text              ro code   0x800'6ac0          4    0x48  main.o [1]
-  .rodata            const     0x800'6b08          4    0x40  main.o [1]
-  .text              ro code   0x800'6b48          2    0x38  zero_init3.o [5]
-  .rodata            const     0x800'6b80          4    0x2c  main.o [1]
-  .rodata            const     0x800'6bac          4    0x28  main.o [1]
-  .rodata            const     0x800'6bd4          4    0x28  main.o [1]
-  .rodata            const     0x800'6bfc          4    0x28  main.o [1]
-  .rodata            const     0x800'6c24          4    0x28  main.o [1]
-  .rodata            const     0x800'6c4c          4    0x28  main.o [1]
-  .rodata            const     0x800'6c74          4    0x28  main.o [1]
-  .rodata            const     0x800'6c9c          4    0x28  main.o [1]
-  .rodata            const     0x800'6cc4          4    0x28  main.o [1]
-  .rodata            const     0x800'6cec          4    0x28  main.o [1]
-  .rodata            const     0x800'6d14          4    0x28  main.o [1]
-  .text              ro code   0x800'6d3c          4    0x28  data_init.o [5]
-  .rodata            const     0x800'6d64          4    0x24  main.o [1]
-  .text              ro code   0x800'6d88          4    0x22  fpinit_M.o [4]
-  .iar.init_table    const     0x800'6dac          4    0x20  - Linker created -
-  .text              ro code   0x800'6dcc          4    0x1e  cstartup_M.o [5]
-  .text              ro code   0x800'6dec          4    0x1e  cmain.o [5]
-  .text              ro code   0x800'6e0a          2     0x4  exit.o [3]
-  .text              ro code   0x800'6e10          4     0x4  cexit.o [5]
-  .text              ro code   0x800'6e14          4     0xa  cexit_2.o [5]
-  .text              ro code   0x800'6e20          4    0x14  exit.o [6]
-  .text              ro code   0x800'6e34          4    0x1c  startup_stm32u385xx.o [2]
-  .rodata            const     0x800'6e50          4    0x18  main.o [1]
-  .rodata            const     0x800'6e68          4    0x14  main.o [1]
-  .rodata            const     0x800'6e7c          4    0x14  main.o [1]
-  .text              ro code   0x800'6e90          4    0x14  main.o [1]
-  .rodata            const     0x800'6ea4          4    0x10  main.o [1]
-  .rodata            const     0x800'6eb4          4    0x10  main.o [1]
-  .rodata            const     0x800'6ec4          4    0x10  main.o [1]
-  .rodata            const     0x800'6ed4          4     0x8  main.o [1]
-  .rodata            const     0x800'6edc          4     0x8  main.o [1]
-  .rodata            const     0x800'6ee4          4     0x8  main.o [1]
-  .rodata            const     0x800'6eec          4     0x4  main.o [1]
-  .rodata            const     0x800'6ef0          4     0x4  main.o [1]
-  .rodata            const     0x800'6ef4          4     0x4  main.o [1]
-  .rodata            const     0x800'6ef8          4     0x4  main.o [1]
-  .rodata            const     0x800'6efc          4     0x4  main.o [1]
-  .rodata            const     0x800'6f00          4     0x4  main.o [1]
-  .rodata            const     0x800'6f04          4     0x4  main.o [1]
-  .text              ro code   0x800'6f08          2     0x4  startup_stm32u385xx.o [2]
-  .rodata            const     0x800'6f0c                0x0  zero_init3.o [5]
-  .rodata            const     0x800'6f0c                0x0  lz77_init_single.o [5]
-  Initializer bytes  const     0x800'6f0c               0x72  <for P2-1>
-                             - 0x800'6f7e             0x6d4a
+"P1":                                                 0x6d8e
+  .text              ro code   0x800'0234          4  0x192c  main.o [1]
+  .text              ro code   0x800'1b60          4   0x230  I64DivMod.o [5]
+  .text              ro code   0x800'1d90          4    0x78  main.o [1]
+  .text              ro code   0x800'1e08          4    0xa6  ABImemcpy.o [5]
+  .text              ro code   0x800'1eae          2    0x7e  lz77_init_single.o [5]
+  .text              ro code   0x800'1f2c          4    0x9c  system_stm32u3xx.o [2]
+  .text              ro code   0x800'1fc8          4   0x118  main.o [1]
+  .text              ro code   0x800'20e0          4    0x66  main.o [1]
+  .rodata            const     0x800'2146                0x1  main.o [1]
+  .rodata            const     0x800'2147                0x1  unwind_debug.o [6]
+  .text              ro code   0x800'2148          4    0x78  main.o [1]
+  .text              ro code   0x800'21c0          4    0x36  strlen.o [5]
+  .text              ro code   0x800'21f8          4    0x68  memcmp.o [5]
+  .text              ro code   0x800'2260          4    0x8c  main.o [1]
+  .text              ro code   0x800'22ec          4    0x7c  main.o [1]
+  .text              ro code   0x800'2368          4    0xc0  main.o [1]
+  .text              ro code   0x800'2428          4    0x60  main.o [1]
+  .text              ro code   0x800'2488          4   0x104  main.o [1]
+  .text              ro code   0x800'258c          4   0x19c  main.o [1]
+  .text              ro code   0x800'2728          2     0x2  main.o [1]
+  .text              ro code   0x800'272c          4    0xb0  main.o [1]
+  .text              ro code   0x800'27dc          4   0x16c  main.o [1]
+  .text              ro code   0x800'2948          4   0x900  main.o [1]
+  .text              ro code   0x800'3248          4   0x124  main.o [1]
+  .text              ro code   0x800'336c          4    0x90  main.o [1]
+  .text              ro code   0x800'33fc          4   0x284  main.o [1]
+  .text              ro code   0x800'3680          4    0xb8  main.o [1]
+  .text              ro code   0x800'3738          4     0x6  ABImemclr4.o [5]
+  .text              ro code   0x800'373e          2    0x9a  main.o [1]
+  .text              ro code   0x800'37d8          2    0x60  main.o [1]
+  .text              ro code   0x800'3838          4    0x96  ABImemmove.o [5]
+  .text              ro code   0x800'38d0          4   0x46c  main.o [1]
+  .text              ro code   0x800'3d3c          4    0x70  main.o [1]
+  .text              ro code   0x800'3dac          4    0x54  main.o [1]
+  .text              ro code   0x800'3e00          4    0xc4  main.o [1]
+  .text              ro code   0x800'3ec4          4    0xc4  main.o [1]
+  .text              ro code   0x800'3f88          4    0x50  main.o [1]
+  .text              ro code   0x800'3fd8          4   0x284  main.o [1]
+  .text              ro code   0x800'425c          4    0xc4  main.o [1]
+  .text              ro code   0x800'4320          4    0x5c  main.o [1]
+  .text              ro code   0x800'437c          4    0x3e  main.o [1]
+  .text              ro code   0x800'43bc          4    0x64  main.o [1]
+  .text              ro code   0x800'4420          2    0x5a  main.o [1]
+  .text              ro code   0x800'447c          4    0x60  main.o [1]
+  .text              ro code   0x800'44dc          4     0x6  ABImemclr.o [5]
+  .text              ro code   0x800'44e4          4   0x234  main.o [1]
+  .text              ro code   0x800'4718          4    0xec  main.o [1]
+  .text              ro code   0x800'4804          4    0xa0  main.o [1]
+  .text              ro code   0x800'48a4          4    0xf4  main.o [1]
+  .text              ro code   0x800'4998          4   0x1f0  main.o [1]
+  .text              ro code   0x800'4b88          4   0x180  main.o [1]
+  .text              ro code   0x800'4d08          4   0x124  main.o [1]
+  .text              ro code   0x800'4e2c          2    0x36  main.o [1]
+  .text              ro code   0x800'4e64          4   0x10c  main.o [1]
+  .text              ro code   0x800'4f70          2    0x66  main.o [1]
+  .text              ro code   0x800'4fd8          4   0x24c  main.o [1]
+  .text              ro code   0x800'5224          4    0x32  ABImemset48.o [5]
+  .text              ro code   0x800'5258          4    0x84  main.o [1]
+  .text              ro code   0x800'52dc          4    0xfc  main.o [1]
+  .text              ro code   0x800'53d8          2    0x3e  main.o [1]
+  .text              ro code   0x800'5416          2    0x46  main.o [1]
+  .text              ro code   0x800'545c          4    0x64  main.o [1]
+  .text              ro code   0x800'54c0          4    0x5e  ABImemset.o [5]
+  .text              ro code   0x800'5520          4   0x1a8  main.o [1]
+  .text              ro code   0x800'56c8          4    0xb8  main.o [1]
+  .text              ro code   0x800'5780          4    0xe0  main.o [1]
+  .text              ro code   0x800'5860          2    0x52  main.o [1]
+  .text              ro code   0x800'58b4          4   0x1c0  main.o [1]
+  .text              ro code   0x800'5a74          4    0xc0  main.o [1]
+  .text              ro code   0x800'5b34          4    0xa0  main.o [1]
+  .text              ro code   0x800'5bd4          4    0x80  main.o [1]
+  .text              ro code   0x800'5c54          4   0x130  main.o [1]
+  .text              ro code   0x800'5d84          4   0x134  main.o [1]
+  .text              ro code   0x800'5eb8          4   0x2fc  main.o [1]
+  .rodata            const     0x800'61b4          4   0x1f4  main.o [1]
+  .rodata            const     0x800'63a8          4   0x1e0  main.o [1]
+  .text              ro code   0x800'6588          4   0x160  main.o [1]
+  .text              ro code   0x800'66e8          4   0x120  main.o [1]
+  .text              ro code   0x800'6808          4    0x74  main.o [1]
+  .text              ro code   0x800'687c          4    0x1c  main.o [1]
+  .rodata            const     0x800'6898          4   0x100  main.o [1]
+  .rodata            const     0x800'6998          4    0xd0  main.o [1]
+  .rodata            const     0x800'6a68          4    0x9c  main.o [1]
+  .text              ro code   0x800'6b04          4    0x48  main.o [1]
+  .rodata            const     0x800'6b4c          4    0x40  main.o [1]
+  .text              ro code   0x800'6b8c          2    0x38  zero_init3.o [5]
+  .rodata            const     0x800'6bc4          4    0x2c  main.o [1]
+  .rodata            const     0x800'6bf0          4    0x28  main.o [1]
+  .rodata            const     0x800'6c18          4    0x28  main.o [1]
+  .rodata            const     0x800'6c40          4    0x28  main.o [1]
+  .rodata            const     0x800'6c68          4    0x28  main.o [1]
+  .rodata            const     0x800'6c90          4    0x28  main.o [1]
+  .rodata            const     0x800'6cb8          4    0x28  main.o [1]
+  .rodata            const     0x800'6ce0          4    0x28  main.o [1]
+  .rodata            const     0x800'6d08          4    0x28  main.o [1]
+  .rodata            const     0x800'6d30          4    0x28  main.o [1]
+  .rodata            const     0x800'6d58          4    0x28  main.o [1]
+  .text              ro code   0x800'6d80          4    0x28  data_init.o [5]
+  .rodata            const     0x800'6da8          4    0x24  main.o [1]
+  .text              ro code   0x800'6dcc          4    0x22  fpinit_M.o [4]
+  .iar.init_table    const     0x800'6df0          4    0x20  - Linker created -
+  .text              ro code   0x800'6e10          4    0x1e  cstartup_M.o [5]
+  .text              ro code   0x800'6e30          4    0x1e  cmain.o [5]
+  .text              ro code   0x800'6e4e          2     0x4  exit.o [3]
+  .text              ro code   0x800'6e54          4     0x4  cexit.o [5]
+  .text              ro code   0x800'6e58          4     0xa  cexit_2.o [5]
+  .text              ro code   0x800'6e64          4    0x14  exit.o [6]
+  .text              ro code   0x800'6e78          4    0x1c  startup_stm32u385xx.o [2]
+  .rodata            const     0x800'6e94          4    0x18  main.o [1]
+  .rodata            const     0x800'6eac          4    0x14  main.o [1]
+  .rodata            const     0x800'6ec0          4    0x14  main.o [1]
+  .text              ro code   0x800'6ed4          4    0x14  main.o [1]
+  .rodata            const     0x800'6ee8          4    0x10  main.o [1]
+  .rodata            const     0x800'6ef8          4    0x10  main.o [1]
+  .rodata            const     0x800'6f08          4    0x10  main.o [1]
+  .rodata            const     0x800'6f18          4     0x8  main.o [1]
+  .rodata            const     0x800'6f20          4     0x8  main.o [1]
+  .rodata            const     0x800'6f28          4     0x8  main.o [1]
+  .rodata            const     0x800'6f30          4     0x4  main.o [1]
+  .rodata            const     0x800'6f34          4     0x4  main.o [1]
+  .rodata            const     0x800'6f38          4     0x4  main.o [1]
+  .rodata            const     0x800'6f3c          4     0x4  main.o [1]
+  .rodata            const     0x800'6f40          4     0x4  main.o [1]
+  .rodata            const     0x800'6f44          4     0x4  main.o [1]
+  .rodata            const     0x800'6f48          4     0x4  main.o [1]
+  .text              ro code   0x800'6f4c          2     0x4  startup_stm32u385xx.o [2]
+  .rodata            const     0x800'6f50                0x0  zero_init3.o [5]
+  .rodata            const     0x800'6f50                0x0  lz77_init_single.o [5]
+  Initializer bytes  const     0x800'6f50               0x72  <for P2-1>
+                             - 0x800'6fc2             0x6d8e
 
-"P2", part 1 of 3:                                    0x157d
-  P2-1                        0x2000'0000             0x157d  <Init block>
+"P2", part 1 of 3:                                    0x1591
+  P2-1                        0x2000'0000             0x1591  <Init block>
     .data            inited   0x2000'0000          4    0x10  main.o [1]
     .data            inited   0x2000'0010          4     0x4  main.o [1]
     .data            inited   0x2000'0014          4     0x8  main.o [1]
     .data            inited   0x2000'001c          4   0x268  main.o [1]
-    .data            inited   0x2000'0284          4  0x12f4  main.o [1]
-    .data            inited   0x2000'1578          4     0x4  system_stm32u3xx.o [2]
-    .data            inited   0x2000'157c                0x1  main.o [1]
-                            - 0x2000'157d             0x157d
+    .data            inited   0x2000'0284          4  0x1308  main.o [1]
+    .data            inited   0x2000'158c          4     0x4  system_stm32u3xx.o [2]
+    .data            inited   0x2000'1590                0x1  main.o [1]
+                            - 0x2000'1591             0x1591
 
 "P2", part 2 of 3:                                      0xe8
-  .bss               zero     0x2000'1580          4    0x80  main.o [1]
-  .bss               zero     0x2000'1600          4     0xc  main.o [1]
-  .bss               zero     0x2000'160c          4     0x8  main.o [1]
-  .bss               zero     0x2000'1614          4     0x4  main.o [1]
-  .bss               zero     0x2000'1618          4     0x4  main.o [1]
-  .bss               zero     0x2000'161c          4     0x4  main.o [1]
-  .bss               zero     0x2000'1620          4     0x4  main.o [1]
-  .bss               zero     0x2000'1624          4     0x4  main.o [1]
+  .bss               zero     0x2000'1594          4    0x80  main.o [1]
+  .bss               zero     0x2000'1614          4     0xc  main.o [1]
+  .bss               zero     0x2000'1620          4     0x8  main.o [1]
   .bss               zero     0x2000'1628          4     0x4  main.o [1]
   .bss               zero     0x2000'162c          4     0x4  main.o [1]
   .bss               zero     0x2000'1630          4     0x4  main.o [1]
@@ -237,39 +233,45 @@ initialize by copy {  rw };
   .bss               zero     0x2000'1648          4     0x4  main.o [1]
   .bss               zero     0x2000'164c          4     0x4  main.o [1]
   .bss               zero     0x2000'1650          4     0x4  main.o [1]
-  .bss               zero     0x2000'1654          2     0x2  main.o [1]
-  .bss               zero     0x2000'1656                0x1  main.o [1]
-  .bss               zero     0x2000'1657                0x1  main.o [1]
-  .bss               zero     0x2000'1658                0x1  main.o [1]
-  .bss               zero     0x2000'1659                0x1  main.o [1]
-  .bss               zero     0x2000'165a                0x1  main.o [1]
-  .bss               zero     0x2000'165b                0x1  main.o [1]
-  .bss               zero     0x2000'165c                0x1  main.o [1]
-  .bss               zero     0x2000'165d                0x1  main.o [1]
-  .bss               zero     0x2000'165e                0x1  main.o [1]
-  .bss               zero     0x2000'165f                0x1  main.o [1]
-  .bss               zero     0x2000'1660                0x1  main.o [1]
-  .bss               zero     0x2000'1661                0x1  main.o [1]
-  .bss               zero     0x2000'1662                0x1  main.o [1]
-  .bss               zero     0x2000'1663                0x1  main.o [1]
-  .bss               zero     0x2000'1664                0x1  main.o [1]
-  .bss               zero     0x2000'1665                0x1  main.o [1]
-  .bss               zero     0x2000'1666                0x1  main.o [1]
-  .bss               zero     0x2000'1667                0x1  main.o [1]
-                            - 0x2000'1668               0xe8
+  .bss               zero     0x2000'1654          4     0x4  main.o [1]
+  .bss               zero     0x2000'1658          4     0x4  main.o [1]
+  .bss               zero     0x2000'165c          4     0x4  main.o [1]
+  .bss               zero     0x2000'1660          4     0x4  main.o [1]
+  .bss               zero     0x2000'1664          4     0x4  main.o [1]
+  .bss               zero     0x2000'1668          2     0x2  main.o [1]
+  .bss               zero     0x2000'166a                0x1  main.o [1]
+  .bss               zero     0x2000'166b                0x1  main.o [1]
+  .bss               zero     0x2000'166c                0x1  main.o [1]
+  .bss               zero     0x2000'166d                0x1  main.o [1]
+  .bss               zero     0x2000'166e                0x1  main.o [1]
+  .bss               zero     0x2000'166f                0x1  main.o [1]
+  .bss               zero     0x2000'1670                0x1  main.o [1]
+  .bss               zero     0x2000'1671                0x1  main.o [1]
+  .bss               zero     0x2000'1672                0x1  main.o [1]
+  .bss               zero     0x2000'1673                0x1  main.o [1]
+  .bss               zero     0x2000'1674                0x1  main.o [1]
+  .bss               zero     0x2000'1675                0x1  main.o [1]
+  .bss               zero     0x2000'1676                0x1  main.o [1]
+  .bss               zero     0x2000'1677                0x1  main.o [1]
+  .bss               zero     0x2000'1678                0x1  main.o [1]
+  .bss               zero     0x2000'1679                0x1  main.o [1]
+  .bss               zero     0x2000'167a                0x1  main.o [1]
+  .bss               zero     0x2000'167b                0x1  main.o [1]
+                            - 0x2000'167c               0xe8
 
-"P2", part 3 of 3:                                     0x400
-  CSTACK                      0x2000'1668          8   0x400  <Block>
-    CSTACK           uninit   0x2000'1668              0x400  <Block tail>
-                            - 0x2000'1a68              0x400
+"P2", part 3 of 3:                                    0x1000
+  CSTACK                      0x2000'1680          8  0x1000  <Block>
+    CSTACK           uninit   0x2000'1680             0x1000  <Block tail>
+                            - 0x2000'2680             0x1000
 
 Unused ranges:
 
          From           To      Size
          ----           --      ----
-   0x800'6f7e   0x80f'ffff  0xf'9082
-  0x2000'157d  0x2000'157f       0x3
-  0x2000'1a68  0x2002'ffff  0x2'e598
+   0x800'6fc2   0x80f'ffff  0xf'903e
+  0x2000'1591  0x2000'1593       0x3
+  0x2000'167c  0x2000'167f       0x4
+  0x2000'2680  0x2002'ffff  0x2'd980
 
 
 *******************************************************************************
@@ -280,13 +282,13 @@ Unused ranges:
           -------      ----
 Zero (__iar_zero_init3)
     1 destination range, total size 0xe8:
-          0x2000'1580    0xe8
+          0x2000'1594    0xe8
 
 Copy/lz77 (__iar_lz77_init_single3)
     1 source range, total size 0x72 (2% of destination):
-           0x800'6f0c    0x72
-    1 destination range, total size 0x157d:
-          0x2000'0000  0x157d
+           0x800'6f50    0x72
+    1 destination range, total size 0x1591:
+          0x2000'0000  0x1591
 
 
 
@@ -301,9 +303,9 @@ command line/config:
     Total:
 
 C:\Documents\IAREWARM\thermomodule_without_trustzone\Debug\Obj: [1]
-    main.o                  23'806    2'379    5'729
+    main.o                  23'828    2'422    5'749
     ------------------------------------------------
-    Total:                  23'806    2'379    5'729
+    Total:                  23'828    2'422    5'749
 
 C:\Documents\IAREWARM\thermomodule_without_trustzone\Debug\Obj\CMSIS_13545061835669826545.dir: [2]
     startup_stm32u385xx.o      596
@@ -347,10 +349,10 @@ shb_l.a: [6]
     ------------------------------------------------
     Total:                      20        1
 
-    Gaps                        26        2
-    Linker created                       32    1'024
+    Gaps                        28        2
+    Linker created                       33    4'096
 ----------------------------------------------------
-    Grand Total:            26'128    2'414    6'757
+    Grand Total:            26'152    2'458    9'849
 
 
 *******************************************************************************
@@ -359,32 +361,32 @@ shb_l.a: [6]
 
 Entry                       Address    Size  Type      Object
 -----                       -------    ----  ----      ------
-.iar.init_table$$Base    0x800'6dac           --   Gb  - Linker created -
-.iar.init_table$$Limit   0x800'6dcc           --   Gb  - Linker created -
-?main                    0x800'6ded          Code  Gb  cmain.o [5]
-AHBPrescTable            0x800'2020    0x10  Data  Gb  system_stm32u3xx.o [2]
-CSTACK$$Base            0x2000'1668           --   Gb  - Linker created -
-CSTACK$$Limit           0x2000'1a68           --   Gb  - Linker created -
-EXTI2_IRQHandler         0x800'1909    0x3a  Code  Gb  main.o [1]
-FDCAN1_IT0_IRQHandler    0x800'1a65    0x34  Code  Gb  main.o [1]
+.iar.init_table$$Base    0x800'6df0           --   Gb  - Linker created -
+.iar.init_table$$Limit   0x800'6e10           --   Gb  - Linker created -
+?main                    0x800'6e31          Code  Gb  cmain.o [5]
+AHBPrescTable            0x800'1fb8    0x10  Data  Gb  system_stm32u3xx.o [2]
+CSTACK$$Base            0x2000'1680           --   Gb  - Linker created -
+CSTACK$$Limit           0x2000'2680           --   Gb  - Linker created -
+EXTI2_IRQHandler         0x800'188d    0x3a  Code  Gb  main.o [1]
+FDCAN1_IT0_IRQHandler    0x800'19f3    0x34  Code  Gb  main.o [1]
 GPDMA1_Channel9_IRQHandler
-                         0x800'1a0d    0x58  Code  Gb  main.o [1]
-NMI_Handler              0x800'6f09          Code  Wk  startup_stm32u385xx.o [2]
-OCTOSPI1_IRQHandler      0x800'197d    0x8a  Code  Gb  main.o [1]
-Region$$Table$$Base      0x800'6dac           --   Gb  - Linker created -
-Region$$Table$$Limit     0x800'6dcc           --   Gb  - Linker created -
-Reset_Handler            0x800'6e35          Code  Wk  startup_stm32u385xx.o [2]
-SPI1_IRQHandler          0x800'194d    0x30  Code  Gb  main.o [1]
+                         0x800'199b    0x58  Code  Gb  main.o [1]
+NMI_Handler              0x800'6f4d          Code  Wk  startup_stm32u385xx.o [2]
+OCTOSPI1_IRQHandler      0x800'1911    0x8a  Code  Gb  main.o [1]
+Region$$Table$$Base      0x800'6df0           --   Gb  - Linker created -
+Region$$Table$$Limit     0x800'6e10           --   Gb  - Linker created -
+Reset_Handler            0x800'6e79          Code  Wk  startup_stm32u385xx.o [2]
+SPI1_IRQHandler          0x800'18cd    0x30  Code  Gb  main.o [1]
 SysTick_Handler          0x800'0285    0x16  Code  Gb  main.o [1]
-SystemCoreClock         0x2000'1578     0x4  Data  Gb  system_stm32u3xx.o [2]
-SystemCoreClockUpdate    0x800'1fa1    0x62  Code  Gb  system_stm32u3xx.o [2]
-SystemInit               0x800'1f95     0xc  Code  Gb  system_stm32u3xx.o [2]
+SystemCoreClock         0x2000'158c     0x4  Data  Gb  system_stm32u3xx.o [2]
+SystemCoreClockUpdate    0x800'1f39    0x62  Code  Gb  system_stm32u3xx.o [2]
+SystemInit               0x800'1f2d     0xc  Code  Gb  system_stm32u3xx.o [2]
 [local to main_cpp]::<unnamed>::g_cal
-                        0x2000'14f4    0x80  Data  Lc  main.o [1]
+                        0x2000'1508    0x80  Data  Lc  main.o [1]
 [local to main_cpp]::<unnamed>::g_cal_n
-                        0x2000'04d8     0x4  Data  Lc  main.o [1]
+                        0x2000'04ec     0x4  Data  Lc  main.o [1]
 [local to main_cpp]::<unnamed>::g_dropped_readings
-                        0x2000'1574     0x4  Data  Lc  main.o [1]
+                        0x2000'1588     0x4  Data  Lc  main.o [1]
 [local to main_cpp]::<unnamed>::g_readings
                         0x2000'0284    0x88  Data  Lc  main.o [1]
 [local to main_cpp]::on_reading(stm32u3::sensors::reading const &)
@@ -396,314 +398,316 @@ SystemInit               0x800'1f95     0xc  Code  Gb  system_stm32u3xx.o [2]
 __Vectors                0x800'0000           --   Gb  startup_stm32u385xx.o [2]
 __Vectors_End            0x800'0234          Data  Gb  startup_stm32u385xx.o [2]
 __Vectors_Size {Abs}          0x234           --   Gb  startup_stm32u385xx.o [2]
-__aeabi_memclr           0x800'4561          Code  Gb  ABImemclr.o [5]
-__aeabi_memclr4          0x800'3799          Code  Gb  ABImemclr4.o [5]
-__aeabi_memcpy           0x800'1e71          Code  Gb  ABImemcpy.o [5]
-__aeabi_memcpy4          0x800'1e91          Code  Gb  ABImemcpy.o [5]
-__aeabi_memcpy8          0x800'1e91          Code  Gb  ABImemcpy.o [5]
-__aeabi_memmove          0x800'38bd          Code  Gb  ABImemmove.o [5]
-__aeabi_memmove4         0x800'38bd          Code  Gb  ABImemmove.o [5]
-__aeabi_memmove8         0x800'38bd          Code  Gb  ABImemmove.o [5]
-__aeabi_uldivmod         0x800'1bc9          Code  Gb  I64DivMod.o [5]
-__cmain                  0x800'6ded          Code  Gb  cmain.o [5]
-__exit                   0x800'6e21    0x14  Code  Gb  exit.o [6]
-__iar_Memset4_word       0x800'520d          Code  Gb  ABImemset48.o [5]
-__iar_Memset8_word       0x800'520d          Code  Gb  ABImemset48.o [5]
-__iar_Memset_word        0x800'54a9          Code  Gb  ABImemset.o [5]
-__iar_data_init3         0x800'6d3d    0x28  Code  Gb  data_init.o [5]
-__iar_debug_exceptions   0x800'21af     0x1  Data  Gb  unwind_debug.o [6]
-__iar_init_vfp           0x800'6d89          Code  Gb  fpinit_M.o [4]
+__aeabi_memclr           0x800'44dd          Code  Gb  ABImemclr.o [5]
+__aeabi_memclr4          0x800'3739          Code  Gb  ABImemclr4.o [5]
+__aeabi_memcpy           0x800'1e09          Code  Gb  ABImemcpy.o [5]
+__aeabi_memcpy4          0x800'1e29          Code  Gb  ABImemcpy.o [5]
+__aeabi_memcpy8          0x800'1e29          Code  Gb  ABImemcpy.o [5]
+__aeabi_memmove          0x800'3839          Code  Gb  ABImemmove.o [5]
+__aeabi_memmove4         0x800'3839          Code  Gb  ABImemmove.o [5]
+__aeabi_memmove8         0x800'3839          Code  Gb  ABImemmove.o [5]
+__aeabi_uldivmod         0x800'1b61          Code  Gb  I64DivMod.o [5]
+__cmain                  0x800'6e31          Code  Gb  cmain.o [5]
+__exit                   0x800'6e65    0x14  Code  Gb  exit.o [6]
+__iar_Memset4_word       0x800'5225          Code  Gb  ABImemset48.o [5]
+__iar_Memset8_word       0x800'5225          Code  Gb  ABImemset48.o [5]
+__iar_Memset_word        0x800'54c1          Code  Gb  ABImemset.o [5]
+__iar_data_init3         0x800'6d81    0x28  Code  Gb  data_init.o [5]
+__iar_debug_exceptions   0x800'2147     0x1  Data  Gb  unwind_debug.o [6]
+__iar_init_vfp           0x800'6dcd          Code  Gb  fpinit_M.o [4]
 __iar_lz77_init_single3
-                         0x800'1f17    0x7e  Code  Gb  lz77_init_single.o [5]
-__iar_program_start      0x800'6dcd          Code  Gb  cstartup_M.o [5]
-__iar_zero_init3         0x800'6b49    0x38  Code  Gb  zero_init3.o [5]
+                         0x800'1eaf    0x7e  Code  Gb  lz77_init_single.o [5]
+__iar_program_start      0x800'6e11          Code  Gb  cstartup_M.o [5]
+__iar_zero_init3         0x800'6b8d    0x38  Code  Gb  zero_init3.o [5]
 __vector_table           0x800'0000          Data  Gb  startup_stm32u385xx.o [2]
-_call_main               0x800'6df9          Code  Gb  cmain.o [5]
-_exit                    0x800'6e11          Code  Gb  cexit.o [5]
-_exit_2                  0x800'6e15          Code  Gb  cexit_2.o [5]
+_call_main               0x800'6e3d          Code  Gb  cmain.o [5]
+_exit                    0x800'6e55          Code  Gb  cexit.o [5]
+_exit_2                  0x800'6e59          Code  Gb  cexit_2.o [5]
 app::controller<can_bus, app::flash_log<stm32u3::qspi::w25q512jv::driver<stm32u3::qspi::controller<(unsigned int)2415919104, (IRQn_Type)76, stm32u3::qspi::w25q512jv::device_traits, stm32u3::gpdma::channel<(unsigned int)9>, stm32u3::gpdma::channel<(unsigned int)10>, (unsigned int)40, (unsigned int)40, (unsigned int)3>, stm32u3::qspi::w25q512jv::default_timeouts>, stm32u3::qspi::controller<(unsigned int)2415919104, (IRQn_Type)76, stm32u3::qspi::w25q512jv::device_traits, stm32u3::gpdma::channel<(unsigned int)9>, stm32u3::gpdma::channel<(unsigned int)10>, (unsigned int)40, (unsigned int)40, (unsigned int)3>, (unsigned int)33554432, (unsigned int)4194304>>::on_temperature(float, unsigned int)
-                         0x800'379f    0xbe  Code  Wk  main.o [1]
+                         0x800'373f    0x9a  Code  Wk  main.o [1]
 app::controller<can_bus, app::flash_log<stm32u3::qspi::w25q512jv::driver<stm32u3::qspi::controller<(unsigned int)2415919104, (IRQn_Type)76, stm32u3::qspi::w25q512jv::device_traits, stm32u3::gpdma::channel<(unsigned int)9>, stm32u3::gpdma::channel<(unsigned int)10>, (unsigned int)40, (unsigned int)40, (unsigned int)3>, stm32u3::qspi::w25q512jv::default_timeouts>, stm32u3::qspi::controller<(unsigned int)2415919104, (IRQn_Type)76, stm32u3::qspi::w25q512jv::device_traits, stm32u3::gpdma::channel<(unsigned int)9>, stm32u3::gpdma::channel<(unsigned int)10>, (unsigned int)40, (unsigned int)40, (unsigned int)3>, (unsigned int)33554432, (unsigned int)4194304>>::poll(unsigned int)
-                         0x800'36e9    0xb0  Code  Wk  main.o [1]
+                         0x800'3681    0xb8  Code  Wk  main.o [1]
 app::controller<can_bus, app::flash_log<stm32u3::qspi::w25q512jv::driver<stm32u3::qspi::controller<(unsigned int)2415919104, (IRQn_Type)76, stm32u3::qspi::w25q512jv::device_traits, stm32u3::gpdma::channel<(unsigned int)9>, stm32u3::gpdma::channel<(unsigned int)10>, (unsigned int)40, (unsigned int)40, (unsigned int)3>, stm32u3::qspi::w25q512jv::default_timeouts>, stm32u3::qspi::controller<(unsigned int)2415919104, (IRQn_Type)76, stm32u3::qspi::w25q512jv::device_traits, stm32u3::gpdma::channel<(unsigned int)9>, stm32u3::gpdma::channel<(unsigned int)10>, (unsigned int)40, (unsigned int)40, (unsigned int)3>, (unsigned int)33554432, (unsigned int)4194304>>::send_dump()
-                         0x800'4ff5   0x218  Code  Wk  main.o [1]
+                         0x800'4fd9   0x24c  Code  Wk  main.o [1]
+app::controller<can_bus, app::flash_log<stm32u3::qspi::w25q512jv::driver<stm32u3::qspi::controller<(unsigned int)2415919104, (IRQn_Type)76, stm32u3::qspi::w25q512jv::device_traits, stm32u3::gpdma::channel<(unsigned int)9>, stm32u3::gpdma::channel<(unsigned int)10>, (unsigned int)40, (unsigned int)40, (unsigned int)3>, stm32u3::qspi::w25q512jv::default_timeouts>, stm32u3::qspi::controller<(unsigned int)2415919104, (IRQn_Type)76, stm32u3::qspi::w25q512jv::device_traits, stm32u3::gpdma::channel<(unsigned int)9>, stm32u3::gpdma::channel<(unsigned int)10>, (unsigned int)40, (unsigned int)40, (unsigned int)3>, (unsigned int)33554432, (unsigned int)4194304>>::send_temperature()
+                         0x800'4f71    0x66  Code  Wk  main.o [1]
 app::flash_log<stm32u3::qspi::w25q512jv::driver<stm32u3::qspi::controller<(unsigned int)2415919104, (IRQn_Type)76, stm32u3::qspi::w25q512jv::device_traits, stm32u3::gpdma::channel<(unsigned int)9>, stm32u3::gpdma::channel<(unsigned int)10>, (unsigned int)40, (unsigned int)40, (unsigned int)3>, stm32u3::qspi::w25q512jv::default_timeouts>, stm32u3::qspi::controller<(unsigned int)2415919104, (IRQn_Type)76, stm32u3::qspi::w25q512jv::device_traits, stm32u3::gpdma::channel<(unsigned int)9>, stm32u3::gpdma::channel<(unsigned int)10>, (unsigned int)40, (unsigned int)40, (unsigned int)3>, (unsigned int)33554432, (unsigned int)4194304>::done_
-                        0x2000'1667     0x1  Data  Wk  main.o [1]
+                        0x2000'167b     0x1  Data  Wk  main.o [1]
 app::flash_log<stm32u3::qspi::w25q512jv::driver<stm32u3::qspi::controller<(unsigned int)2415919104, (IRQn_Type)76, stm32u3::qspi::w25q512jv::device_traits, stm32u3::gpdma::channel<(unsigned int)9>, stm32u3::gpdma::channel<(unsigned int)10>, (unsigned int)40, (unsigned int)40, (unsigned int)3>, stm32u3::qspi::w25q512jv::default_timeouts>, stm32u3::qspi::controller<(unsigned int)2415919104, (IRQn_Type)76, stm32u3::qspi::w25q512jv::device_traits, stm32u3::gpdma::channel<(unsigned int)9>, stm32u3::gpdma::channel<(unsigned int)10>, (unsigned int)40, (unsigned int)40, (unsigned int)3>, (unsigned int)33554432, (unsigned int)4194304>::fail()
-                         0x800'5849    0x52  Code  Wk  main.o [1]
+                         0x800'5861    0x52  Code  Wk  main.o [1]
 app::flash_log<stm32u3::qspi::w25q512jv::driver<stm32u3::qspi::controller<(unsigned int)2415919104, (IRQn_Type)76, stm32u3::qspi::w25q512jv::device_traits, stm32u3::gpdma::channel<(unsigned int)9>, stm32u3::gpdma::channel<(unsigned int)10>, (unsigned int)40, (unsigned int)40, (unsigned int)3>, stm32u3::qspi::w25q512jv::default_timeouts>, stm32u3::qspi::controller<(unsigned int)2415919104, (IRQn_Type)76, stm32u3::qspi::w25q512jv::device_traits, stm32u3::gpdma::channel<(unsigned int)9>, stm32u3::gpdma::channel<(unsigned int)10>, (unsigned int)40, (unsigned int)40, (unsigned int)3>, (unsigned int)33554432, (unsigned int)4194304>::on_done(bool)
-                         0x800'6e91    0x14  Code  Wk  main.o [1]
+                         0x800'6ed5    0x14  Code  Wk  main.o [1]
 app::flash_log<stm32u3::qspi::w25q512jv::driver<stm32u3::qspi::controller<(unsigned int)2415919104, (IRQn_Type)76, stm32u3::qspi::w25q512jv::device_traits, stm32u3::gpdma::channel<(unsigned int)9>, stm32u3::gpdma::channel<(unsigned int)10>, (unsigned int)40, (unsigned int)40, (unsigned int)3>, stm32u3::qspi::w25q512jv::default_timeouts>, stm32u3::qspi::controller<(unsigned int)2415919104, (IRQn_Type)76, stm32u3::qspi::w25q512jv::device_traits, stm32u3::gpdma::channel<(unsigned int)9>, stm32u3::gpdma::channel<(unsigned int)10>, (unsigned int)40, (unsigned int)40, (unsigned int)3>, (unsigned int)33554432, (unsigned int)4194304>::poll(unsigned int)
-                         0x800'4ee9   0x10c  Code  Wk  main.o [1]
+                         0x800'4e65   0x10c  Code  Wk  main.o [1]
 app::flash_log<stm32u3::qspi::w25q512jv::driver<stm32u3::qspi::controller<(unsigned int)2415919104, (IRQn_Type)76, stm32u3::qspi::w25q512jv::device_traits, stm32u3::gpdma::channel<(unsigned int)9>, stm32u3::gpdma::channel<(unsigned int)10>, (unsigned int)40, (unsigned int)40, (unsigned int)3>, stm32u3::qspi::w25q512jv::default_timeouts>, stm32u3::qspi::controller<(unsigned int)2415919104, (IRQn_Type)76, stm32u3::qspi::w25q512jv::device_traits, stm32u3::gpdma::channel<(unsigned int)9>, stm32u3::gpdma::channel<(unsigned int)10>, (unsigned int)40, (unsigned int)40, (unsigned int)3>, (unsigned int)33554432, (unsigned int)4194304>::start_next(unsigned int)
-                         0x800'589d   0x1c0  Code  Wk  main.o [1]
+                         0x800'58b5   0x1c0  Code  Wk  main.o [1]
 app::flash_log<stm32u3::qspi::w25q512jv::driver<stm32u3::qspi::controller<(unsigned int)2415919104, (IRQn_Type)76, stm32u3::qspi::w25q512jv::device_traits, stm32u3::gpdma::channel<(unsigned int)9>, stm32u3::gpdma::channel<(unsigned int)10>, (unsigned int)40, (unsigned int)40, (unsigned int)3>, stm32u3::qspi::w25q512jv::default_timeouts>, stm32u3::qspi::controller<(unsigned int)2415919104, (IRQn_Type)76, stm32u3::qspi::w25q512jv::device_traits, stm32u3::gpdma::channel<(unsigned int)9>, stm32u3::gpdma::channel<(unsigned int)10>, (unsigned int)40, (unsigned int)40, (unsigned int)3>, (unsigned int)33554432, (unsigned int)4194304>::wait_flash(app::flash_log<stm32u3::qspi::w25q512jv::driver<stm32u3::qspi::controller<(unsigned int)2415919104, (IRQn_Type)76, stm32u3::qspi::w25q512jv::device_traits, stm32u3::gpdma::channel<(unsigned int)9>, stm32u3::gpdma::channel<(unsigned int)10>, (unsigned int)40, (unsigned int)40, (unsigned int)3>, stm32u3::qspi::w25q512jv::default_timeouts>, stm32u3::qspi::controller<(unsigned int)2415919104, (IRQn_Type)76, stm32u3::qspi::w25q512jv::device_traits, stm32u3::gpdma::channel<(unsigned int)9>, stm32u3::gpdma::channel<(unsigned int)10>, (unsigned int)40, (unsigned int)40, (unsigned int)3>, (unsigned int)33554432, (unsigned int)4194304>::state, unsigned int)
-                         0x800'5a5d    0xc0  Code  Wk  main.o [1]
+                         0x800'5a75    0xc0  Code  Wk  main.o [1]
 bool can_bus::send<app::ack_packet>(unsigned short, app::ack_packet const &)
-                         0x800'385d    0x60  Code  Wk  main.o [1]
-exit                     0x800'6e0b     0x4  Code  Gb  exit.o [3]
-g_control               0x2000'04c4    0x14  Data  Lc  main.o [1]
-g_hcan                  0x2000'04dc  0x1018  Data  Lc  main.o [1]
+                         0x800'37d9    0x60  Code  Wk  main.o [1]
+exit                     0x800'6e4f     0x4  Code  Gb  exit.o [3]
+g_control               0x2000'04c4    0x28  Data  Lc  main.o [1]
+g_hcan                  0x2000'04f0  0x1018  Data  Lc  main.o [1]
 g_log                   0x2000'030c   0x1b8  Data  Lc  main.o [1]
 hcan::Config::MaxCanData
-                         0x800'6f04     0x4  Data  Wk  main.o [1]
+                         0x800'6f48     0x4  Data  Wk  main.o [1]
 hcan::MessageId::decode(unsigned int)
-                         0x800'53c1    0x3e  Code  Wk  main.o [1]
+                         0x800'53d9    0x3e  Code  Wk  main.o [1]
 hcan::Protocol<(unsigned int)4096, (unsigned int)1>::receive(hcan::CanFdFrame const &, unsigned int)
-                         0x800'3955   0x46c  Code  Wk  main.o [1]
+                         0x800'38d1   0x46c  Code  Wk  main.o [1]
 hcan::Reassembler<(unsigned int)4096, (unsigned int)1>::find_slot(hcan::MessageId const &, unsigned short)
-                         0x800'53ff    0x46  Code  Wk  main.o [1]
+                         0x800'5417    0x46  Code  Wk  main.o [1]
 hcan::Tx::make_publish(unsigned char, unsigned short, unsigned char, unsigned char, std::span<unsigned char const, (unsigned int)4294967295>, hcan::CanFdFrame &)
-                         0x800'5241    0x84  Code  Wk  main.o [1]
-main                     0x800'032d  0x1538  Code  Gb  main.o [1]
-main::can_cfg            0x800'6358    0x38  Data  Lc  main.o [1]
-memcmp                   0x800'2261          Code  Gb  memcmp.o [5]
+                         0x800'5259    0x84  Code  Wk  main.o [1]
+main                     0x800'032d  0x14de  Code  Gb  main.o [1]
+main::can_cfg            0x800'6370    0x38  Data  Lc  main.o [1]
+memcmp                   0x800'21f9          Code  Gb  memcmp.o [5]
 std::span<std::byte const, (unsigned int)4294967295>::extent
-                         0x800'6efc     0x4  Data  Wk  main.o [1]
+                         0x800'6f40     0x4  Data  Wk  main.o [1]
 std::span<unsigned char const, (unsigned int)2>::extent
-                         0x800'6ef0     0x4  Data  Wk  main.o [1]
+                         0x800'6f34     0x4  Data  Wk  main.o [1]
 std::span<unsigned char, (unsigned int)4>::extent
-                         0x800'6ef4     0x4  Data  Wk  main.o [1]
+                         0x800'6f38     0x4  Data  Wk  main.o [1]
 std::span<unsigned char, (unsigned int)64>::extent
-                         0x800'6ef8     0x4  Data  Wk  main.o [1]
-stm32u3::clock::ticks   0x2000'1614     0x4  Data  Wk  main.o [1]
+                         0x800'6f3c     0x4  Data  Wk  main.o [1]
+stm32u3::clock::ticks   0x2000'1628     0x4  Data  Wk  main.o [1]
 stm32u3::drivers::ads1262<stm32u3::spi::master<stm32u3::spi::spi1, stm32u3::gpio::pin<stm32u3::gpio::port_a, (unsigned int)1, stm32u3::gpio::pin_config{.mode=(stm32u3::gpio::mode)2, .speed=(stm32u3::gpio::speed)3, .af=(unsigned char)5}>, stm32u3::gpio::pin<stm32u3::gpio::port_b, (unsigned int)4, stm32u3::gpio::pin_config{.mode=(stm32u3::gpio::mode)2, .speed=(stm32u3::gpio::speed)3, .pull=(stm32u3::gpio::pull)1, .af=(unsigned char)5}>, stm32u3::gpio::pin<stm32u3::gpio::port_b, (unsigned int)5, stm32u3::gpio::pin_config{.mode=(stm32u3::gpio::mode)2, .speed=(stm32u3::gpio::speed)3, .af=(unsigned char)5}>, stm32u3::gpio::pin<stm32u3::gpio::port_a, (unsigned int)15, stm32u3::gpio::pin_config{.mode=(stm32u3::gpio::mode)1, .speed=(stm32u3::gpio::speed)3}>, stm32u3::gpio::pin<stm32u3::gpio::port_a, (unsigned int)2, stm32u3::gpio::pin_config{.mode=(stm32u3::gpio::mode)0, .exti=(stm32u3::gpio::exti_mode)1, .trigger=(stm32u3::gpio::exti_trigger)2}>, stm32u3::spi::master_config{.prescaler=(stm32u3::spi::prescaler)1073741824, .phase=(stm32u3::spi::phase)16777216, .polarity=(stm32u3::spi::polarity)0, .datasize=(stm32u3::spi::datasize)7, .nss=(stm32u3::spi::nss_mode)67108864, .drdy=(stm32u3::spi::drdy_level)0}>, stm32u3::gpio::pin<stm32u3::gpio::port_a, (unsigned int)15, stm32u3::gpio::pin_config{.mode=(stm32u3::gpio::mode)1, .speed=(stm32u3::gpio::speed)3}>, stm32u3::gpio::pin<stm32u3::gpio::port_a, (unsigned int)2, stm32u3::gpio::pin_config{.mode=(stm32u3::gpio::mode)0, .exti=(stm32u3::gpio::exti_mode)1, .trigger=(stm32u3::gpio::exti_trigger)2}>, stm32u3::gpio::pin<stm32u3::gpio::port_b, (unsigned int)7, stm32u3::gpio::pin_config{.mode=(stm32u3::gpio::mode)1, .speed=(stm32u3::gpio::speed)2}>, stm32u3::gpio::pin<stm32u3::gpio::port_b, (unsigned int)6, stm32u3::gpio::pin_config{.mode=(stm32u3::gpio::mode)1, .speed=(stm32u3::gpio::speed)2}>, stm32u3::drivers::hw_options{.spi_drdy_gated=(bool)1, .cs_setup_us=(unsigned int)1}>::apply_configuration()
-                         0x800'5509   0x1a8  Code  Wk  main.o [1]
+                         0x800'5521   0x1a8  Code  Wk  main.o [1]
 stm32u3::drivers::ads1262<stm32u3::spi::master<stm32u3::spi::spi1, stm32u3::gpio::pin<stm32u3::gpio::port_a, (unsigned int)1, stm32u3::gpio::pin_config{.mode=(stm32u3::gpio::mode)2, .speed=(stm32u3::gpio::speed)3, .af=(unsigned char)5}>, stm32u3::gpio::pin<stm32u3::gpio::port_b, (unsigned int)4, stm32u3::gpio::pin_config{.mode=(stm32u3::gpio::mode)2, .speed=(stm32u3::gpio::speed)3, .pull=(stm32u3::gpio::pull)1, .af=(unsigned char)5}>, stm32u3::gpio::pin<stm32u3::gpio::port_b, (unsigned int)5, stm32u3::gpio::pin_config{.mode=(stm32u3::gpio::mode)2, .speed=(stm32u3::gpio::speed)3, .af=(unsigned char)5}>, stm32u3::gpio::pin<stm32u3::gpio::port_a, (unsigned int)15, stm32u3::gpio::pin_config{.mode=(stm32u3::gpio::mode)1, .speed=(stm32u3::gpio::speed)3}>, stm32u3::gpio::pin<stm32u3::gpio::port_a, (unsigned int)2, stm32u3::gpio::pin_config{.mode=(stm32u3::gpio::mode)0, .exti=(stm32u3::gpio::exti_mode)1, .trigger=(stm32u3::gpio::exti_trigger)2}>, stm32u3::spi::master_config{.prescaler=(stm32u3::spi::prescaler)1073741824, .phase=(stm32u3::spi::phase)16777216, .polarity=(stm32u3::spi::polarity)0, .datasize=(stm32u3::spi::datasize)7, .nss=(stm32u3::spi::nss_mode)67108864, .drdy=(stm32u3::spi::drdy_level)0}>, stm32u3::gpio::pin<stm32u3::gpio::port_a, (unsigned int)15, stm32u3::gpio::pin_config{.mode=(stm32u3::gpio::mode)1, .speed=(stm32u3::gpio::speed)3}>, stm32u3::gpio::pin<stm32u3::gpio::port_a, (unsigned int)2, stm32u3::gpio::pin_config{.mode=(stm32u3::gpio::mode)0, .exti=(stm32u3::gpio::exti_mode)1, .trigger=(stm32u3::gpio::exti_trigger)2}>, stm32u3::gpio::pin<stm32u3::gpio::port_b, (unsigned int)7, stm32u3::gpio::pin_config{.mode=(stm32u3::gpio::mode)1, .speed=(stm32u3::gpio::speed)2}>, stm32u3::gpio::pin<stm32u3::gpio::port_b, (unsigned int)6, stm32u3::gpio::pin_config{.mode=(stm32u3::gpio::mode)1, .speed=(stm32u3::gpio::speed)2}>, stm32u3::drivers::hw_options{.spi_drdy_gated=(bool)1, .cs_setup_us=(unsigned int)1}>::cb_
-                        0x2000'162c     0x4  Data  Wk  main.o [1]
+                        0x2000'1640     0x4  Data  Wk  main.o [1]
 stm32u3::drivers::ads1262<stm32u3::spi::master<stm32u3::spi::spi1, stm32u3::gpio::pin<stm32u3::gpio::port_a, (unsigned int)1, stm32u3::gpio::pin_config{.mode=(stm32u3::gpio::mode)2, .speed=(stm32u3::gpio::speed)3, .af=(unsigned char)5}>, stm32u3::gpio::pin<stm32u3::gpio::port_b, (unsigned int)4, stm32u3::gpio::pin_config{.mode=(stm32u3::gpio::mode)2, .speed=(stm32u3::gpio::speed)3, .pull=(stm32u3::gpio::pull)1, .af=(unsigned char)5}>, stm32u3::gpio::pin<stm32u3::gpio::port_b, (unsigned int)5, stm32u3::gpio::pin_config{.mode=(stm32u3::gpio::mode)2, .speed=(stm32u3::gpio::speed)3, .af=(unsigned char)5}>, stm32u3::gpio::pin<stm32u3::gpio::port_a, (unsigned int)15, stm32u3::gpio::pin_config{.mode=(stm32u3::gpio::mode)1, .speed=(stm32u3::gpio::speed)3}>, stm32u3::gpio::pin<stm32u3::gpio::port_a, (unsigned int)2, stm32u3::gpio::pin_config{.mode=(stm32u3::gpio::mode)0, .exti=(stm32u3::gpio::exti_mode)1, .trigger=(stm32u3::gpio::exti_trigger)2}>, stm32u3::spi::master_config{.prescaler=(stm32u3::spi::prescaler)1073741824, .phase=(stm32u3::spi::phase)16777216, .polarity=(stm32u3::spi::polarity)0, .datasize=(stm32u3::spi::datasize)7, .nss=(stm32u3::spi::nss_mode)67108864, .drdy=(stm32u3::spi::drdy_level)0}>, stm32u3::gpio::pin<stm32u3::gpio::port_a, (unsigned int)15, stm32u3::gpio::pin_config{.mode=(stm32u3::gpio::mode)1, .speed=(stm32u3::gpio::speed)3}>, stm32u3::gpio::pin<stm32u3::gpio::port_a, (unsigned int)2, stm32u3::gpio::pin_config{.mode=(stm32u3::gpio::mode)0, .exti=(stm32u3::gpio::exti_mode)1, .trigger=(stm32u3::gpio::exti_trigger)2}>, stm32u3::gpio::pin<stm32u3::gpio::port_b, (unsigned int)7, stm32u3::gpio::pin_config{.mode=(stm32u3::gpio::mode)1, .speed=(stm32u3::gpio::speed)2}>, stm32u3::gpio::pin<stm32u3::gpio::port_b, (unsigned int)6, stm32u3::gpio::pin_config{.mode=(stm32u3::gpio::mode)1, .speed=(stm32u3::gpio::speed)2}>, stm32u3::drivers::hw_options{.spi_drdy_gated=(bool)1, .cs_setup_us=(unsigned int)1}>::cfg_
                         0x2000'0000    0x10  Data  Wk  main.o [1]
 stm32u3::drivers::ads1262<stm32u3::spi::master<stm32u3::spi::spi1, stm32u3::gpio::pin<stm32u3::gpio::port_a, (unsigned int)1, stm32u3::gpio::pin_config{.mode=(stm32u3::gpio::mode)2, .speed=(stm32u3::gpio::speed)3, .af=(unsigned char)5}>, stm32u3::gpio::pin<stm32u3::gpio::port_b, (unsigned int)4, stm32u3::gpio::pin_config{.mode=(stm32u3::gpio::mode)2, .speed=(stm32u3::gpio::speed)3, .pull=(stm32u3::gpio::pull)1, .af=(unsigned char)5}>, stm32u3::gpio::pin<stm32u3::gpio::port_b, (unsigned int)5, stm32u3::gpio::pin_config{.mode=(stm32u3::gpio::mode)2, .speed=(stm32u3::gpio::speed)3, .af=(unsigned char)5}>, stm32u3::gpio::pin<stm32u3::gpio::port_a, (unsigned int)15, stm32u3::gpio::pin_config{.mode=(stm32u3::gpio::mode)1, .speed=(stm32u3::gpio::speed)3}>, stm32u3::gpio::pin<stm32u3::gpio::port_a, (unsigned int)2, stm32u3::gpio::pin_config{.mode=(stm32u3::gpio::mode)0, .exti=(stm32u3::gpio::exti_mode)1, .trigger=(stm32u3::gpio::exti_trigger)2}>, stm32u3::spi::master_config{.prescaler=(stm32u3::spi::prescaler)1073741824, .phase=(stm32u3::spi::phase)16777216, .polarity=(stm32u3::spi::polarity)0, .datasize=(stm32u3::spi::datasize)7, .nss=(stm32u3::spi::nss_mode)67108864, .drdy=(stm32u3::spi::drdy_level)0}>, stm32u3::gpio::pin<stm32u3::gpio::port_a, (unsigned int)15, stm32u3::gpio::pin_config{.mode=(stm32u3::gpio::mode)1, .speed=(stm32u3::gpio::speed)3}>, stm32u3::gpio::pin<stm32u3::gpio::port_a, (unsigned int)2, stm32u3::gpio::pin_config{.mode=(stm32u3::gpio::mode)0, .exti=(stm32u3::gpio::exti_mode)1, .trigger=(stm32u3::gpio::exti_trigger)2}>, stm32u3::gpio::pin<stm32u3::gpio::port_b, (unsigned int)7, stm32u3::gpio::pin_config{.mode=(stm32u3::gpio::mode)1, .speed=(stm32u3::gpio::speed)2}>, stm32u3::gpio::pin<stm32u3::gpio::port_b, (unsigned int)6, stm32u3::gpio::pin_config{.mode=(stm32u3::gpio::mode)1, .speed=(stm32u3::gpio::speed)2}>, stm32u3::drivers::hw_options{.spi_drdy_gated=(bool)1, .cs_setup_us=(unsigned int)1}>::consume_settle()
-                         0x800'6879    0x1c  Code  Wk  main.o [1]
+                         0x800'687d    0x1c  Code  Wk  main.o [1]
 stm32u3::drivers::ads1262<stm32u3::spi::master<stm32u3::spi::spi1, stm32u3::gpio::pin<stm32u3::gpio::port_a, (unsigned int)1, stm32u3::gpio::pin_config{.mode=(stm32u3::gpio::mode)2, .speed=(stm32u3::gpio::speed)3, .af=(unsigned char)5}>, stm32u3::gpio::pin<stm32u3::gpio::port_b, (unsigned int)4, stm32u3::gpio::pin_config{.mode=(stm32u3::gpio::mode)2, .speed=(stm32u3::gpio::speed)3, .pull=(stm32u3::gpio::pull)1, .af=(unsigned char)5}>, stm32u3::gpio::pin<stm32u3::gpio::port_b, (unsigned int)5, stm32u3::gpio::pin_config{.mode=(stm32u3::gpio::mode)2, .speed=(stm32u3::gpio::speed)3, .af=(unsigned char)5}>, stm32u3::gpio::pin<stm32u3::gpio::port_a, (unsigned int)15, stm32u3::gpio::pin_config{.mode=(stm32u3::gpio::mode)1, .speed=(stm32u3::gpio::speed)3}>, stm32u3::gpio::pin<stm32u3::gpio::port_a, (unsigned int)2, stm32u3::gpio::pin_config{.mode=(stm32u3::gpio::mode)0, .exti=(stm32u3::gpio::exti_mode)1, .trigger=(stm32u3::gpio::exti_trigger)2}>, stm32u3::spi::master_config{.prescaler=(stm32u3::spi::prescaler)1073741824, .phase=(stm32u3::spi::phase)16777216, .polarity=(stm32u3::spi::polarity)0, .datasize=(stm32u3::spi::datasize)7, .nss=(stm32u3::spi::nss_mode)67108864, .drdy=(stm32u3::spi::drdy_level)0}>, stm32u3::gpio::pin<stm32u3::gpio::port_a, (unsigned int)15, stm32u3::gpio::pin_config{.mode=(stm32u3::gpio::mode)1, .speed=(stm32u3::gpio::speed)3}>, stm32u3::gpio::pin<stm32u3::gpio::port_a, (unsigned int)2, stm32u3::gpio::pin_config{.mode=(stm32u3::gpio::mode)0, .exti=(stm32u3::gpio::exti_mode)1, .trigger=(stm32u3::gpio::exti_trigger)2}>, stm32u3::gpio::pin<stm32u3::gpio::port_b, (unsigned int)7, stm32u3::gpio::pin_config{.mode=(stm32u3::gpio::mode)1, .speed=(stm32u3::gpio::speed)2}>, stm32u3::gpio::pin<stm32u3::gpio::port_b, (unsigned int)6, stm32u3::gpio::pin_config{.mode=(stm32u3::gpio::mode)1, .speed=(stm32u3::gpio::speed)2}>, stm32u3::drivers::hw_options{.spi_drdy_gated=(bool)1, .cs_setup_us=(unsigned int)1}>::converting_
-                        0x2000'165b     0x1  Data  Wk  main.o [1]
+                        0x2000'166f     0x1  Data  Wk  main.o [1]
 stm32u3::drivers::ads1262<stm32u3::spi::master<stm32u3::spi::spi1, stm32u3::gpio::pin<stm32u3::gpio::port_a, (unsigned int)1, stm32u3::gpio::pin_config{.mode=(stm32u3::gpio::mode)2, .speed=(stm32u3::gpio::speed)3, .af=(unsigned char)5}>, stm32u3::gpio::pin<stm32u3::gpio::port_b, (unsigned int)4, stm32u3::gpio::pin_config{.mode=(stm32u3::gpio::mode)2, .speed=(stm32u3::gpio::speed)3, .pull=(stm32u3::gpio::pull)1, .af=(unsigned char)5}>, stm32u3::gpio::pin<stm32u3::gpio::port_b, (unsigned int)5, stm32u3::gpio::pin_config{.mode=(stm32u3::gpio::mode)2, .speed=(stm32u3::gpio::speed)3, .af=(unsigned char)5}>, stm32u3::gpio::pin<stm32u3::gpio::port_a, (unsigned int)15, stm32u3::gpio::pin_config{.mode=(stm32u3::gpio::mode)1, .speed=(stm32u3::gpio::speed)3}>, stm32u3::gpio::pin<stm32u3::gpio::port_a, (unsigned int)2, stm32u3::gpio::pin_config{.mode=(stm32u3::gpio::mode)0, .exti=(stm32u3::gpio::exti_mode)1, .trigger=(stm32u3::gpio::exti_trigger)2}>, stm32u3::spi::master_config{.prescaler=(stm32u3::spi::prescaler)1073741824, .phase=(stm32u3::spi::phase)16777216, .polarity=(stm32u3::spi::polarity)0, .datasize=(stm32u3::spi::datasize)7, .nss=(stm32u3::spi::nss_mode)67108864, .drdy=(stm32u3::spi::drdy_level)0}>, stm32u3::gpio::pin<stm32u3::gpio::port_a, (unsigned int)15, stm32u3::gpio::pin_config{.mode=(stm32u3::gpio::mode)1, .speed=(stm32u3::gpio::speed)3}>, stm32u3::gpio::pin<stm32u3::gpio::port_a, (unsigned int)2, stm32u3::gpio::pin_config{.mode=(stm32u3::gpio::mode)0, .exti=(stm32u3::gpio::exti_mode)1, .trigger=(stm32u3::gpio::exti_trigger)2}>, stm32u3::gpio::pin<stm32u3::gpio::port_b, (unsigned int)7, stm32u3::gpio::pin_config{.mode=(stm32u3::gpio::mode)1, .speed=(stm32u3::gpio::speed)2}>, stm32u3::gpio::pin<stm32u3::gpio::port_b, (unsigned int)6, stm32u3::gpio::pin_config{.mode=(stm32u3::gpio::mode)1, .speed=(stm32u3::gpio::speed)2}>, stm32u3::drivers::hw_options{.spi_drdy_gated=(bool)1, .cs_setup_us=(unsigned int)1}>::crc_errors_
-                        0x2000'1634     0x4  Data  Wk  main.o [1]
+                        0x2000'1648     0x4  Data  Wk  main.o [1]
 stm32u3::drivers::ads1262<stm32u3::spi::master<stm32u3::spi::spi1, stm32u3::gpio::pin<stm32u3::gpio::port_a, (unsigned int)1, stm32u3::gpio::pin_config{.mode=(stm32u3::gpio::mode)2, .speed=(stm32u3::gpio::speed)3, .af=(unsigned char)5}>, stm32u3::gpio::pin<stm32u3::gpio::port_b, (unsigned int)4, stm32u3::gpio::pin_config{.mode=(stm32u3::gpio::mode)2, .speed=(stm32u3::gpio::speed)3, .pull=(stm32u3::gpio::pull)1, .af=(unsigned char)5}>, stm32u3::gpio::pin<stm32u3::gpio::port_b, (unsigned int)5, stm32u3::gpio::pin_config{.mode=(stm32u3::gpio::mode)2, .speed=(stm32u3::gpio::speed)3, .af=(unsigned char)5}>, stm32u3::gpio::pin<stm32u3::gpio::port_a, (unsigned int)15, stm32u3::gpio::pin_config{.mode=(stm32u3::gpio::mode)1, .speed=(stm32u3::gpio::speed)3}>, stm32u3::gpio::pin<stm32u3::gpio::port_a, (unsigned int)2, stm32u3::gpio::pin_config{.mode=(stm32u3::gpio::mode)0, .exti=(stm32u3::gpio::exti_mode)1, .trigger=(stm32u3::gpio::exti_trigger)2}>, stm32u3::spi::master_config{.prescaler=(stm32u3::spi::prescaler)1073741824, .phase=(stm32u3::spi::phase)16777216, .polarity=(stm32u3::spi::polarity)0, .datasize=(stm32u3::spi::datasize)7, .nss=(stm32u3::spi::nss_mode)67108864, .drdy=(stm32u3::spi::drdy_level)0}>, stm32u3::gpio::pin<stm32u3::gpio::port_a, (unsigned int)15, stm32u3::gpio::pin_config{.mode=(stm32u3::gpio::mode)1, .speed=(stm32u3::gpio::speed)3}>, stm32u3::gpio::pin<stm32u3::gpio::port_a, (unsigned int)2, stm32u3::gpio::pin_config{.mode=(stm32u3::gpio::mode)0, .exti=(stm32u3::gpio::exti_mode)1, .trigger=(stm32u3::gpio::exti_trigger)2}>, stm32u3::gpio::pin<stm32u3::gpio::port_b, (unsigned int)7, stm32u3::gpio::pin_config{.mode=(stm32u3::gpio::mode)1, .speed=(stm32u3::gpio::speed)2}>, stm32u3::gpio::pin<stm32u3::gpio::port_b, (unsigned int)6, stm32u3::gpio::pin_config{.mode=(stm32u3::gpio::mode)1, .speed=(stm32u3::gpio::speed)2}>, stm32u3::drivers::hw_options{.spi_drdy_gated=(bool)1, .cs_setup_us=(unsigned int)1}>::decode(std::array<unsigned char, (unsigned int)7> const &)
-                         0x800'6805    0x74  Code  Wk  main.o [1]
+                         0x800'6809    0x74  Code  Wk  main.o [1]
 stm32u3::drivers::ads1262<stm32u3::spi::master<stm32u3::spi::spi1, stm32u3::gpio::pin<stm32u3::gpio::port_a, (unsigned int)1, stm32u3::gpio::pin_config{.mode=(stm32u3::gpio::mode)2, .speed=(stm32u3::gpio::speed)3, .af=(unsigned char)5}>, stm32u3::gpio::pin<stm32u3::gpio::port_b, (unsigned int)4, stm32u3::gpio::pin_config{.mode=(stm32u3::gpio::mode)2, .speed=(stm32u3::gpio::speed)3, .pull=(stm32u3::gpio::pull)1, .af=(unsigned char)5}>, stm32u3::gpio::pin<stm32u3::gpio::port_b, (unsigned int)5, stm32u3::gpio::pin_config{.mode=(stm32u3::gpio::mode)2, .speed=(stm32u3::gpio::speed)3, .af=(unsigned char)5}>, stm32u3::gpio::pin<stm32u3::gpio::port_a, (unsigned int)15, stm32u3::gpio::pin_config{.mode=(stm32u3::gpio::mode)1, .speed=(stm32u3::gpio::speed)3}>, stm32u3::gpio::pin<stm32u3::gpio::port_a, (unsigned int)2, stm32u3::gpio::pin_config{.mode=(stm32u3::gpio::mode)0, .exti=(stm32u3::gpio::exti_mode)1, .trigger=(stm32u3::gpio::exti_trigger)2}>, stm32u3::spi::master_config{.prescaler=(stm32u3::spi::prescaler)1073741824, .phase=(stm32u3::spi::phase)16777216, .polarity=(stm32u3::spi::polarity)0, .datasize=(stm32u3::spi::datasize)7, .nss=(stm32u3::spi::nss_mode)67108864, .drdy=(stm32u3::spi::drdy_level)0}>, stm32u3::gpio::pin<stm32u3::gpio::port_a, (unsigned int)15, stm32u3::gpio::pin_config{.mode=(stm32u3::gpio::mode)1, .speed=(stm32u3::gpio::speed)3}>, stm32u3::gpio::pin<stm32u3::gpio::port_a, (unsigned int)2, stm32u3::gpio::pin_config{.mode=(stm32u3::gpio::mode)0, .exti=(stm32u3::gpio::exti_mode)1, .trigger=(stm32u3::gpio::exti_trigger)2}>, stm32u3::gpio::pin<stm32u3::gpio::port_b, (unsigned int)7, stm32u3::gpio::pin_config{.mode=(stm32u3::gpio::mode)1, .speed=(stm32u3::gpio::speed)2}>, stm32u3::gpio::pin<stm32u3::gpio::port_b, (unsigned int)6, stm32u3::gpio::pin_config{.mode=(stm32u3::gpio::mode)1, .speed=(stm32u3::gpio::speed)2}>, stm32u3::drivers::hw_options{.spi_drdy_gated=(bool)1, .cs_setup_us=(unsigned int)1}>::init(stm32u3::drivers::config const &)
-                         0x800'4569   0x234  Code  Wk  main.o [1]
+                         0x800'44e5   0x234  Code  Wk  main.o [1]
 stm32u3::drivers::ads1262<stm32u3::spi::master<stm32u3::spi::spi1, stm32u3::gpio::pin<stm32u3::gpio::port_a, (unsigned int)1, stm32u3::gpio::pin_config{.mode=(stm32u3::gpio::mode)2, .speed=(stm32u3::gpio::speed)3, .af=(unsigned char)5}>, stm32u3::gpio::pin<stm32u3::gpio::port_b, (unsigned int)4, stm32u3::gpio::pin_config{.mode=(stm32u3::gpio::mode)2, .speed=(stm32u3::gpio::speed)3, .pull=(stm32u3::gpio::pull)1, .af=(unsigned char)5}>, stm32u3::gpio::pin<stm32u3::gpio::port_b, (unsigned int)5, stm32u3::gpio::pin_config{.mode=(stm32u3::gpio::mode)2, .speed=(stm32u3::gpio::speed)3, .af=(unsigned char)5}>, stm32u3::gpio::pin<stm32u3::gpio::port_a, (unsigned int)15, stm32u3::gpio::pin_config{.mode=(stm32u3::gpio::mode)1, .speed=(stm32u3::gpio::speed)3}>, stm32u3::gpio::pin<stm32u3::gpio::port_a, (unsigned int)2, stm32u3::gpio::pin_config{.mode=(stm32u3::gpio::mode)0, .exti=(stm32u3::gpio::exti_mode)1, .trigger=(stm32u3::gpio::exti_trigger)2}>, stm32u3::spi::master_config{.prescaler=(stm32u3::spi::prescaler)1073741824, .phase=(stm32u3::spi::phase)16777216, .polarity=(stm32u3::spi::polarity)0, .datasize=(stm32u3::spi::datasize)7, .nss=(stm32u3::spi::nss_mode)67108864, .drdy=(stm32u3::spi::drdy_level)0}>, stm32u3::gpio::pin<stm32u3::gpio::port_a, (unsigned int)15, stm32u3::gpio::pin_config{.mode=(stm32u3::gpio::mode)1, .speed=(stm32u3::gpio::speed)3}>, stm32u3::gpio::pin<stm32u3::gpio::port_a, (unsigned int)2, stm32u3::gpio::pin_config{.mode=(stm32u3::gpio::mode)0, .exti=(stm32u3::gpio::exti_mode)1, .trigger=(stm32u3::gpio::exti_trigger)2}>, stm32u3::gpio::pin<stm32u3::gpio::port_b, (unsigned int)7, stm32u3::gpio::pin_config{.mode=(stm32u3::gpio::mode)1, .speed=(stm32u3::gpio::speed)2}>, stm32u3::gpio::pin<stm32u3::gpio::port_b, (unsigned int)6, stm32u3::gpio::pin_config{.mode=(stm32u3::gpio::mode)1, .speed=(stm32u3::gpio::speed)2}>, stm32u3::drivers::hw_options{.spi_drdy_gated=(bool)1, .cs_setup_us=(unsigned int)1}>::initialized_
-                        0x2000'165a     0x1  Data  Wk  main.o [1]
+                        0x2000'166e     0x1  Data  Wk  main.o [1]
 stm32u3::drivers::ads1262<stm32u3::spi::master<stm32u3::spi::spi1, stm32u3::gpio::pin<stm32u3::gpio::port_a, (unsigned int)1, stm32u3::gpio::pin_config{.mode=(stm32u3::gpio::mode)2, .speed=(stm32u3::gpio::speed)3, .af=(unsigned char)5}>, stm32u3::gpio::pin<stm32u3::gpio::port_b, (unsigned int)4, stm32u3::gpio::pin_config{.mode=(stm32u3::gpio::mode)2, .speed=(stm32u3::gpio::speed)3, .pull=(stm32u3::gpio::pull)1, .af=(unsigned char)5}>, stm32u3::gpio::pin<stm32u3::gpio::port_b, (unsigned int)5, stm32u3::gpio::pin_config{.mode=(stm32u3::gpio::mode)2, .speed=(stm32u3::gpio::speed)3, .af=(unsigned char)5}>, stm32u3::gpio::pin<stm32u3::gpio::port_a, (unsigned int)15, stm32u3::gpio::pin_config{.mode=(stm32u3::gpio::mode)1, .speed=(stm32u3::gpio::speed)3}>, stm32u3::gpio::pin<stm32u3::gpio::port_a, (unsigned int)2, stm32u3::gpio::pin_config{.mode=(stm32u3::gpio::mode)0, .exti=(stm32u3::gpio::exti_mode)1, .trigger=(stm32u3::gpio::exti_trigger)2}>, stm32u3::spi::master_config{.prescaler=(stm32u3::spi::prescaler)1073741824, .phase=(stm32u3::spi::phase)16777216, .polarity=(stm32u3::spi::polarity)0, .datasize=(stm32u3::spi::datasize)7, .nss=(stm32u3::spi::nss_mode)67108864, .drdy=(stm32u3::spi::drdy_level)0}>, stm32u3::gpio::pin<stm32u3::gpio::port_a, (unsigned int)15, stm32u3::gpio::pin_config{.mode=(stm32u3::gpio::mode)1, .speed=(stm32u3::gpio::speed)3}>, stm32u3::gpio::pin<stm32u3::gpio::port_a, (unsigned int)2, stm32u3::gpio::pin_config{.mode=(stm32u3::gpio::mode)0, .exti=(stm32u3::gpio::exti_mode)1, .trigger=(stm32u3::gpio::exti_trigger)2}>, stm32u3::gpio::pin<stm32u3::gpio::port_b, (unsigned int)7, stm32u3::gpio::pin_config{.mode=(stm32u3::gpio::mode)1, .speed=(stm32u3::gpio::speed)2}>, stm32u3::gpio::pin<stm32u3::gpio::port_b, (unsigned int)6, stm32u3::gpio::pin_config{.mode=(stm32u3::gpio::mode)1, .speed=(stm32u3::gpio::speed)2}>, stm32u3::drivers::hw_options{.spi_drdy_gated=(bool)1, .cs_setup_us=(unsigned int)1}>::last_crc_ok_
-                        0x2000'157c     0x1  Data  Wk  main.o [1]
+                        0x2000'1590     0x1  Data  Wk  main.o [1]
 stm32u3::drivers::ads1262<stm32u3::spi::master<stm32u3::spi::spi1, stm32u3::gpio::pin<stm32u3::gpio::port_a, (unsigned int)1, stm32u3::gpio::pin_config{.mode=(stm32u3::gpio::mode)2, .speed=(stm32u3::gpio::speed)3, .af=(unsigned char)5}>, stm32u3::gpio::pin<stm32u3::gpio::port_b, (unsigned int)4, stm32u3::gpio::pin_config{.mode=(stm32u3::gpio::mode)2, .speed=(stm32u3::gpio::speed)3, .pull=(stm32u3::gpio::pull)1, .af=(unsigned char)5}>, stm32u3::gpio::pin<stm32u3::gpio::port_b, (unsigned int)5, stm32u3::gpio::pin_config{.mode=(stm32u3::gpio::mode)2, .speed=(stm32u3::gpio::speed)3, .af=(unsigned char)5}>, stm32u3::gpio::pin<stm32u3::gpio::port_a, (unsigned int)15, stm32u3::gpio::pin_config{.mode=(stm32u3::gpio::mode)1, .speed=(stm32u3::gpio::speed)3}>, stm32u3::gpio::pin<stm32u3::gpio::port_a, (unsigned int)2, stm32u3::gpio::pin_config{.mode=(stm32u3::gpio::mode)0, .exti=(stm32u3::gpio::exti_mode)1, .trigger=(stm32u3::gpio::exti_trigger)2}>, stm32u3::spi::master_config{.prescaler=(stm32u3::spi::prescaler)1073741824, .phase=(stm32u3::spi::phase)16777216, .polarity=(stm32u3::spi::polarity)0, .datasize=(stm32u3::spi::datasize)7, .nss=(stm32u3::spi::nss_mode)67108864, .drdy=(stm32u3::spi::drdy_level)0}>, stm32u3::gpio::pin<stm32u3::gpio::port_a, (unsigned int)15, stm32u3::gpio::pin_config{.mode=(stm32u3::gpio::mode)1, .speed=(stm32u3::gpio::speed)3}>, stm32u3::gpio::pin<stm32u3::gpio::port_a, (unsigned int)2, stm32u3::gpio::pin_config{.mode=(stm32u3::gpio::mode)0, .exti=(stm32u3::gpio::exti_mode)1, .trigger=(stm32u3::gpio::exti_trigger)2}>, stm32u3::gpio::pin<stm32u3::gpio::port_b, (unsigned int)7, stm32u3::gpio::pin_config{.mode=(stm32u3::gpio::mode)1, .speed=(stm32u3::gpio::speed)2}>, stm32u3::gpio::pin<stm32u3::gpio::port_b, (unsigned int)6, stm32u3::gpio::pin_config{.mode=(stm32u3::gpio::mode)1, .speed=(stm32u3::gpio::speed)2}>, stm32u3::drivers::hw_options{.spi_drdy_gated=(bool)1, .cs_setup_us=(unsigned int)1}>::mismatch_
-                        0x2000'1628     0x4  Data  Wk  main.o [1]
+                        0x2000'163c     0x4  Data  Wk  main.o [1]
 stm32u3::drivers::ads1262<stm32u3::spi::master<stm32u3::spi::spi1, stm32u3::gpio::pin<stm32u3::gpio::port_a, (unsigned int)1, stm32u3::gpio::pin_config{.mode=(stm32u3::gpio::mode)2, .speed=(stm32u3::gpio::speed)3, .af=(unsigned char)5}>, stm32u3::gpio::pin<stm32u3::gpio::port_b, (unsigned int)4, stm32u3::gpio::pin_config{.mode=(stm32u3::gpio::mode)2, .speed=(stm32u3::gpio::speed)3, .pull=(stm32u3::gpio::pull)1, .af=(unsigned char)5}>, stm32u3::gpio::pin<stm32u3::gpio::port_b, (unsigned int)5, stm32u3::gpio::pin_config{.mode=(stm32u3::gpio::mode)2, .speed=(stm32u3::gpio::speed)3, .af=(unsigned char)5}>, stm32u3::gpio::pin<stm32u3::gpio::port_a, (unsigned int)15, stm32u3::gpio::pin_config{.mode=(stm32u3::gpio::mode)1, .speed=(stm32u3::gpio::speed)3}>, stm32u3::gpio::pin<stm32u3::gpio::port_a, (unsigned int)2, stm32u3::gpio::pin_config{.mode=(stm32u3::gpio::mode)0, .exti=(stm32u3::gpio::exti_mode)1, .trigger=(stm32u3::gpio::exti_trigger)2}>, stm32u3::spi::master_config{.prescaler=(stm32u3::spi::prescaler)1073741824, .phase=(stm32u3::spi::phase)16777216, .polarity=(stm32u3::spi::polarity)0, .datasize=(stm32u3::spi::datasize)7, .nss=(stm32u3::spi::nss_mode)67108864, .drdy=(stm32u3::spi::drdy_level)0}>, stm32u3::gpio::pin<stm32u3::gpio::port_a, (unsigned int)15, stm32u3::gpio::pin_config{.mode=(stm32u3::gpio::mode)1, .speed=(stm32u3::gpio::speed)3}>, stm32u3::gpio::pin<stm32u3::gpio::port_a, (unsigned int)2, stm32u3::gpio::pin_config{.mode=(stm32u3::gpio::mode)0, .exti=(stm32u3::gpio::exti_mode)1, .trigger=(stm32u3::gpio::exti_trigger)2}>, stm32u3::gpio::pin<stm32u3::gpio::port_b, (unsigned int)7, stm32u3::gpio::pin_config{.mode=(stm32u3::gpio::mode)1, .speed=(stm32u3::gpio::speed)2}>, stm32u3::gpio::pin<stm32u3::gpio::port_b, (unsigned int)6, stm32u3::gpio::pin_config{.mode=(stm32u3::gpio::mode)1, .speed=(stm32u3::gpio::speed)2}>, stm32u3::drivers::hw_options{.spi_drdy_gated=(bool)1, .cs_setup_us=(unsigned int)1}>::mode_
-                        0x2000'165d     0x1  Data  Wk  main.o [1]
+                        0x2000'1671     0x1  Data  Wk  main.o [1]
 stm32u3::drivers::ads1262<stm32u3::spi::master<stm32u3::spi::spi1, stm32u3::gpio::pin<stm32u3::gpio::port_a, (unsigned int)1, stm32u3::gpio::pin_config{.mode=(stm32u3::gpio::mode)2, .speed=(stm32u3::gpio::speed)3, .af=(unsigned char)5}>, stm32u3::gpio::pin<stm32u3::gpio::port_b, (unsigned int)4, stm32u3::gpio::pin_config{.mode=(stm32u3::gpio::mode)2, .speed=(stm32u3::gpio::speed)3, .pull=(stm32u3::gpio::pull)1, .af=(unsigned char)5}>, stm32u3::gpio::pin<stm32u3::gpio::port_b, (unsigned int)5, stm32u3::gpio::pin_config{.mode=(stm32u3::gpio::mode)2, .speed=(stm32u3::gpio::speed)3, .af=(unsigned char)5}>, stm32u3::gpio::pin<stm32u3::gpio::port_a, (unsigned int)15, stm32u3::gpio::pin_config{.mode=(stm32u3::gpio::mode)1, .speed=(stm32u3::gpio::speed)3}>, stm32u3::gpio::pin<stm32u3::gpio::port_a, (unsigned int)2, stm32u3::gpio::pin_config{.mode=(stm32u3::gpio::mode)0, .exti=(stm32u3::gpio::exti_mode)1, .trigger=(stm32u3::gpio::exti_trigger)2}>, stm32u3::spi::master_config{.prescaler=(stm32u3::spi::prescaler)1073741824, .phase=(stm32u3::spi::phase)16777216, .polarity=(stm32u3::spi::polarity)0, .datasize=(stm32u3::spi::datasize)7, .nss=(stm32u3::spi::nss_mode)67108864, .drdy=(stm32u3::spi::drdy_level)0}>, stm32u3::gpio::pin<stm32u3::gpio::port_a, (unsigned int)15, stm32u3::gpio::pin_config{.mode=(stm32u3::gpio::mode)1, .speed=(stm32u3::gpio::speed)3}>, stm32u3::gpio::pin<stm32u3::gpio::port_a, (unsigned int)2, stm32u3::gpio::pin_config{.mode=(stm32u3::gpio::mode)0, .exti=(stm32u3::gpio::exti_mode)1, .trigger=(stm32u3::gpio::exti_trigger)2}>, stm32u3::gpio::pin<stm32u3::gpio::port_b, (unsigned int)7, stm32u3::gpio::pin_config{.mode=(stm32u3::gpio::mode)1, .speed=(stm32u3::gpio::speed)2}>, stm32u3::gpio::pin<stm32u3::gpio::port_b, (unsigned int)6, stm32u3::gpio::pin_config{.mode=(stm32u3::gpio::mode)1, .speed=(stm32u3::gpio::speed)2}>, stm32u3::drivers::hw_options{.spi_drdy_gated=(bool)1, .cs_setup_us=(unsigned int)1}>::on_spi_complete(bool)
-                         0x800'66e5   0x120  Code  Wk  main.o [1]
+                         0x800'66e9   0x120  Code  Wk  main.o [1]
 stm32u3::drivers::ads1262<stm32u3::spi::master<stm32u3::spi::spi1, stm32u3::gpio::pin<stm32u3::gpio::port_a, (unsigned int)1, stm32u3::gpio::pin_config{.mode=(stm32u3::gpio::mode)2, .speed=(stm32u3::gpio::speed)3, .af=(unsigned char)5}>, stm32u3::gpio::pin<stm32u3::gpio::port_b, (unsigned int)4, stm32u3::gpio::pin_config{.mode=(stm32u3::gpio::mode)2, .speed=(stm32u3::gpio::speed)3, .pull=(stm32u3::gpio::pull)1, .af=(unsigned char)5}>, stm32u3::gpio::pin<stm32u3::gpio::port_b, (unsigned int)5, stm32u3::gpio::pin_config{.mode=(stm32u3::gpio::mode)2, .speed=(stm32u3::gpio::speed)3, .af=(unsigned char)5}>, stm32u3::gpio::pin<stm32u3::gpio::port_a, (unsigned int)15, stm32u3::gpio::pin_config{.mode=(stm32u3::gpio::mode)1, .speed=(stm32u3::gpio::speed)3}>, stm32u3::gpio::pin<stm32u3::gpio::port_a, (unsigned int)2, stm32u3::gpio::pin_config{.mode=(stm32u3::gpio::mode)0, .exti=(stm32u3::gpio::exti_mode)1, .trigger=(stm32u3::gpio::exti_trigger)2}>, stm32u3::spi::master_config{.prescaler=(stm32u3::spi::prescaler)1073741824, .phase=(stm32u3::spi::phase)16777216, .polarity=(stm32u3::spi::polarity)0, .datasize=(stm32u3::spi::datasize)7, .nss=(stm32u3::spi::nss_mode)67108864, .drdy=(stm32u3::spi::drdy_level)0}>, stm32u3::gpio::pin<stm32u3::gpio::port_a, (unsigned int)15, stm32u3::gpio::pin_config{.mode=(stm32u3::gpio::mode)1, .speed=(stm32u3::gpio::speed)3}>, stm32u3::gpio::pin<stm32u3::gpio::port_a, (unsigned int)2, stm32u3::gpio::pin_config{.mode=(stm32u3::gpio::mode)0, .exti=(stm32u3::gpio::exti_mode)1, .trigger=(stm32u3::gpio::exti_trigger)2}>, stm32u3::gpio::pin<stm32u3::gpio::port_b, (unsigned int)7, stm32u3::gpio::pin_config{.mode=(stm32u3::gpio::mode)1, .speed=(stm32u3::gpio::speed)2}>, stm32u3::gpio::pin<stm32u3::gpio::port_b, (unsigned int)6, stm32u3::gpio::pin_config{.mode=(stm32u3::gpio::mode)1, .speed=(stm32u3::gpio::speed)2}>, stm32u3::drivers::hw_options{.spi_drdy_gated=(bool)1, .cs_setup_us=(unsigned int)1}>::rdata_frame
-                         0x800'6ee4     0x8  Data  Wk  main.o [1]
+                         0x800'6f28     0x8  Data  Wk  main.o [1]
 stm32u3::drivers::ads1262<stm32u3::spi::master<stm32u3::spi::spi1, stm32u3::gpio::pin<stm32u3::gpio::port_a, (unsigned int)1, stm32u3::gpio::pin_config{.mode=(stm32u3::gpio::mode)2, .speed=(stm32u3::gpio::speed)3, .af=(unsigned char)5}>, stm32u3::gpio::pin<stm32u3::gpio::port_b, (unsigned int)4, stm32u3::gpio::pin_config{.mode=(stm32u3::gpio::mode)2, .speed=(stm32u3::gpio::speed)3, .pull=(stm32u3::gpio::pull)1, .af=(unsigned char)5}>, stm32u3::gpio::pin<stm32u3::gpio::port_b, (unsigned int)5, stm32u3::gpio::pin_config{.mode=(stm32u3::gpio::mode)2, .speed=(stm32u3::gpio::speed)3, .af=(unsigned char)5}>, stm32u3::gpio::pin<stm32u3::gpio::port_a, (unsigned int)15, stm32u3::gpio::pin_config{.mode=(stm32u3::gpio::mode)1, .speed=(stm32u3::gpio::speed)3}>, stm32u3::gpio::pin<stm32u3::gpio::port_a, (unsigned int)2, stm32u3::gpio::pin_config{.mode=(stm32u3::gpio::mode)0, .exti=(stm32u3::gpio::exti_mode)1, .trigger=(stm32u3::gpio::exti_trigger)2}>, stm32u3::spi::master_config{.prescaler=(stm32u3::spi::prescaler)1073741824, .phase=(stm32u3::spi::phase)16777216, .polarity=(stm32u3::spi::polarity)0, .datasize=(stm32u3::spi::datasize)7, .nss=(stm32u3::spi::nss_mode)67108864, .drdy=(stm32u3::spi::drdy_level)0}>, stm32u3::gpio::pin<stm32u3::gpio::port_a, (unsigned int)15, stm32u3::gpio::pin_config{.mode=(stm32u3::gpio::mode)1, .speed=(stm32u3::gpio::speed)3}>, stm32u3::gpio::pin<stm32u3::gpio::port_a, (unsigned int)2, stm32u3::gpio::pin_config{.mode=(stm32u3::gpio::mode)0, .exti=(stm32u3::gpio::exti_mode)1, .trigger=(stm32u3::gpio::exti_trigger)2}>, stm32u3::gpio::pin<stm32u3::gpio::port_b, (unsigned int)7, stm32u3::gpio::pin_config{.mode=(stm32u3::gpio::mode)1, .speed=(stm32u3::gpio::speed)2}>, stm32u3::gpio::pin<stm32u3::gpio::port_b, (unsigned int)6, stm32u3::gpio::pin_config{.mode=(stm32u3::gpio::mode)1, .speed=(stm32u3::gpio::speed)2}>, stm32u3::drivers::hw_options{.spi_drdy_gated=(bool)1, .cs_setup_us=(unsigned int)1}>::read_raw_unchecked()
-                         0x800'4a1d   0x1f0  Code  Wk  main.o [1]
+                         0x800'4999   0x1f0  Code  Wk  main.o [1]
 stm32u3::drivers::ads1262<stm32u3::spi::master<stm32u3::spi::spi1, stm32u3::gpio::pin<stm32u3::gpio::port_a, (unsigned int)1, stm32u3::gpio::pin_config{.mode=(stm32u3::gpio::mode)2, .speed=(stm32u3::gpio::speed)3, .af=(unsigned char)5}>, stm32u3::gpio::pin<stm32u3::gpio::port_b, (unsigned int)4, stm32u3::gpio::pin_config{.mode=(stm32u3::gpio::mode)2, .speed=(stm32u3::gpio::speed)3, .pull=(stm32u3::gpio::pull)1, .af=(unsigned char)5}>, stm32u3::gpio::pin<stm32u3::gpio::port_b, (unsigned int)5, stm32u3::gpio::pin_config{.mode=(stm32u3::gpio::mode)2, .speed=(stm32u3::gpio::speed)3, .af=(unsigned char)5}>, stm32u3::gpio::pin<stm32u3::gpio::port_a, (unsigned int)15, stm32u3::gpio::pin_config{.mode=(stm32u3::gpio::mode)1, .speed=(stm32u3::gpio::speed)3}>, stm32u3::gpio::pin<stm32u3::gpio::port_a, (unsigned int)2, stm32u3::gpio::pin_config{.mode=(stm32u3::gpio::mode)0, .exti=(stm32u3::gpio::exti_mode)1, .trigger=(stm32u3::gpio::exti_trigger)2}>, stm32u3::spi::master_config{.prescaler=(stm32u3::spi::prescaler)1073741824, .phase=(stm32u3::spi::phase)16777216, .polarity=(stm32u3::spi::polarity)0, .datasize=(stm32u3::spi::datasize)7, .nss=(stm32u3::spi::nss_mode)67108864, .drdy=(stm32u3::spi::drdy_level)0}>, stm32u3::gpio::pin<stm32u3::gpio::port_a, (unsigned int)15, stm32u3::gpio::pin_config{.mode=(stm32u3::gpio::mode)1, .speed=(stm32u3::gpio::speed)3}>, stm32u3::gpio::pin<stm32u3::gpio::port_a, (unsigned int)2, stm32u3::gpio::pin_config{.mode=(stm32u3::gpio::mode)0, .exti=(stm32u3::gpio::exti_mode)1, .trigger=(stm32u3::gpio::exti_trigger)2}>, stm32u3::gpio::pin<stm32u3::gpio::port_b, (unsigned int)7, stm32u3::gpio::pin_config{.mode=(stm32u3::gpio::mode)1, .speed=(stm32u3::gpio::speed)2}>, stm32u3::gpio::pin<stm32u3::gpio::port_b, (unsigned int)6, stm32u3::gpio::pin_config{.mode=(stm32u3::gpio::mode)1, .speed=(stm32u3::gpio::speed)2}>, stm32u3::drivers::hw_options{.spi_drdy_gated=(bool)1, .cs_setup_us=(unsigned int)1}>::rx_frame_
-                        0x2000'160c     0x8  Data  Wk  main.o [1]
+                        0x2000'1620     0x8  Data  Wk  main.o [1]
 stm32u3::drivers::ads1262<stm32u3::spi::master<stm32u3::spi::spi1, stm32u3::gpio::pin<stm32u3::gpio::port_a, (unsigned int)1, stm32u3::gpio::pin_config{.mode=(stm32u3::gpio::mode)2, .speed=(stm32u3::gpio::speed)3, .af=(unsigned char)5}>, stm32u3::gpio::pin<stm32u3::gpio::port_b, (unsigned int)4, stm32u3::gpio::pin_config{.mode=(stm32u3::gpio::mode)2, .speed=(stm32u3::gpio::speed)3, .pull=(stm32u3::gpio::pull)1, .af=(unsigned char)5}>, stm32u3::gpio::pin<stm32u3::gpio::port_b, (unsigned int)5, stm32u3::gpio::pin_config{.mode=(stm32u3::gpio::mode)2, .speed=(stm32u3::gpio::speed)3, .af=(unsigned char)5}>, stm32u3::gpio::pin<stm32u3::gpio::port_a, (unsigned int)15, stm32u3::gpio::pin_config{.mode=(stm32u3::gpio::mode)1, .speed=(stm32u3::gpio::speed)3}>, stm32u3::gpio::pin<stm32u3::gpio::port_a, (unsigned int)2, stm32u3::gpio::pin_config{.mode=(stm32u3::gpio::mode)0, .exti=(stm32u3::gpio::exti_mode)1, .trigger=(stm32u3::gpio::exti_trigger)2}>, stm32u3::spi::master_config{.prescaler=(stm32u3::spi::prescaler)1073741824, .phase=(stm32u3::spi::phase)16777216, .polarity=(stm32u3::spi::polarity)0, .datasize=(stm32u3::spi::datasize)7, .nss=(stm32u3::spi::nss_mode)67108864, .drdy=(stm32u3::spi::drdy_level)0}>, stm32u3::gpio::pin<stm32u3::gpio::port_a, (unsigned int)15, stm32u3::gpio::pin_config{.mode=(stm32u3::gpio::mode)1, .speed=(stm32u3::gpio::speed)3}>, stm32u3::gpio::pin<stm32u3::gpio::port_a, (unsigned int)2, stm32u3::gpio::pin_config{.mode=(stm32u3::gpio::mode)0, .exti=(stm32u3::gpio::exti_mode)1, .trigger=(stm32u3::gpio::exti_trigger)2}>, stm32u3::gpio::pin<stm32u3::gpio::port_b, (unsigned int)7, stm32u3::gpio::pin_config{.mode=(stm32u3::gpio::mode)1, .speed=(stm32u3::gpio::speed)2}>, stm32u3::gpio::pin<stm32u3::gpio::port_b, (unsigned int)6, stm32u3::gpio::pin_config{.mode=(stm32u3::gpio::mode)1, .speed=(stm32u3::gpio::speed)2}>, stm32u3::drivers::hw_options{.spi_drdy_gated=(bool)1, .cs_setup_us=(unsigned int)1}>::samples_
-                        0x2000'1630     0x4  Data  Wk  main.o [1]
+                        0x2000'1644     0x4  Data  Wk  main.o [1]
 stm32u3::drivers::ads1262<stm32u3::spi::master<stm32u3::spi::spi1, stm32u3::gpio::pin<stm32u3::gpio::port_a, (unsigned int)1, stm32u3::gpio::pin_config{.mode=(stm32u3::gpio::mode)2, .speed=(stm32u3::gpio::speed)3, .af=(unsigned char)5}>, stm32u3::gpio::pin<stm32u3::gpio::port_b, (unsigned int)4, stm32u3::gpio::pin_config{.mode=(stm32u3::gpio::mode)2, .speed=(stm32u3::gpio::speed)3, .pull=(stm32u3::gpio::pull)1, .af=(unsigned char)5}>, stm32u3::gpio::pin<stm32u3::gpio::port_b, (unsigned int)5, stm32u3::gpio::pin_config{.mode=(stm32u3::gpio::mode)2, .speed=(stm32u3::gpio::speed)3, .af=(unsigned char)5}>, stm32u3::gpio::pin<stm32u3::gpio::port_a, (unsigned int)15, stm32u3::gpio::pin_config{.mode=(stm32u3::gpio::mode)1, .speed=(stm32u3::gpio::speed)3}>, stm32u3::gpio::pin<stm32u3::gpio::port_a, (unsigned int)2, stm32u3::gpio::pin_config{.mode=(stm32u3::gpio::mode)0, .exti=(stm32u3::gpio::exti_mode)1, .trigger=(stm32u3::gpio::exti_trigger)2}>, stm32u3::spi::master_config{.prescaler=(stm32u3::spi::prescaler)1073741824, .phase=(stm32u3::spi::phase)16777216, .polarity=(stm32u3::spi::polarity)0, .datasize=(stm32u3::spi::datasize)7, .nss=(stm32u3::spi::nss_mode)67108864, .drdy=(stm32u3::spi::drdy_level)0}>, stm32u3::gpio::pin<stm32u3::gpio::port_a, (unsigned int)15, stm32u3::gpio::pin_config{.mode=(stm32u3::gpio::mode)1, .speed=(stm32u3::gpio::speed)3}>, stm32u3::gpio::pin<stm32u3::gpio::port_a, (unsigned int)2, stm32u3::gpio::pin_config{.mode=(stm32u3::gpio::mode)0, .exti=(stm32u3::gpio::exti_mode)1, .trigger=(stm32u3::gpio::exti_trigger)2}>, stm32u3::gpio::pin<stm32u3::gpio::port_b, (unsigned int)7, stm32u3::gpio::pin_config{.mode=(stm32u3::gpio::mode)1, .speed=(stm32u3::gpio::speed)2}>, stm32u3::gpio::pin<stm32u3::gpio::port_b, (unsigned int)6, stm32u3::gpio::pin_config{.mode=(stm32u3::gpio::mode)1, .speed=(stm32u3::gpio::speed)2}>, stm32u3::drivers::hw_options{.spi_drdy_gated=(bool)1, .cs_setup_us=(unsigned int)1}>::set_input_mux(stm32u3::drivers::input_channel, stm32u3::drivers::input_channel)
-                         0x800'4929    0xf4  Code  Wk  main.o [1]
+                         0x800'48a5    0xf4  Code  Wk  main.o [1]
 stm32u3::drivers::ads1262<stm32u3::spi::master<stm32u3::spi::spi1, stm32u3::gpio::pin<stm32u3::gpio::port_a, (unsigned int)1, stm32u3::gpio::pin_config{.mode=(stm32u3::gpio::mode)2, .speed=(stm32u3::gpio::speed)3, .af=(unsigned char)5}>, stm32u3::gpio::pin<stm32u3::gpio::port_b, (unsigned int)4, stm32u3::gpio::pin_config{.mode=(stm32u3::gpio::mode)2, .speed=(stm32u3::gpio::speed)3, .pull=(stm32u3::gpio::pull)1, .af=(unsigned char)5}>, stm32u3::gpio::pin<stm32u3::gpio::port_b, (unsigned int)5, stm32u3::gpio::pin_config{.mode=(stm32u3::gpio::mode)2, .speed=(stm32u3::gpio::speed)3, .af=(unsigned char)5}>, stm32u3::gpio::pin<stm32u3::gpio::port_a, (unsigned int)15, stm32u3::gpio::pin_config{.mode=(stm32u3::gpio::mode)1, .speed=(stm32u3::gpio::speed)3}>, stm32u3::gpio::pin<stm32u3::gpio::port_a, (unsigned int)2, stm32u3::gpio::pin_config{.mode=(stm32u3::gpio::mode)0, .exti=(stm32u3::gpio::exti_mode)1, .trigger=(stm32u3::gpio::exti_trigger)2}>, stm32u3::spi::master_config{.prescaler=(stm32u3::spi::prescaler)1073741824, .phase=(stm32u3::spi::phase)16777216, .polarity=(stm32u3::spi::polarity)0, .datasize=(stm32u3::spi::datasize)7, .nss=(stm32u3::spi::nss_mode)67108864, .drdy=(stm32u3::spi::drdy_level)0}>, stm32u3::gpio::pin<stm32u3::gpio::port_a, (unsigned int)15, stm32u3::gpio::pin_config{.mode=(stm32u3::gpio::mode)1, .speed=(stm32u3::gpio::speed)3}>, stm32u3::gpio::pin<stm32u3::gpio::port_a, (unsigned int)2, stm32u3::gpio::pin_config{.mode=(stm32u3::gpio::mode)0, .exti=(stm32u3::gpio::exti_mode)1, .trigger=(stm32u3::gpio::exti_trigger)2}>, stm32u3::gpio::pin<stm32u3::gpio::port_b, (unsigned int)7, stm32u3::gpio::pin_config{.mode=(stm32u3::gpio::mode)1, .speed=(stm32u3::gpio::speed)2}>, stm32u3::gpio::pin<stm32u3::gpio::port_b, (unsigned int)6, stm32u3::gpio::pin_config{.mode=(stm32u3::gpio::mode)1, .speed=(stm32u3::gpio::speed)2}>, stm32u3::drivers::hw_options{.spi_drdy_gated=(bool)1, .cs_setup_us=(unsigned int)1}>::settle_remaining_
-                        0x2000'165c     0x1  Data  Wk  main.o [1]
+                        0x2000'1670     0x1  Data  Wk  main.o [1]
 stm32u3::drivers::ads1262<stm32u3::spi::master<stm32u3::spi::spi1, stm32u3::gpio::pin<stm32u3::gpio::port_a, (unsigned int)1, stm32u3::gpio::pin_config{.mode=(stm32u3::gpio::mode)2, .speed=(stm32u3::gpio::speed)3, .af=(unsigned char)5}>, stm32u3::gpio::pin<stm32u3::gpio::port_b, (unsigned int)4, stm32u3::gpio::pin_config{.mode=(stm32u3::gpio::mode)2, .speed=(stm32u3::gpio::speed)3, .pull=(stm32u3::gpio::pull)1, .af=(unsigned char)5}>, stm32u3::gpio::pin<stm32u3::gpio::port_b, (unsigned int)5, stm32u3::gpio::pin_config{.mode=(stm32u3::gpio::mode)2, .speed=(stm32u3::gpio::speed)3, .af=(unsigned char)5}>, stm32u3::gpio::pin<stm32u3::gpio::port_a, (unsigned int)15, stm32u3::gpio::pin_config{.mode=(stm32u3::gpio::mode)1, .speed=(stm32u3::gpio::speed)3}>, stm32u3::gpio::pin<stm32u3::gpio::port_a, (unsigned int)2, stm32u3::gpio::pin_config{.mode=(stm32u3::gpio::mode)0, .exti=(stm32u3::gpio::exti_mode)1, .trigger=(stm32u3::gpio::exti_trigger)2}>, stm32u3::spi::master_config{.prescaler=(stm32u3::spi::prescaler)1073741824, .phase=(stm32u3::spi::phase)16777216, .polarity=(stm32u3::spi::polarity)0, .datasize=(stm32u3::spi::datasize)7, .nss=(stm32u3::spi::nss_mode)67108864, .drdy=(stm32u3::spi::drdy_level)0}>, stm32u3::gpio::pin<stm32u3::gpio::port_a, (unsigned int)15, stm32u3::gpio::pin_config{.mode=(stm32u3::gpio::mode)1, .speed=(stm32u3::gpio::speed)3}>, stm32u3::gpio::pin<stm32u3::gpio::port_a, (unsigned int)2, stm32u3::gpio::pin_config{.mode=(stm32u3::gpio::mode)0, .exti=(stm32u3::gpio::exti_mode)1, .trigger=(stm32u3::gpio::exti_trigger)2}>, stm32u3::gpio::pin<stm32u3::gpio::port_b, (unsigned int)7, stm32u3::gpio::pin_config{.mode=(stm32u3::gpio::mode)1, .speed=(stm32u3::gpio::speed)2}>, stm32u3::gpio::pin<stm32u3::gpio::port_b, (unsigned int)6, stm32u3::gpio::pin_config{.mode=(stm32u3::gpio::mode)1, .speed=(stm32u3::gpio::speed)2}>, stm32u3::drivers::hw_options{.spi_drdy_gated=(bool)1, .cs_setup_us=(unsigned int)1}>::spi_write(std::span<unsigned char const, (unsigned int)4294967295>)
-                         0x800'479d    0xec  Code  Wk  main.o [1]
+                         0x800'4719    0xec  Code  Wk  main.o [1]
 stm32u3::drivers::ads1262<stm32u3::spi::master<stm32u3::spi::spi1, stm32u3::gpio::pin<stm32u3::gpio::port_a, (unsigned int)1, stm32u3::gpio::pin_config{.mode=(stm32u3::gpio::mode)2, .speed=(stm32u3::gpio::speed)3, .af=(unsigned char)5}>, stm32u3::gpio::pin<stm32u3::gpio::port_b, (unsigned int)4, stm32u3::gpio::pin_config{.mode=(stm32u3::gpio::mode)2, .speed=(stm32u3::gpio::speed)3, .pull=(stm32u3::gpio::pull)1, .af=(unsigned char)5}>, stm32u3::gpio::pin<stm32u3::gpio::port_b, (unsigned int)5, stm32u3::gpio::pin_config{.mode=(stm32u3::gpio::mode)2, .speed=(stm32u3::gpio::speed)3, .af=(unsigned char)5}>, stm32u3::gpio::pin<stm32u3::gpio::port_a, (unsigned int)15, stm32u3::gpio::pin_config{.mode=(stm32u3::gpio::mode)1, .speed=(stm32u3::gpio::speed)3}>, stm32u3::gpio::pin<stm32u3::gpio::port_a, (unsigned int)2, stm32u3::gpio::pin_config{.mode=(stm32u3::gpio::mode)0, .exti=(stm32u3::gpio::exti_mode)1, .trigger=(stm32u3::gpio::exti_trigger)2}>, stm32u3::spi::master_config{.prescaler=(stm32u3::spi::prescaler)1073741824, .phase=(stm32u3::spi::phase)16777216, .polarity=(stm32u3::spi::polarity)0, .datasize=(stm32u3::spi::datasize)7, .nss=(stm32u3::spi::nss_mode)67108864, .drdy=(stm32u3::spi::drdy_level)0}>, stm32u3::gpio::pin<stm32u3::gpio::port_a, (unsigned int)15, stm32u3::gpio::pin_config{.mode=(stm32u3::gpio::mode)1, .speed=(stm32u3::gpio::speed)3}>, stm32u3::gpio::pin<stm32u3::gpio::port_a, (unsigned int)2, stm32u3::gpio::pin_config{.mode=(stm32u3::gpio::mode)0, .exti=(stm32u3::gpio::exti_mode)1, .trigger=(stm32u3::gpio::exti_trigger)2}>, stm32u3::gpio::pin<stm32u3::gpio::port_b, (unsigned int)7, stm32u3::gpio::pin_config{.mode=(stm32u3::gpio::mode)1, .speed=(stm32u3::gpio::speed)2}>, stm32u3::gpio::pin<stm32u3::gpio::port_b, (unsigned int)6, stm32u3::gpio::pin_config{.mode=(stm32u3::gpio::mode)1, .speed=(stm32u3::gpio::speed)2}>, stm32u3::drivers::hw_options{.spi_drdy_gated=(bool)1, .cs_setup_us=(unsigned int)1}>::start_conversion_raw()
-                         0x800'4889    0xa0  Code  Wk  main.o [1]
+                         0x800'4805    0xa0  Code  Wk  main.o [1]
 stm32u3::drivers::ads1262<stm32u3::spi::master<stm32u3::spi::spi1, stm32u3::gpio::pin<stm32u3::gpio::port_a, (unsigned int)1, stm32u3::gpio::pin_config{.mode=(stm32u3::gpio::mode)2, .speed=(stm32u3::gpio::speed)3, .af=(unsigned char)5}>, stm32u3::gpio::pin<stm32u3::gpio::port_b, (unsigned int)4, stm32u3::gpio::pin_config{.mode=(stm32u3::gpio::mode)2, .speed=(stm32u3::gpio::speed)3, .pull=(stm32u3::gpio::pull)1, .af=(unsigned char)5}>, stm32u3::gpio::pin<stm32u3::gpio::port_b, (unsigned int)5, stm32u3::gpio::pin_config{.mode=(stm32u3::gpio::mode)2, .speed=(stm32u3::gpio::speed)3, .af=(unsigned char)5}>, stm32u3::gpio::pin<stm32u3::gpio::port_a, (unsigned int)15, stm32u3::gpio::pin_config{.mode=(stm32u3::gpio::mode)1, .speed=(stm32u3::gpio::speed)3}>, stm32u3::gpio::pin<stm32u3::gpio::port_a, (unsigned int)2, stm32u3::gpio::pin_config{.mode=(stm32u3::gpio::mode)0, .exti=(stm32u3::gpio::exti_mode)1, .trigger=(stm32u3::gpio::exti_trigger)2}>, stm32u3::spi::master_config{.prescaler=(stm32u3::spi::prescaler)1073741824, .phase=(stm32u3::spi::phase)16777216, .polarity=(stm32u3::spi::polarity)0, .datasize=(stm32u3::spi::datasize)7, .nss=(stm32u3::spi::nss_mode)67108864, .drdy=(stm32u3::spi::drdy_level)0}>, stm32u3::gpio::pin<stm32u3::gpio::port_a, (unsigned int)15, stm32u3::gpio::pin_config{.mode=(stm32u3::gpio::mode)1, .speed=(stm32u3::gpio::speed)3}>, stm32u3::gpio::pin<stm32u3::gpio::port_a, (unsigned int)2, stm32u3::gpio::pin_config{.mode=(stm32u3::gpio::mode)0, .exti=(stm32u3::gpio::exti_mode)1, .trigger=(stm32u3::gpio::exti_trigger)2}>, stm32u3::gpio::pin<stm32u3::gpio::port_b, (unsigned int)7, stm32u3::gpio::pin_config{.mode=(stm32u3::gpio::mode)1, .speed=(stm32u3::gpio::speed)2}>, stm32u3::gpio::pin<stm32u3::gpio::port_b, (unsigned int)6, stm32u3::gpio::pin_config{.mode=(stm32u3::gpio::mode)1, .speed=(stm32u3::gpio::speed)2}>, stm32u3::drivers::hw_options{.spi_drdy_gated=(bool)1, .cs_setup_us=(unsigned int)1}>::start_transfer()
-                         0x800'4d8d   0x124  Code  Wk  main.o [1]
+                         0x800'4d09   0x124  Code  Wk  main.o [1]
 stm32u3::drivers::ads1262<stm32u3::spi::master<stm32u3::spi::spi1, stm32u3::gpio::pin<stm32u3::gpio::port_a, (unsigned int)1, stm32u3::gpio::pin_config{.mode=(stm32u3::gpio::mode)2, .speed=(stm32u3::gpio::speed)3, .af=(unsigned char)5}>, stm32u3::gpio::pin<stm32u3::gpio::port_b, (unsigned int)4, stm32u3::gpio::pin_config{.mode=(stm32u3::gpio::mode)2, .speed=(stm32u3::gpio::speed)3, .pull=(stm32u3::gpio::pull)1, .af=(unsigned char)5}>, stm32u3::gpio::pin<stm32u3::gpio::port_b, (unsigned int)5, stm32u3::gpio::pin_config{.mode=(stm32u3::gpio::mode)2, .speed=(stm32u3::gpio::speed)3, .af=(unsigned char)5}>, stm32u3::gpio::pin<stm32u3::gpio::port_a, (unsigned int)15, stm32u3::gpio::pin_config{.mode=(stm32u3::gpio::mode)1, .speed=(stm32u3::gpio::speed)3}>, stm32u3::gpio::pin<stm32u3::gpio::port_a, (unsigned int)2, stm32u3::gpio::pin_config{.mode=(stm32u3::gpio::mode)0, .exti=(stm32u3::gpio::exti_mode)1, .trigger=(stm32u3::gpio::exti_trigger)2}>, stm32u3::spi::master_config{.prescaler=(stm32u3::spi::prescaler)1073741824, .phase=(stm32u3::spi::phase)16777216, .polarity=(stm32u3::spi::polarity)0, .datasize=(stm32u3::spi::datasize)7, .nss=(stm32u3::spi::nss_mode)67108864, .drdy=(stm32u3::spi::drdy_level)0}>, stm32u3::gpio::pin<stm32u3::gpio::port_a, (unsigned int)15, stm32u3::gpio::pin_config{.mode=(stm32u3::gpio::mode)1, .speed=(stm32u3::gpio::speed)3}>, stm32u3::gpio::pin<stm32u3::gpio::port_a, (unsigned int)2, stm32u3::gpio::pin_config{.mode=(stm32u3::gpio::mode)0, .exti=(stm32u3::gpio::exti_mode)1, .trigger=(stm32u3::gpio::exti_trigger)2}>, stm32u3::gpio::pin<stm32u3::gpio::port_b, (unsigned int)7, stm32u3::gpio::pin_config{.mode=(stm32u3::gpio::mode)1, .speed=(stm32u3::gpio::speed)2}>, stm32u3::gpio::pin<stm32u3::gpio::port_b, (unsigned int)6, stm32u3::gpio::pin_config{.mode=(stm32u3::gpio::mode)1, .speed=(stm32u3::gpio::speed)2}>, stm32u3::drivers::hw_options{.spi_drdy_gated=(bool)1, .cs_setup_us=(unsigned int)1}>::stop_requested_
-                        0x2000'165e     0x1  Data  Wk  main.o [1]
+                        0x2000'1672     0x1  Data  Wk  main.o [1]
 stm32u3::drivers::ads1262<stm32u3::spi::master<stm32u3::spi::spi1, stm32u3::gpio::pin<stm32u3::gpio::port_a, (unsigned int)1, stm32u3::gpio::pin_config{.mode=(stm32u3::gpio::mode)2, .speed=(stm32u3::gpio::speed)3, .af=(unsigned char)5}>, stm32u3::gpio::pin<stm32u3::gpio::port_b, (unsigned int)4, stm32u3::gpio::pin_config{.mode=(stm32u3::gpio::mode)2, .speed=(stm32u3::gpio::speed)3, .pull=(stm32u3::gpio::pull)1, .af=(unsigned char)5}>, stm32u3::gpio::pin<stm32u3::gpio::port_b, (unsigned int)5, stm32u3::gpio::pin_config{.mode=(stm32u3::gpio::mode)2, .speed=(stm32u3::gpio::speed)3, .af=(unsigned char)5}>, stm32u3::gpio::pin<stm32u3::gpio::port_a, (unsigned int)15, stm32u3::gpio::pin_config{.mode=(stm32u3::gpio::mode)1, .speed=(stm32u3::gpio::speed)3}>, stm32u3::gpio::pin<stm32u3::gpio::port_a, (unsigned int)2, stm32u3::gpio::pin_config{.mode=(stm32u3::gpio::mode)0, .exti=(stm32u3::gpio::exti_mode)1, .trigger=(stm32u3::gpio::exti_trigger)2}>, stm32u3::spi::master_config{.prescaler=(stm32u3::spi::prescaler)1073741824, .phase=(stm32u3::spi::phase)16777216, .polarity=(stm32u3::spi::polarity)0, .datasize=(stm32u3::spi::datasize)7, .nss=(stm32u3::spi::nss_mode)67108864, .drdy=(stm32u3::spi::drdy_level)0}>, stm32u3::gpio::pin<stm32u3::gpio::port_a, (unsigned int)15, stm32u3::gpio::pin_config{.mode=(stm32u3::gpio::mode)1, .speed=(stm32u3::gpio::speed)3}>, stm32u3::gpio::pin<stm32u3::gpio::port_a, (unsigned int)2, stm32u3::gpio::pin_config{.mode=(stm32u3::gpio::mode)0, .exti=(stm32u3::gpio::exti_mode)1, .trigger=(stm32u3::gpio::exti_trigger)2}>, stm32u3::gpio::pin<stm32u3::gpio::port_b, (unsigned int)7, stm32u3::gpio::pin_config{.mode=(stm32u3::gpio::mode)1, .speed=(stm32u3::gpio::speed)2}>, stm32u3::gpio::pin<stm32u3::gpio::port_b, (unsigned int)6, stm32u3::gpio::pin_config{.mode=(stm32u3::gpio::mode)1, .speed=(stm32u3::gpio::speed)2}>, stm32u3::drivers::hw_options{.spi_drdy_gated=(bool)1, .cs_setup_us=(unsigned int)1}>::transfer_errors_
-                        0x2000'1638     0x4  Data  Wk  main.o [1]
+                        0x2000'164c     0x4  Data  Wk  main.o [1]
 stm32u3::drivers::ads1262<stm32u3::spi::master<stm32u3::spi::spi1, stm32u3::gpio::pin<stm32u3::gpio::port_a, (unsigned int)1, stm32u3::gpio::pin_config{.mode=(stm32u3::gpio::mode)2, .speed=(stm32u3::gpio::speed)3, .af=(unsigned char)5}>, stm32u3::gpio::pin<stm32u3::gpio::port_b, (unsigned int)4, stm32u3::gpio::pin_config{.mode=(stm32u3::gpio::mode)2, .speed=(stm32u3::gpio::speed)3, .pull=(stm32u3::gpio::pull)1, .af=(unsigned char)5}>, stm32u3::gpio::pin<stm32u3::gpio::port_b, (unsigned int)5, stm32u3::gpio::pin_config{.mode=(stm32u3::gpio::mode)2, .speed=(stm32u3::gpio::speed)3, .af=(unsigned char)5}>, stm32u3::gpio::pin<stm32u3::gpio::port_a, (unsigned int)15, stm32u3::gpio::pin_config{.mode=(stm32u3::gpio::mode)1, .speed=(stm32u3::gpio::speed)3}>, stm32u3::gpio::pin<stm32u3::gpio::port_a, (unsigned int)2, stm32u3::gpio::pin_config{.mode=(stm32u3::gpio::mode)0, .exti=(stm32u3::gpio::exti_mode)1, .trigger=(stm32u3::gpio::exti_trigger)2}>, stm32u3::spi::master_config{.prescaler=(stm32u3::spi::prescaler)1073741824, .phase=(stm32u3::spi::phase)16777216, .polarity=(stm32u3::spi::polarity)0, .datasize=(stm32u3::spi::datasize)7, .nss=(stm32u3::spi::nss_mode)67108864, .drdy=(stm32u3::spi::drdy_level)0}>, stm32u3::gpio::pin<stm32u3::gpio::port_a, (unsigned int)15, stm32u3::gpio::pin_config{.mode=(stm32u3::gpio::mode)1, .speed=(stm32u3::gpio::speed)3}>, stm32u3::gpio::pin<stm32u3::gpio::port_a, (unsigned int)2, stm32u3::gpio::pin_config{.mode=(stm32u3::gpio::mode)0, .exti=(stm32u3::gpio::exti_mode)1, .trigger=(stm32u3::gpio::exti_trigger)2}>, stm32u3::gpio::pin<stm32u3::gpio::port_b, (unsigned int)7, stm32u3::gpio::pin_config{.mode=(stm32u3::gpio::mode)1, .speed=(stm32u3::gpio::speed)2}>, stm32u3::gpio::pin<stm32u3::gpio::port_b, (unsigned int)6, stm32u3::gpio::pin_config{.mode=(stm32u3::gpio::mode)1, .speed=(stm32u3::gpio::speed)2}>, stm32u3::drivers::hw_options{.spi_drdy_gated=(bool)1, .cs_setup_us=(unsigned int)1}>::tx_frame_
                         0x2000'0014     0x8  Data  Wk  main.o [1]
 stm32u3::drivers::ads1262<stm32u3::spi::master<stm32u3::spi::spi1, stm32u3::gpio::pin<stm32u3::gpio::port_a, (unsigned int)1, stm32u3::gpio::pin_config{.mode=(stm32u3::gpio::mode)2, .speed=(stm32u3::gpio::speed)3, .af=(unsigned char)5}>, stm32u3::gpio::pin<stm32u3::gpio::port_b, (unsigned int)4, stm32u3::gpio::pin_config{.mode=(stm32u3::gpio::mode)2, .speed=(stm32u3::gpio::speed)3, .pull=(stm32u3::gpio::pull)1, .af=(unsigned char)5}>, stm32u3::gpio::pin<stm32u3::gpio::port_b, (unsigned int)5, stm32u3::gpio::pin_config{.mode=(stm32u3::gpio::mode)2, .speed=(stm32u3::gpio::speed)3, .af=(unsigned char)5}>, stm32u3::gpio::pin<stm32u3::gpio::port_a, (unsigned int)15, stm32u3::gpio::pin_config{.mode=(stm32u3::gpio::mode)1, .speed=(stm32u3::gpio::speed)3}>, stm32u3::gpio::pin<stm32u3::gpio::port_a, (unsigned int)2, stm32u3::gpio::pin_config{.mode=(stm32u3::gpio::mode)0, .exti=(stm32u3::gpio::exti_mode)1, .trigger=(stm32u3::gpio::exti_trigger)2}>, stm32u3::spi::master_config{.prescaler=(stm32u3::spi::prescaler)1073741824, .phase=(stm32u3::spi::phase)16777216, .polarity=(stm32u3::spi::polarity)0, .datasize=(stm32u3::spi::datasize)7, .nss=(stm32u3::spi::nss_mode)67108864, .drdy=(stm32u3::spi::drdy_level)0}>, stm32u3::gpio::pin<stm32u3::gpio::port_a, (unsigned int)15, stm32u3::gpio::pin_config{.mode=(stm32u3::gpio::mode)1, .speed=(stm32u3::gpio::speed)3}>, stm32u3::gpio::pin<stm32u3::gpio::port_a, (unsigned int)2, stm32u3::gpio::pin_config{.mode=(stm32u3::gpio::mode)0, .exti=(stm32u3::gpio::exti_mode)1, .trigger=(stm32u3::gpio::exti_trigger)2}>, stm32u3::gpio::pin<stm32u3::gpio::port_b, (unsigned int)7, stm32u3::gpio::pin_config{.mode=(stm32u3::gpio::mode)1, .speed=(stm32u3::gpio::speed)2}>, stm32u3::gpio::pin<stm32u3::gpio::port_b, (unsigned int)6, stm32u3::gpio::pin_config{.mode=(stm32u3::gpio::mode)1, .speed=(stm32u3::gpio::speed)2}>, stm32u3::drivers::hw_options{.spi_drdy_gated=(bool)1, .cs_setup_us=(unsigned int)1}>::vref_
                         0x2000'0010     0x4  Data  Wk  main.o [1]
 stm32u3::drivers::ads1262_constants::crc8_table
-                         0x800'6894   0x100  Data  Wk  main.o [1]
+                         0x800'6898   0x100  Data  Wk  main.o [1]
 stm32u3::drivers::data_rate_sps_x10
-                         0x800'6b08    0x40  Data  Wk  main.o [1]
+                         0x800'6b4c    0x40  Data  Wk  main.o [1]
 stm32u3::fdcan::Driver<stm32u3::fdcan::Fdcan1Instance, (unsigned int)8>::decode(stm32u3::fdcan::hw::RxElement const &, unsigned int, unsigned int, stm32u3::fdcan::Frame &)
-                         0x800'5445    0x64  Code  Wk  main.o [1]
+                         0x800'545d    0x64  Code  Wk  main.o [1]
 stm32u3::fdcan::Driver<stm32u3::fdcan::Fdcan1Instance, (unsigned int)8>::events_
-                        0x2000'1650     0x4  Data  Wk  main.o [1]
+                        0x2000'1664     0x4  Data  Wk  main.o [1]
 stm32u3::fdcan::Driver<stm32u3::fdcan::Fdcan1Instance, (unsigned int)8>::init(stm32u3::fdcan::Config const &)
-                         0x800'3461   0x284  Code  Wk  main.o [1]
+                         0x800'33fd   0x284  Code  Wk  main.o [1]
 stm32u3::fdcan::Driver<stm32u3::fdcan::Fdcan1Instance, (unsigned int)8>::rx_queue_
                         0x2000'001c   0x268  Data  Wk  main.o [1]
 stm32u3::fdcan::Driver<stm32u3::fdcan::Fdcan1Instance, (unsigned int)8>::send(stm32u3::fdcan::Frame const &)
-                         0x800'52c5    0xfc  Code  Wk  main.o [1]
+                         0x800'52dd    0xfc  Code  Wk  main.o [1]
 stm32u3::fdcan::Driver<stm32u3::fdcan::Fdcan1Instance, (unsigned int)8>::stats_
-                        0x2000'1600     0xc  Data  Wk  main.o [1]
+                        0x2000'1614     0xc  Data  Wk  main.o [1]
 stm32u3::fdcan::data_limits
-                         0x800'6ec4    0x10  Data  Wk  main.o [1]
+                         0x800'6f08    0x10  Data  Wk  main.o [1]
 stm32u3::fdcan::dlc_from_length(unsigned int)
-                         0x800'400d    0x50  Code  Wk  main.o [1]
+                         0x800'3f89    0x50  Code  Wk  main.o [1]
 stm32u3::fdcan::dlc_to_length
-                         0x800'6ea4    0x10  Data  Wk  main.o [1]
+                         0x800'6ee8    0x10  Data  Wk  main.o [1]
 stm32u3::fdcan::is_valid(stm32u3::fdcan::BitTiming const &, stm32u3::fdcan::BitTimingLimits const &)
-                         0x800'4eb1    0x36  Code  Wk  main.o [1]
+                         0x800'4e2d    0x36  Code  Wk  main.o [1]
 stm32u3::fdcan::make_frame(unsigned int, std::span<unsigned char const, (unsigned int)4294967295>, stm32u3::fdcan::BitRateSwitch)
-                         0x800'1df9    0x78  Code  Wk  main.o [1]
+                         0x800'1d91    0x78  Code  Wk  main.o [1]
 stm32u3::fdcan::nominal_limits
-                         0x800'6eb4    0x10  Data  Wk  main.o [1]
+                         0x800'6ef8    0x10  Data  Wk  main.o [1]
 stm32u3::gpio::pin<stm32u3::gpio::port_a, (unsigned int)2, stm32u3::gpio::pin_config{.mode=(stm32u3::gpio::mode)0, .exti=(stm32u3::gpio::exti_mode)1, .trigger=(stm32u3::gpio::exti_trigger)2}>::init()
-                         0x800'4501    0x60  Code  Wk  main.o [1]
+                         0x800'447d    0x60  Code  Wk  main.o [1]
 stm32u3::qspi::command::ccr() const
-                         0x800'44a5    0x5a  Code  Wk  main.o [1]
+                         0x800'4421    0x5a  Code  Wk  main.o [1]
 stm32u3::qspi::controller<(unsigned int)2415919104, (IRQn_Type)76, stm32u3::qspi::w25q512jv::device_traits, stm32u3::gpdma::channel<(unsigned int)9>, stm32u3::gpdma::channel<(unsigned int)10>, (unsigned int)40, (unsigned int)40, (unsigned int)3>::abort()
-                         0x800'2491    0x60  Code  Wk  main.o [1]
+                         0x800'2429    0x60  Code  Wk  main.o [1]
 stm32u3::qspi::controller<(unsigned int)2415919104, (IRQn_Type)76, stm32u3::qspi::w25q512jv::device_traits, stm32u3::gpdma::channel<(unsigned int)9>, stm32u3::gpdma::channel<(unsigned int)10>, (unsigned int)40, (unsigned int)40, (unsigned int)3>::finish(bool)
-                         0x800'3e31    0x54  Code  Wk  main.o [1]
+                         0x800'3dad    0x54  Code  Wk  main.o [1]
 stm32u3::qspi::controller<(unsigned int)2415919104, (IRQn_Type)76, stm32u3::qspi::w25q512jv::device_traits, stm32u3::gpdma::channel<(unsigned int)9>, stm32u3::gpdma::channel<(unsigned int)10>, (unsigned int)40, (unsigned int)40, (unsigned int)3>::init(DLYB_TypeDef *)
-                         0x800'405d   0x284  Code  Wk  main.o [1]
+                         0x800'3fd9   0x284  Code  Wk  main.o [1]
 stm32u3::qspi::controller<(unsigned int)2415919104, (IRQn_Type)76, stm32u3::qspi::w25q512jv::device_traits, stm32u3::gpdma::channel<(unsigned int)9>, stm32u3::gpdma::channel<(unsigned int)10>, (unsigned int)40, (unsigned int)40, (unsigned int)3>::read_async(stm32u3::qspi::command const &, unsigned int, unsigned int, std::span<unsigned char, (unsigned int)4294967295>, void (*)(bool) noexcept)
-                         0x800'5d6d   0x134  Code  Wk  main.o [1]
+                         0x800'5d85   0x134  Code  Wk  main.o [1]
 stm32u3::qspi::controller<(unsigned int)2415919104, (IRQn_Type)76, stm32u3::qspi::w25q512jv::device_traits, stm32u3::gpdma::channel<(unsigned int)9>, stm32u3::gpdma::channel<(unsigned int)10>, (unsigned int)40, (unsigned int)40, (unsigned int)3>::read_blocking(stm32u3::qspi::command const &, unsigned int, unsigned int, std::span<unsigned char, (unsigned int)4294967295>)
-                         0x800'24f1   0x104  Code  Wk  main.o [1]
+                         0x800'2489   0x104  Code  Wk  main.o [1]
 stm32u3::qspi::controller<(unsigned int)2415919104, (IRQn_Type)76, stm32u3::qspi::w25q512jv::device_traits, stm32u3::gpdma::channel<(unsigned int)9>, stm32u3::gpdma::channel<(unsigned int)10>, (unsigned int)40, (unsigned int)40, (unsigned int)3>::s_busy
-                        0x2000'1662     0x1  Data  Wk  main.o [1]
+                        0x2000'1676     0x1  Data  Wk  main.o [1]
 stm32u3::qspi::controller<(unsigned int)2415919104, (IRQn_Type)76, stm32u3::qspi::w25q512jv::device_traits, stm32u3::gpdma::channel<(unsigned int)9>, stm32u3::gpdma::channel<(unsigned int)10>, (unsigned int)40, (unsigned int)40, (unsigned int)3>::s_callback
-                        0x2000'1648     0x4  Data  Wk  main.o [1]
+                        0x2000'165c     0x4  Data  Wk  main.o [1]
 stm32u3::qspi::controller<(unsigned int)2415919104, (IRQn_Type)76, stm32u3::qspi::w25q512jv::device_traits, stm32u3::gpdma::channel<(unsigned int)9>, stm32u3::gpdma::channel<(unsigned int)10>, (unsigned int)40, (unsigned int)40, (unsigned int)3>::s_dma_read
-                        0x2000'1663     0x1  Data  Wk  main.o [1]
+                        0x2000'1677     0x1  Data  Wk  main.o [1]
 stm32u3::qspi::controller<(unsigned int)2415919104, (IRQn_Type)76, stm32u3::qspi::w25q512jv::device_traits, stm32u3::gpdma::channel<(unsigned int)9>, stm32u3::gpdma::channel<(unsigned int)10>, (unsigned int)40, (unsigned int)40, (unsigned int)3>::s_irq_count
-                        0x2000'164c     0x4  Data  Wk  main.o [1]
+                        0x2000'1660     0x4  Data  Wk  main.o [1]
 stm32u3::qspi::controller<(unsigned int)2415919104, (IRQn_Type)76, stm32u3::qspi::w25q512jv::device_traits, stm32u3::gpdma::channel<(unsigned int)9>, stm32u3::gpdma::channel<(unsigned int)10>, (unsigned int)40, (unsigned int)40, (unsigned int)3>::s_polling
-                        0x2000'1664     0x1  Data  Wk  main.o [1]
+                        0x2000'1678     0x1  Data  Wk  main.o [1]
 stm32u3::qspi::controller<(unsigned int)2415919104, (IRQn_Type)76, stm32u3::qspi::w25q512jv::device_traits, stm32u3::gpdma::channel<(unsigned int)9>, stm32u3::gpdma::channel<(unsigned int)10>, (unsigned int)40, (unsigned int)40, (unsigned int)3>::write_async(stm32u3::qspi::command const &, unsigned int, unsigned int, std::span<unsigned char const, (unsigned int)4294967295>, void (*)(bool) noexcept)
-                         0x800'5c3d   0x130  Code  Wk  main.o [1]
+                         0x800'5c55   0x130  Code  Wk  main.o [1]
 stm32u3::qspi::controller<(unsigned int)2415919104, (IRQn_Type)76, stm32u3::qspi::w25q512jv::device_traits, stm32u3::gpdma::channel<(unsigned int)9>, stm32u3::gpdma::channel<(unsigned int)10>, (unsigned int)40, (unsigned int)40, (unsigned int)3>::write_blocking(stm32u3::qspi::command const &, unsigned int, unsigned int, std::span<unsigned char const, (unsigned int)4294967295>)
-                         0x800'25f5   0x19c  Code  Wk  main.o [1]
+                         0x800'258d   0x19c  Code  Wk  main.o [1]
 stm32u3::qspi::controller<(unsigned int)2415919104, (IRQn_Type)76, stm32u3::qspi::w25q512jv::device_traits, stm32u3::gpdma::channel<(unsigned int)9>, stm32u3::gpdma::channel<(unsigned int)10>, (unsigned int)40, (unsigned int)40, (unsigned int)3>::write_blocking(stm32u3::qspi::command const &, unsigned int, unsigned int, std::span<unsigned char const, (unsigned int)4294967295>)::string
-                         0x800'6e50    0x18  Data  Wk  main.o [1]
+                         0x800'6e94    0x18  Data  Wk  main.o [1]
 stm32u3::qspi::controller<(unsigned int)2415919104, (IRQn_Type)76, stm32u3::qspi::w25q512jv::device_traits, stm32u3::gpdma::channel<(unsigned int)9>, stm32u3::gpdma::channel<(unsigned int)10>, (unsigned int)40, (unsigned int)40, (unsigned int)3>::write_blocking(stm32u3::qspi::command const &, unsigned int, unsigned int, std::span<unsigned char const, (unsigned int)4294967295>)::string (instance 2)
-                         0x800'6ed4     0x8  Data  Wk  main.o [1]
+                         0x800'6f18     0x8  Data  Wk  main.o [1]
 stm32u3::qspi::controller<(unsigned int)2415919104, (IRQn_Type)76, stm32u3::qspi::w25q512jv::device_traits, stm32u3::gpdma::channel<(unsigned int)9>, stm32u3::gpdma::channel<(unsigned int)10>, (unsigned int)40, (unsigned int)40, (unsigned int)3>::write_blocking(stm32u3::qspi::command const &, unsigned int, unsigned int, std::span<unsigned char const, (unsigned int)4294967295>)::string (instance 3)
-                         0x800'6edc     0x8  Data  Wk  main.o [1]
+                         0x800'6f20     0x8  Data  Wk  main.o [1]
 stm32u3::qspi::controller<(unsigned int)2415919104, (IRQn_Type)76, stm32u3::qspi::w25q512jv::device_traits, stm32u3::gpdma::channel<(unsigned int)9>, stm32u3::gpdma::channel<(unsigned int)10>, (unsigned int)40, (unsigned int)40, (unsigned int)3>::write_blocking(stm32u3::qspi::command const &, unsigned int, unsigned int, std::span<unsigned char const, (unsigned int)4294967295>)::string (instance 4)
-                         0x800'6eec     0x4  Data  Wk  main.o [1]
+                         0x800'6f30     0x4  Data  Wk  main.o [1]
 stm32u3::qspi::w25q512jv::cmd_enable_reset
-                         0x800'6bd4    0x28  Data  Wk  main.o [1]
+                         0x800'6c18    0x28  Data  Wk  main.o [1]
 stm32u3::qspi::w25q512jv::cmd_fast_read_quad_output_4b
-                         0x800'6cc4    0x28  Data  Wk  main.o [1]
+                         0x800'6d08    0x28  Data  Wk  main.o [1]
 stm32u3::qspi::w25q512jv::cmd_jedec_id
-                         0x800'6c9c    0x28  Data  Wk  main.o [1]
+                         0x800'6ce0    0x28  Data  Wk  main.o [1]
 stm32u3::qspi::w25q512jv::cmd_page_program_4b
-                         0x800'6cec    0x28  Data  Wk  main.o [1]
+                         0x800'6d30    0x28  Data  Wk  main.o [1]
 stm32u3::qspi::w25q512jv::cmd_read_status1
-                         0x800'6c24    0x28  Data  Wk  main.o [1]
+                         0x800'6c68    0x28  Data  Wk  main.o [1]
 stm32u3::qspi::w25q512jv::cmd_read_status2
-                         0x800'6c4c    0x28  Data  Wk  main.o [1]
+                         0x800'6c90    0x28  Data  Wk  main.o [1]
 stm32u3::qspi::w25q512jv::cmd_reset_device
-                         0x800'6bfc    0x28  Data  Wk  main.o [1]
+                         0x800'6c40    0x28  Data  Wk  main.o [1]
 stm32u3::qspi::w25q512jv::cmd_sector_erase_4b
-                         0x800'6d14    0x28  Data  Wk  main.o [1]
+                         0x800'6d58    0x28  Data  Wk  main.o [1]
 stm32u3::qspi::w25q512jv::cmd_write_enable
-                         0x800'6bac    0x28  Data  Wk  main.o [1]
+                         0x800'6bf0    0x28  Data  Wk  main.o [1]
 stm32u3::qspi::w25q512jv::cmd_write_status2
-                         0x800'6c74    0x28  Data  Wk  main.o [1]
+                         0x800'6cb8    0x28  Data  Wk  main.o [1]
 stm32u3::qspi::w25q512jv::driver<stm32u3::qspi::controller<(unsigned int)2415919104, (IRQn_Type)76, stm32u3::qspi::w25q512jv::device_traits, stm32u3::gpdma::channel<(unsigned int)9>, stm32u3::gpdma::channel<(unsigned int)10>, (unsigned int)40, (unsigned int)40, (unsigned int)3>, stm32u3::qspi::w25q512jv::default_timeouts>::do_send(stm32u3::qspi::command const &, unsigned int)
-                         0x800'23d1    0xc0  Code  Wk  main.o [1]
+                         0x800'2369    0xc0  Code  Wk  main.o [1]
 stm32u3::qspi::w25q512jv::driver<stm32u3::qspi::controller<(unsigned int)2415919104, (IRQn_Type)76, stm32u3::qspi::w25q512jv::device_traits, stm32u3::gpdma::channel<(unsigned int)9>, stm32u3::gpdma::channel<(unsigned int)10>, (unsigned int)40, (unsigned int)40, (unsigned int)3>, stm32u3::qspi::w25q512jv::default_timeouts>::ensure_idle()
-                         0x800'4441    0x64  Code  Wk  main.o [1]
+                         0x800'43bd    0x64  Code  Wk  main.o [1]
 stm32u3::qspi::w25q512jv::driver<stm32u3::qspi::controller<(unsigned int)2415919104, (IRQn_Type)76, stm32u3::qspi::w25q512jv::device_traits, stm32u3::gpdma::channel<(unsigned int)9>, stm32u3::gpdma::channel<(unsigned int)10>, (unsigned int)40, (unsigned int)40, (unsigned int)3>, stm32u3::qspi::w25q512jv::default_timeouts>::init(DLYB_TypeDef *, stm32u3::qspi::w25q512jv::init_options const &)
-                         0x800'2031   0x118  Code  Wk  main.o [1]
+                         0x800'1fc9   0x118  Code  Wk  main.o [1]
 stm32u3::qspi::w25q512jv::driver<stm32u3::qspi::controller<(unsigned int)2415919104, (IRQn_Type)76, stm32u3::qspi::w25q512jv::device_traits, stm32u3::gpdma::channel<(unsigned int)9>, stm32u3::gpdma::channel<(unsigned int)10>, (unsigned int)40, (unsigned int)40, (unsigned int)3>, stm32u3::qspi::w25q512jv::default_timeouts>::read_reg(stm32u3::qspi::command const &, unsigned char &)
-                         0x800'43a5    0x5c  Code  Wk  main.o [1]
+                         0x800'4321    0x5c  Code  Wk  main.o [1]
 stm32u3::qspi::w25q512jv::driver<stm32u3::qspi::controller<(unsigned int)2415919104, (IRQn_Type)76, stm32u3::qspi::w25q512jv::device_traits, stm32u3::gpdma::channel<(unsigned int)9>, stm32u3::gpdma::channel<(unsigned int)10>, (unsigned int)40, (unsigned int)40, (unsigned int)3>, stm32u3::qspi::w25q512jv::default_timeouts>::s_mapped
-                        0x2000'1666     0x1  Data  Wk  main.o [1]
+                        0x2000'167a     0x1  Data  Wk  main.o [1]
 stm32u3::qspi::w25q512jv::driver<stm32u3::qspi::controller<(unsigned int)2415919104, (IRQn_Type)76, stm32u3::qspi::w25q512jv::device_traits, stm32u3::gpdma::channel<(unsigned int)9>, stm32u3::gpdma::channel<(unsigned int)10>, (unsigned int)40, (unsigned int)40, (unsigned int)3>, stm32u3::qspi::w25q512jv::default_timeouts>::s_pending
-                        0x2000'1665     0x1  Data  Wk  main.o [1]
+                        0x2000'1679     0x1  Data  Wk  main.o [1]
 stm32u3::qspi::w25q512jv::driver<stm32u3::qspi::controller<(unsigned int)2415919104, (IRQn_Type)76, stm32u3::qspi::w25q512jv::device_traits, stm32u3::gpdma::channel<(unsigned int)9>, stm32u3::gpdma::channel<(unsigned int)10>, (unsigned int)40, (unsigned int)40, (unsigned int)3>, stm32u3::qspi::w25q512jv::default_timeouts>::verify_jedec_id()
-                         0x800'42e1    0xc4  Code  Wk  main.o [1]
+                         0x800'425d    0xc4  Code  Wk  main.o [1]
 stm32u3::qspi::w25q512jv::driver<stm32u3::qspi::controller<(unsigned int)2415919104, (IRQn_Type)76, stm32u3::qspi::w25q512jv::device_traits, stm32u3::gpdma::channel<(unsigned int)9>, stm32u3::gpdma::channel<(unsigned int)10>, (unsigned int)40, (unsigned int)40, (unsigned int)3>, stm32u3::qspi::w25q512jv::default_timeouts>::wait_ready(unsigned int)
-                         0x800'22c9    0x8c  Code  Wk  main.o [1]
+                         0x800'2261    0x8c  Code  Wk  main.o [1]
 stm32u3::qspi::w25q512jv::driver<stm32u3::qspi::controller<(unsigned int)2415919104, (IRQn_Type)76, stm32u3::qspi::w25q512jv::device_traits, stm32u3::gpdma::channel<(unsigned int)9>, stm32u3::gpdma::channel<(unsigned int)10>, (unsigned int)40, (unsigned int)40, (unsigned int)3>, stm32u3::qspi::w25q512jv::default_timeouts>::write_enable()
-                         0x800'2355    0x7c  Code  Wk  main.o [1]
+                         0x800'22ed    0x7c  Code  Wk  main.o [1]
 stm32u3::qspi::w25q512jv::error stm32u3::qspi::w25q512jv::driver<stm32u3::qspi::controller<(unsigned int)2415919104, (IRQn_Type)76, stm32u3::qspi::w25q512jv::device_traits, stm32u3::gpdma::channel<(unsigned int)9>, stm32u3::gpdma::channel<(unsigned int)10>, (unsigned int)40, (unsigned int)40, (unsigned int)3>, stm32u3::qspi::w25q512jv::default_timeouts>::program_page_async<(stm32u3::qspi::w25q512jv::program_mode)0>(unsigned int, std::span<unsigned char const, (unsigned int)4294967295>, void (*)(bool) noexcept)
-                         0x800'5b1d    0xa0  Code  Wk  main.o [1]
+                         0x800'5b35    0xa0  Code  Wk  main.o [1]
 stm32u3::qspi::w25q512jv::error stm32u3::qspi::w25q512jv::driver<stm32u3::qspi::controller<(unsigned int)2415919104, (IRQn_Type)76, stm32u3::qspi::w25q512jv::device_traits, stm32u3::gpdma::channel<(unsigned int)9>, stm32u3::gpdma::channel<(unsigned int)10>, (unsigned int)40, (unsigned int)40, (unsigned int)3>, stm32u3::qspi::w25q512jv::default_timeouts>::read<(stm32u3::qspi::w25q512jv::read_mode)0>(unsigned int, std::span<unsigned char, (unsigned int)4294967295>)
-                         0x800'21b1    0x78  Code  Wk  main.o [1]
+                         0x800'2149    0x78  Code  Wk  main.o [1]
 stm32u3::qspi::w25q512jv::error stm32u3::qspi::w25q512jv::driver<stm32u3::qspi::controller<(unsigned int)2415919104, (IRQn_Type)76, stm32u3::qspi::w25q512jv::device_traits, stm32u3::gpdma::channel<(unsigned int)9>, stm32u3::gpdma::channel<(unsigned int)10>, (unsigned int)40, (unsigned int)40, (unsigned int)3>, stm32u3::qspi::w25q512jv::default_timeouts>::read_async<(stm32u3::qspi::w25q512jv::read_mode)0>(unsigned int, std::span<unsigned char, (unsigned int)4294967295>, void (*)(bool) noexcept)
-                         0x800'5bbd    0x80  Code  Wk  main.o [1]
+                         0x800'5bd5    0x80  Code  Wk  main.o [1]
 stm32u3::qspi::w25q512jv::jedec_device_ids
-                         0x800'6f00     0x4  Data  Wk  main.o [1]
+                         0x800'6f44     0x4  Data  Wk  main.o [1]
 stm32u3::sensors::idac_amps(stm32u3::sensors::idac_current) noexcept::table
-                         0x800'6b80    0x2c  Data  Lc  main.o [1]
+                         0x800'6bc4    0x2c  Data  Lc  main.o [1]
 stm32u3::sensors::pt1000_channel<stm32u3::drivers::ads1262<stm32u3::spi::master<stm32u3::spi::spi1, stm32u3::gpio::pin<stm32u3::gpio::port_a, (unsigned int)1, stm32u3::gpio::pin_config{.mode=(stm32u3::gpio::mode)2, .speed=(stm32u3::gpio::speed)3, .af=(unsigned char)5}>, stm32u3::gpio::pin<stm32u3::gpio::port_b, (unsigned int)4, stm32u3::gpio::pin_config{.mode=(stm32u3::gpio::mode)2, .speed=(stm32u3::gpio::speed)3, .pull=(stm32u3::gpio::pull)1, .af=(unsigned char)5}>, stm32u3::gpio::pin<stm32u3::gpio::port_b, (unsigned int)5, stm32u3::gpio::pin_config{.mode=(stm32u3::gpio::mode)2, .speed=(stm32u3::gpio::speed)3, .af=(unsigned char)5}>, stm32u3::gpio::pin<stm32u3::gpio::port_a, (unsigned int)15, stm32u3::gpio::pin_config{.mode=(stm32u3::gpio::mode)1, .speed=(stm32u3::gpio::speed)3}>, stm32u3::gpio::pin<stm32u3::gpio::port_a, (unsigned int)2, stm32u3::gpio::pin_config{.mode=(stm32u3::gpio::mode)0, .exti=(stm32u3::gpio::exti_mode)1, .trigger=(stm32u3::gpio::exti_trigger)2}>, stm32u3::spi::master_config{.prescaler=(stm32u3::spi::prescaler)1073741824, .phase=(stm32u3::spi::phase)16777216, .polarity=(stm32u3::spi::polarity)0, .datasize=(stm32u3::spi::datasize)7, .nss=(stm32u3::spi::nss_mode)67108864, .drdy=(stm32u3::spi::drdy_level)0}>, stm32u3::gpio::pin<stm32u3::gpio::port_a, (unsigned int)15, stm32u3::gpio::pin_config{.mode=(stm32u3::gpio::mode)1, .speed=(stm32u3::gpio::speed)3}>, stm32u3::gpio::pin<stm32u3::gpio::port_a, (unsigned int)2, stm32u3::gpio::pin_config{.mode=(stm32u3::gpio::mode)0, .exti=(stm32u3::gpio::exti_mode)1, .trigger=(stm32u3::gpio::exti_trigger)2}>, stm32u3::gpio::pin<stm32u3::gpio::port_b, (unsigned int)7, stm32u3::gpio::pin_config{.mode=(stm32u3::gpio::mode)1, .speed=(stm32u3::gpio::speed)2}>, stm32u3::gpio::pin<stm32u3::gpio::port_b, (unsigned int)6, stm32u3::gpio::pin_config{.mode=(stm32u3::gpio::mode)1, .speed=(stm32u3::gpio::speed)2}>, stm32u3::drivers::hw_options{.spi_drdy_gated=(bool)1, .cs_setup_us=(unsigned int)1}>, (unsigned int)16>::cal_count_
-                        0x2000'1640     0x4  Data  Wk  main.o [1]
+                        0x2000'1654     0x4  Data  Wk  main.o [1]
 stm32u3::sensors::pt1000_channel<stm32u3::drivers::ads1262<stm32u3::spi::master<stm32u3::spi::spi1, stm32u3::gpio::pin<stm32u3::gpio::port_a, (unsigned int)1, stm32u3::gpio::pin_config{.mode=(stm32u3::gpio::mode)2, .speed=(stm32u3::gpio::speed)3, .af=(unsigned char)5}>, stm32u3::gpio::pin<stm32u3::gpio::port_b, (unsigned int)4, stm32u3::gpio::pin_config{.mode=(stm32u3::gpio::mode)2, .speed=(stm32u3::gpio::speed)3, .pull=(stm32u3::gpio::pull)1, .af=(unsigned char)5}>, stm32u3::gpio::pin<stm32u3::gpio::port_b, (unsigned int)5, stm32u3::gpio::pin_config{.mode=(stm32u3::gpio::mode)2, .speed=(stm32u3::gpio::speed)3, .af=(unsigned char)5}>, stm32u3::gpio::pin<stm32u3::gpio::port_a, (unsigned int)15, stm32u3::gpio::pin_config{.mode=(stm32u3::gpio::mode)1, .speed=(stm32u3::gpio::speed)3}>, stm32u3::gpio::pin<stm32u3::gpio::port_a, (unsigned int)2, stm32u3::gpio::pin_config{.mode=(stm32u3::gpio::mode)0, .exti=(stm32u3::gpio::exti_mode)1, .trigger=(stm32u3::gpio::exti_trigger)2}>, stm32u3::spi::master_config{.prescaler=(stm32u3::spi::prescaler)1073741824, .phase=(stm32u3::spi::phase)16777216, .polarity=(stm32u3::spi::polarity)0, .datasize=(stm32u3::spi::datasize)7, .nss=(stm32u3::spi::nss_mode)67108864, .drdy=(stm32u3::spi::drdy_level)0}>, stm32u3::gpio::pin<stm32u3::gpio::port_a, (unsigned int)15, stm32u3::gpio::pin_config{.mode=(stm32u3::gpio::mode)1, .speed=(stm32u3::gpio::speed)3}>, stm32u3::gpio::pin<stm32u3::gpio::port_a, (unsigned int)2, stm32u3::gpio::pin_config{.mode=(stm32u3::gpio::mode)0, .exti=(stm32u3::gpio::exti_mode)1, .trigger=(stm32u3::gpio::exti_trigger)2}>, stm32u3::gpio::pin<stm32u3::gpio::port_b, (unsigned int)7, stm32u3::gpio::pin_config{.mode=(stm32u3::gpio::mode)1, .speed=(stm32u3::gpio::speed)2}>, stm32u3::gpio::pin<stm32u3::gpio::port_b, (unsigned int)6, stm32u3::gpio::pin_config{.mode=(stm32u3::gpio::mode)1, .speed=(stm32u3::gpio::speed)2}>, stm32u3::drivers::hw_options{.spi_drdy_gated=(bool)1, .cs_setup_us=(unsigned int)1}>, (unsigned int)16>::cal_table_
-                        0x2000'1580    0x80  Data  Wk  main.o [1]
+                        0x2000'1594    0x80  Data  Wk  main.o [1]
 stm32u3::sensors::pt1000_channel<stm32u3::drivers::ads1262<stm32u3::spi::master<stm32u3::spi::spi1, stm32u3::gpio::pin<stm32u3::gpio::port_a, (unsigned int)1, stm32u3::gpio::pin_config{.mode=(stm32u3::gpio::mode)2, .speed=(stm32u3::gpio::speed)3, .af=(unsigned char)5}>, stm32u3::gpio::pin<stm32u3::gpio::port_b, (unsigned int)4, stm32u3::gpio::pin_config{.mode=(stm32u3::gpio::mode)2, .speed=(stm32u3::gpio::speed)3, .pull=(stm32u3::gpio::pull)1, .af=(unsigned char)5}>, stm32u3::gpio::pin<stm32u3::gpio::port_b, (unsigned int)5, stm32u3::gpio::pin_config{.mode=(stm32u3::gpio::mode)2, .speed=(stm32u3::gpio::speed)3, .af=(unsigned char)5}>, stm32u3::gpio::pin<stm32u3::gpio::port_a, (unsigned int)15, stm32u3::gpio::pin_config{.mode=(stm32u3::gpio::mode)1, .speed=(stm32u3::gpio::speed)3}>, stm32u3::gpio::pin<stm32u3::gpio::port_a, (unsigned int)2, stm32u3::gpio::pin_config{.mode=(stm32u3::gpio::mode)0, .exti=(stm32u3::gpio::exti_mode)1, .trigger=(stm32u3::gpio::exti_trigger)2}>, stm32u3::spi::master_config{.prescaler=(stm32u3::spi::prescaler)1073741824, .phase=(stm32u3::spi::phase)16777216, .polarity=(stm32u3::spi::polarity)0, .datasize=(stm32u3::spi::datasize)7, .nss=(stm32u3::spi::nss_mode)67108864, .drdy=(stm32u3::spi::drdy_level)0}>, stm32u3::gpio::pin<stm32u3::gpio::port_a, (unsigned int)15, stm32u3::gpio::pin_config{.mode=(stm32u3::gpio::mode)1, .speed=(stm32u3::gpio::speed)3}>, stm32u3::gpio::pin<stm32u3::gpio::port_a, (unsigned int)2, stm32u3::gpio::pin_config{.mode=(stm32u3::gpio::mode)0, .exti=(stm32u3::gpio::exti_mode)1, .trigger=(stm32u3::gpio::exti_trigger)2}>, stm32u3::gpio::pin<stm32u3::gpio::port_b, (unsigned int)7, stm32u3::gpio::pin_config{.mode=(stm32u3::gpio::mode)1, .speed=(stm32u3::gpio::speed)2}>, stm32u3::gpio::pin<stm32u3::gpio::port_b, (unsigned int)6, stm32u3::gpio::pin_config{.mode=(stm32u3::gpio::mode)1, .speed=(stm32u3::gpio::speed)2}>, stm32u3::drivers::hw_options{.spi_drdy_gated=(bool)1, .cs_setup_us=(unsigned int)1}>, (unsigned int)16>::callback_
-                        0x2000'1644     0x4  Data  Wk  main.o [1]
+                        0x2000'1658     0x4  Data  Wk  main.o [1]
 stm32u3::sensors::pt1000_channel<stm32u3::drivers::ads1262<stm32u3::spi::master<stm32u3::spi::spi1, stm32u3::gpio::pin<stm32u3::gpio::port_a, (unsigned int)1, stm32u3::gpio::pin_config{.mode=(stm32u3::gpio::mode)2, .speed=(stm32u3::gpio::speed)3, .af=(unsigned char)5}>, stm32u3::gpio::pin<stm32u3::gpio::port_b, (unsigned int)4, stm32u3::gpio::pin_config{.mode=(stm32u3::gpio::mode)2, .speed=(stm32u3::gpio::speed)3, .pull=(stm32u3::gpio::pull)1, .af=(unsigned char)5}>, stm32u3::gpio::pin<stm32u3::gpio::port_b, (unsigned int)5, stm32u3::gpio::pin_config{.mode=(stm32u3::gpio::mode)2, .speed=(stm32u3::gpio::speed)3, .af=(unsigned char)5}>, stm32u3::gpio::pin<stm32u3::gpio::port_a, (unsigned int)15, stm32u3::gpio::pin_config{.mode=(stm32u3::gpio::mode)1, .speed=(stm32u3::gpio::speed)3}>, stm32u3::gpio::pin<stm32u3::gpio::port_a, (unsigned int)2, stm32u3::gpio::pin_config{.mode=(stm32u3::gpio::mode)0, .exti=(stm32u3::gpio::exti_mode)1, .trigger=(stm32u3::gpio::exti_trigger)2}>, stm32u3::spi::master_config{.prescaler=(stm32u3::spi::prescaler)1073741824, .phase=(stm32u3::spi::phase)16777216, .polarity=(stm32u3::spi::polarity)0, .datasize=(stm32u3::spi::datasize)7, .nss=(stm32u3::spi::nss_mode)67108864, .drdy=(stm32u3::spi::drdy_level)0}>, stm32u3::gpio::pin<stm32u3::gpio::port_a, (unsigned int)15, stm32u3::gpio::pin_config{.mode=(stm32u3::gpio::mode)1, .speed=(stm32u3::gpio::speed)3}>, stm32u3::gpio::pin<stm32u3::gpio::port_a, (unsigned int)2, stm32u3::gpio::pin_config{.mode=(stm32u3::gpio::mode)0, .exti=(stm32u3::gpio::exti_mode)1, .trigger=(stm32u3::gpio::exti_trigger)2}>, stm32u3::gpio::pin<stm32u3::gpio::port_b, (unsigned int)7, stm32u3::gpio::pin_config{.mode=(stm32u3::gpio::mode)1, .speed=(stm32u3::gpio::speed)2}>, stm32u3::gpio::pin<stm32u3::gpio::port_b, (unsigned int)6, stm32u3::gpio::pin_config{.mode=(stm32u3::gpio::mode)1, .speed=(stm32u3::gpio::speed)2}>, stm32u3::drivers::hw_options{.spi_drdy_gated=(bool)1, .cs_setup_us=(unsigned int)1}>, (unsigned int)16>::convert(int, stm32u3::sensors::sample_status)
-                         0x800'5ea1   0x2fc  Code  Wk  main.o [1]
+                         0x800'5eb9   0x2fc  Code  Wk  main.o [1]
 stm32u3::sensors::pt1000_channel<stm32u3::drivers::ads1262<stm32u3::spi::master<stm32u3::spi::spi1, stm32u3::gpio::pin<stm32u3::gpio::port_a, (unsigned int)1, stm32u3::gpio::pin_config{.mode=(stm32u3::gpio::mode)2, .speed=(stm32u3::gpio::speed)3, .af=(unsigned char)5}>, stm32u3::gpio::pin<stm32u3::gpio::port_b, (unsigned int)4, stm32u3::gpio::pin_config{.mode=(stm32u3::gpio::mode)2, .speed=(stm32u3::gpio::speed)3, .pull=(stm32u3::gpio::pull)1, .af=(unsigned char)5}>, stm32u3::gpio::pin<stm32u3::gpio::port_b, (unsigned int)5, stm32u3::gpio::pin_config{.mode=(stm32u3::gpio::mode)2, .speed=(stm32u3::gpio::speed)3, .af=(unsigned char)5}>, stm32u3::gpio::pin<stm32u3::gpio::port_a, (unsigned int)15, stm32u3::gpio::pin_config{.mode=(stm32u3::gpio::mode)1, .speed=(stm32u3::gpio::speed)3}>, stm32u3::gpio::pin<stm32u3::gpio::port_a, (unsigned int)2, stm32u3::gpio::pin_config{.mode=(stm32u3::gpio::mode)0, .exti=(stm32u3::gpio::exti_mode)1, .trigger=(stm32u3::gpio::exti_trigger)2}>, stm32u3::spi::master_config{.prescaler=(stm32u3::spi::prescaler)1073741824, .phase=(stm32u3::spi::phase)16777216, .polarity=(stm32u3::spi::polarity)0, .datasize=(stm32u3::spi::datasize)7, .nss=(stm32u3::spi::nss_mode)67108864, .drdy=(stm32u3::spi::drdy_level)0}>, stm32u3::gpio::pin<stm32u3::gpio::port_a, (unsigned int)15, stm32u3::gpio::pin_config{.mode=(stm32u3::gpio::mode)1, .speed=(stm32u3::gpio::speed)3}>, stm32u3::gpio::pin<stm32u3::gpio::port_a, (unsigned int)2, stm32u3::gpio::pin_config{.mode=(stm32u3::gpio::mode)0, .exti=(stm32u3::gpio::exti_mode)1, .trigger=(stm32u3::gpio::exti_trigger)2}>, stm32u3::gpio::pin<stm32u3::gpio::port_b, (unsigned int)7, stm32u3::gpio::pin_config{.mode=(stm32u3::gpio::mode)1, .speed=(stm32u3::gpio::speed)2}>, stm32u3::gpio::pin<stm32u3::gpio::port_b, (unsigned int)6, stm32u3::gpio::pin_config{.mode=(stm32u3::gpio::mode)1, .speed=(stm32u3::gpio::speed)2}>, stm32u3::drivers::hw_options{.spi_drdy_gated=(bool)1, .cs_setup_us=(unsigned int)1}>, (unsigned int)16>::initialized_
-                        0x2000'1661     0x1  Data  Wk  main.o [1]
+                        0x2000'1675     0x1  Data  Wk  main.o [1]
 stm32u3::sensors::pt1000_channel<stm32u3::drivers::ads1262<stm32u3::spi::master<stm32u3::spi::spi1, stm32u3::gpio::pin<stm32u3::gpio::port_a, (unsigned int)1, stm32u3::gpio::pin_config{.mode=(stm32u3::gpio::mode)2, .speed=(stm32u3::gpio::speed)3, .af=(unsigned char)5}>, stm32u3::gpio::pin<stm32u3::gpio::port_b, (unsigned int)4, stm32u3::gpio::pin_config{.mode=(stm32u3::gpio::mode)2, .speed=(stm32u3::gpio::speed)3, .pull=(stm32u3::gpio::pull)1, .af=(unsigned char)5}>, stm32u3::gpio::pin<stm32u3::gpio::port_b, (unsigned int)5, stm32u3::gpio::pin_config{.mode=(stm32u3::gpio::mode)2, .speed=(stm32u3::gpio::speed)3, .af=(unsigned char)5}>, stm32u3::gpio::pin<stm32u3::gpio::port_a, (unsigned int)15, stm32u3::gpio::pin_config{.mode=(stm32u3::gpio::mode)1, .speed=(stm32u3::gpio::speed)3}>, stm32u3::gpio::pin<stm32u3::gpio::port_a, (unsigned int)2, stm32u3::gpio::pin_config{.mode=(stm32u3::gpio::mode)0, .exti=(stm32u3::gpio::exti_mode)1, .trigger=(stm32u3::gpio::exti_trigger)2}>, stm32u3::spi::master_config{.prescaler=(stm32u3::spi::prescaler)1073741824, .phase=(stm32u3::spi::phase)16777216, .polarity=(stm32u3::spi::polarity)0, .datasize=(stm32u3::spi::datasize)7, .nss=(stm32u3::spi::nss_mode)67108864, .drdy=(stm32u3::spi::drdy_level)0}>, stm32u3::gpio::pin<stm32u3::gpio::port_a, (unsigned int)15, stm32u3::gpio::pin_config{.mode=(stm32u3::gpio::mode)1, .speed=(stm32u3::gpio::speed)3}>, stm32u3::gpio::pin<stm32u3::gpio::port_a, (unsigned int)2, stm32u3::gpio::pin_config{.mode=(stm32u3::gpio::mode)0, .exti=(stm32u3::gpio::exti_mode)1, .trigger=(stm32u3::gpio::exti_trigger)2}>, stm32u3::gpio::pin<stm32u3::gpio::port_b, (unsigned int)7, stm32u3::gpio::pin_config{.mode=(stm32u3::gpio::mode)1, .speed=(stm32u3::gpio::speed)2}>, stm32u3::gpio::pin<stm32u3::gpio::port_b, (unsigned int)6, stm32u3::gpio::pin_config{.mode=(stm32u3::gpio::mode)1, .speed=(stm32u3::gpio::speed)2}>, stm32u3::drivers::hw_options{.spi_drdy_gated=(bool)1, .cs_setup_us=(unsigned int)1}>, (unsigned int)16>::insert_point(stm32u3::sensors::calibration_point const &)
-                         0x800'4c0d   0x180  Code  Wk  main.o [1]
+                         0x800'4b89   0x180  Code  Wk  main.o [1]
 stm32u3::sensors::pt1000_channel<stm32u3::drivers::ads1262<stm32u3::spi::master<stm32u3::spi::spi1, stm32u3::gpio::pin<stm32u3::gpio::port_a, (unsigned int)1, stm32u3::gpio::pin_config{.mode=(stm32u3::gpio::mode)2, .speed=(stm32u3::gpio::speed)3, .af=(unsigned char)5}>, stm32u3::gpio::pin<stm32u3::gpio::port_b, (unsigned int)4, stm32u3::gpio::pin_config{.mode=(stm32u3::gpio::mode)2, .speed=(stm32u3::gpio::speed)3, .pull=(stm32u3::gpio::pull)1, .af=(unsigned char)5}>, stm32u3::gpio::pin<stm32u3::gpio::port_b, (unsigned int)5, stm32u3::gpio::pin_config{.mode=(stm32u3::gpio::mode)2, .speed=(stm32u3::gpio::speed)3, .af=(unsigned char)5}>, stm32u3::gpio::pin<stm32u3::gpio::port_a, (unsigned int)15, stm32u3::gpio::pin_config{.mode=(stm32u3::gpio::mode)1, .speed=(stm32u3::gpio::speed)3}>, stm32u3::gpio::pin<stm32u3::gpio::port_a, (unsigned int)2, stm32u3::gpio::pin_config{.mode=(stm32u3::gpio::mode)0, .exti=(stm32u3::gpio::exti_mode)1, .trigger=(stm32u3::gpio::exti_trigger)2}>, stm32u3::spi::master_config{.prescaler=(stm32u3::spi::prescaler)1073741824, .phase=(stm32u3::spi::phase)16777216, .polarity=(stm32u3::spi::polarity)0, .datasize=(stm32u3::spi::datasize)7, .nss=(stm32u3::spi::nss_mode)67108864, .drdy=(stm32u3::spi::drdy_level)0}>, stm32u3::gpio::pin<stm32u3::gpio::port_a, (unsigned int)15, stm32u3::gpio::pin_config{.mode=(stm32u3::gpio::mode)1, .speed=(stm32u3::gpio::speed)3}>, stm32u3::gpio::pin<stm32u3::gpio::port_a, (unsigned int)2, stm32u3::gpio::pin_config{.mode=(stm32u3::gpio::mode)0, .exti=(stm32u3::gpio::exti_mode)1, .trigger=(stm32u3::gpio::exti_trigger)2}>, stm32u3::gpio::pin<stm32u3::gpio::port_b, (unsigned int)7, stm32u3::gpio::pin_config{.mode=(stm32u3::gpio::mode)1, .speed=(stm32u3::gpio::speed)2}>, stm32u3::gpio::pin<stm32u3::gpio::port_b, (unsigned int)6, stm32u3::gpio::pin_config{.mode=(stm32u3::gpio::mode)1, .speed=(stm32u3::gpio::speed)2}>, stm32u3::drivers::hw_options{.spi_drdy_gated=(bool)1, .cs_setup_us=(unsigned int)1}>, (unsigned int)16>::last_adc_error_
-                        0x2000'1660     0x1  Data  Wk  main.o [1]
+                        0x2000'1674     0x1  Data  Wk  main.o [1]
 stm32u3::sensors::pt1000_channel<stm32u3::drivers::ads1262<stm32u3::spi::master<stm32u3::spi::spi1, stm32u3::gpio::pin<stm32u3::gpio::port_a, (unsigned int)1, stm32u3::gpio::pin_config{.mode=(stm32u3::gpio::mode)2, .speed=(stm32u3::gpio::speed)3, .af=(unsigned char)5}>, stm32u3::gpio::pin<stm32u3::gpio::port_b, (unsigned int)4, stm32u3::gpio::pin_config{.mode=(stm32u3::gpio::mode)2, .speed=(stm32u3::gpio::speed)3, .pull=(stm32u3::gpio::pull)1, .af=(unsigned char)5}>, stm32u3::gpio::pin<stm32u3::gpio::port_b, (unsigned int)5, stm32u3::gpio::pin_config{.mode=(stm32u3::gpio::mode)2, .speed=(stm32u3::gpio::speed)3, .af=(unsigned char)5}>, stm32u3::gpio::pin<stm32u3::gpio::port_a, (unsigned int)15, stm32u3::gpio::pin_config{.mode=(stm32u3::gpio::mode)1, .speed=(stm32u3::gpio::speed)3}>, stm32u3::gpio::pin<stm32u3::gpio::port_a, (unsigned int)2, stm32u3::gpio::pin_config{.mode=(stm32u3::gpio::mode)0, .exti=(stm32u3::gpio::exti_mode)1, .trigger=(stm32u3::gpio::exti_trigger)2}>, stm32u3::spi::master_config{.prescaler=(stm32u3::spi::prescaler)1073741824, .phase=(stm32u3::spi::phase)16777216, .polarity=(stm32u3::spi::polarity)0, .datasize=(stm32u3::spi::datasize)7, .nss=(stm32u3::spi::nss_mode)67108864, .drdy=(stm32u3::spi::drdy_level)0}>, stm32u3::gpio::pin<stm32u3::gpio::port_a, (unsigned int)15, stm32u3::gpio::pin_config{.mode=(stm32u3::gpio::mode)1, .speed=(stm32u3::gpio::speed)3}>, stm32u3::gpio::pin<stm32u3::gpio::port_a, (unsigned int)2, stm32u3::gpio::pin_config{.mode=(stm32u3::gpio::mode)0, .exti=(stm32u3::gpio::exti_mode)1, .trigger=(stm32u3::gpio::exti_trigger)2}>, stm32u3::gpio::pin<stm32u3::gpio::port_b, (unsigned int)7, stm32u3::gpio::pin_config{.mode=(stm32u3::gpio::mode)1, .speed=(stm32u3::gpio::speed)2}>, stm32u3::gpio::pin<stm32u3::gpio::port_b, (unsigned int)6, stm32u3::gpio::pin_config{.mode=(stm32u3::gpio::mode)1, .speed=(stm32u3::gpio::speed)2}>, stm32u3::drivers::hw_options{.spi_drdy_gated=(bool)1, .cs_setup_us=(unsigned int)1}>, (unsigned int)16>::on_adc_sample(stm32u3::drivers::sample const &)
-                         0x800'6ac1    0x48  Code  Wk  main.o [1]
+                         0x800'6b05    0x48  Code  Wk  main.o [1]
 stm32u3::sensors::pt1000_channel<stm32u3::drivers::ads1262<stm32u3::spi::master<stm32u3::spi::spi1, stm32u3::gpio::pin<stm32u3::gpio::port_a, (unsigned int)1, stm32u3::gpio::pin_config{.mode=(stm32u3::gpio::mode)2, .speed=(stm32u3::gpio::speed)3, .af=(unsigned char)5}>, stm32u3::gpio::pin<stm32u3::gpio::port_b, (unsigned int)4, stm32u3::gpio::pin_config{.mode=(stm32u3::gpio::mode)2, .speed=(stm32u3::gpio::speed)3, .pull=(stm32u3::gpio::pull)1, .af=(unsigned char)5}>, stm32u3::gpio::pin<stm32u3::gpio::port_b, (unsigned int)5, stm32u3::gpio::pin_config{.mode=(stm32u3::gpio::mode)2, .speed=(stm32u3::gpio::speed)3, .af=(unsigned char)5}>, stm32u3::gpio::pin<stm32u3::gpio::port_a, (unsigned int)15, stm32u3::gpio::pin_config{.mode=(stm32u3::gpio::mode)1, .speed=(stm32u3::gpio::speed)3}>, stm32u3::gpio::pin<stm32u3::gpio::port_a, (unsigned int)2, stm32u3::gpio::pin_config{.mode=(stm32u3::gpio::mode)0, .exti=(stm32u3::gpio::exti_mode)1, .trigger=(stm32u3::gpio::exti_trigger)2}>, stm32u3::spi::master_config{.prescaler=(stm32u3::spi::prescaler)1073741824, .phase=(stm32u3::spi::phase)16777216, .polarity=(stm32u3::spi::polarity)0, .datasize=(stm32u3::spi::datasize)7, .nss=(stm32u3::spi::nss_mode)67108864, .drdy=(stm32u3::spi::drdy_level)0}>, stm32u3::gpio::pin<stm32u3::gpio::port_a, (unsigned int)15, stm32u3::gpio::pin_config{.mode=(stm32u3::gpio::mode)1, .speed=(stm32u3::gpio::speed)3}>, stm32u3::gpio::pin<stm32u3::gpio::port_a, (unsigned int)2, stm32u3::gpio::pin_config{.mode=(stm32u3::gpio::mode)0, .exti=(stm32u3::gpio::exti_mode)1, .trigger=(stm32u3::gpio::exti_trigger)2}>, stm32u3::gpio::pin<stm32u3::gpio::port_b, (unsigned int)7, stm32u3::gpio::pin_config{.mode=(stm32u3::gpio::mode)1, .speed=(stm32u3::gpio::speed)2}>, stm32u3::gpio::pin<stm32u3::gpio::port_b, (unsigned int)6, stm32u3::gpio::pin_config{.mode=(stm32u3::gpio::mode)1, .speed=(stm32u3::gpio::speed)2}>, stm32u3::drivers::hw_options{.spi_drdy_gated=(bool)1, .cs_setup_us=(unsigned int)1}>, (unsigned int)16>::rref_ohms_
-                        0x2000'163c     0x4  Data  Wk  main.o [1]
+                        0x2000'1650     0x4  Data  Wk  main.o [1]
 stm32u3::sensors::pt1000_channel<stm32u3::drivers::ads1262<stm32u3::spi::master<stm32u3::spi::spi1, stm32u3::gpio::pin<stm32u3::gpio::port_a, (unsigned int)1, stm32u3::gpio::pin_config{.mode=(stm32u3::gpio::mode)2, .speed=(stm32u3::gpio::speed)3, .af=(unsigned char)5}>, stm32u3::gpio::pin<stm32u3::gpio::port_b, (unsigned int)4, stm32u3::gpio::pin_config{.mode=(stm32u3::gpio::mode)2, .speed=(stm32u3::gpio::speed)3, .pull=(stm32u3::gpio::pull)1, .af=(unsigned char)5}>, stm32u3::gpio::pin<stm32u3::gpio::port_b, (unsigned int)5, stm32u3::gpio::pin_config{.mode=(stm32u3::gpio::mode)2, .speed=(stm32u3::gpio::speed)3, .af=(unsigned char)5}>, stm32u3::gpio::pin<stm32u3::gpio::port_a, (unsigned int)15, stm32u3::gpio::pin_config{.mode=(stm32u3::gpio::mode)1, .speed=(stm32u3::gpio::speed)3}>, stm32u3::gpio::pin<stm32u3::gpio::port_a, (unsigned int)2, stm32u3::gpio::pin_config{.mode=(stm32u3::gpio::mode)0, .exti=(stm32u3::gpio::exti_mode)1, .trigger=(stm32u3::gpio::exti_trigger)2}>, stm32u3::spi::master_config{.prescaler=(stm32u3::spi::prescaler)1073741824, .phase=(stm32u3::spi::phase)16777216, .polarity=(stm32u3::spi::polarity)0, .datasize=(stm32u3::spi::datasize)7, .nss=(stm32u3::spi::nss_mode)67108864, .drdy=(stm32u3::spi::drdy_level)0}>, stm32u3::gpio::pin<stm32u3::gpio::port_a, (unsigned int)15, stm32u3::gpio::pin_config{.mode=(stm32u3::gpio::mode)1, .speed=(stm32u3::gpio::speed)3}>, stm32u3::gpio::pin<stm32u3::gpio::port_a, (unsigned int)2, stm32u3::gpio::pin_config{.mode=(stm32u3::gpio::mode)0, .exti=(stm32u3::gpio::exti_mode)1, .trigger=(stm32u3::gpio::exti_trigger)2}>, stm32u3::gpio::pin<stm32u3::gpio::port_b, (unsigned int)7, stm32u3::gpio::pin_config{.mode=(stm32u3::gpio::mode)1, .speed=(stm32u3::gpio::speed)2}>, stm32u3::gpio::pin<stm32u3::gpio::port_b, (unsigned int)6, stm32u3::gpio::pin_config{.mode=(stm32u3::gpio::mode)1, .speed=(stm32u3::gpio::speed)2}>, stm32u3::drivers::hw_options{.spi_drdy_gated=(bool)1, .cs_setup_us=(unsigned int)1}>, (unsigned int)16>::setup(stm32u3::sensors::channel_config const &)
-                         0x800'29ad   0x900  Code  Wk  main.o [1]
+                         0x800'2949   0x900  Code  Wk  main.o [1]
 stm32u3::sensors::pt1000_channel<stm32u3::drivers::ads1262<stm32u3::spi::master<stm32u3::spi::spi1, stm32u3::gpio::pin<stm32u3::gpio::port_a, (unsigned int)1, stm32u3::gpio::pin_config{.mode=(stm32u3::gpio::mode)2, .speed=(stm32u3::gpio::speed)3, .af=(unsigned char)5}>, stm32u3::gpio::pin<stm32u3::gpio::port_b, (unsigned int)4, stm32u3::gpio::pin_config{.mode=(stm32u3::gpio::mode)2, .speed=(stm32u3::gpio::speed)3, .pull=(stm32u3::gpio::pull)1, .af=(unsigned char)5}>, stm32u3::gpio::pin<stm32u3::gpio::port_b, (unsigned int)5, stm32u3::gpio::pin_config{.mode=(stm32u3::gpio::mode)2, .speed=(stm32u3::gpio::speed)3, .af=(unsigned char)5}>, stm32u3::gpio::pin<stm32u3::gpio::port_a, (unsigned int)15, stm32u3::gpio::pin_config{.mode=(stm32u3::gpio::mode)1, .speed=(stm32u3::gpio::speed)3}>, stm32u3::gpio::pin<stm32u3::gpio::port_a, (unsigned int)2, stm32u3::gpio::pin_config{.mode=(stm32u3::gpio::mode)0, .exti=(stm32u3::gpio::exti_mode)1, .trigger=(stm32u3::gpio::exti_trigger)2}>, stm32u3::spi::master_config{.prescaler=(stm32u3::spi::prescaler)1073741824, .phase=(stm32u3::spi::phase)16777216, .polarity=(stm32u3::spi::polarity)0, .datasize=(stm32u3::spi::datasize)7, .nss=(stm32u3::spi::nss_mode)67108864, .drdy=(stm32u3::spi::drdy_level)0}>, stm32u3::gpio::pin<stm32u3::gpio::port_a, (unsigned int)15, stm32u3::gpio::pin_config{.mode=(stm32u3::gpio::mode)1, .speed=(stm32u3::gpio::speed)3}>, stm32u3::gpio::pin<stm32u3::gpio::port_a, (unsigned int)2, stm32u3::gpio::pin_config{.mode=(stm32u3::gpio::mode)0, .exti=(stm32u3::gpio::exti_mode)1, .trigger=(stm32u3::gpio::exti_trigger)2}>, stm32u3::gpio::pin<stm32u3::gpio::port_b, (unsigned int)7, stm32u3::gpio::pin_config{.mode=(stm32u3::gpio::mode)1, .speed=(stm32u3::gpio::speed)2}>, stm32u3::gpio::pin<stm32u3::gpio::port_b, (unsigned int)6, stm32u3::gpio::pin_config{.mode=(stm32u3::gpio::mode)1, .speed=(stm32u3::gpio::speed)2}>, stm32u3::drivers::hw_options{.spi_drdy_gated=(bool)1, .cs_setup_us=(unsigned int)1}>, (unsigned int)16>::start_streaming(void (*)(stm32u3::sensors::reading const &) noexcept)
-                         0x800'32ad   0x124  Code  Wk  main.o [1]
+                         0x800'3249   0x124  Code  Wk  main.o [1]
 stm32u3::sensors::pt1000_channel<stm32u3::drivers::ads1262<stm32u3::spi::master<stm32u3::spi::spi1, stm32u3::gpio::pin<stm32u3::gpio::port_a, (unsigned int)1, stm32u3::gpio::pin_config{.mode=(stm32u3::gpio::mode)2, .speed=(stm32u3::gpio::speed)3, .af=(unsigned char)5}>, stm32u3::gpio::pin<stm32u3::gpio::port_b, (unsigned int)4, stm32u3::gpio::pin_config{.mode=(stm32u3::gpio::mode)2, .speed=(stm32u3::gpio::speed)3, .pull=(stm32u3::gpio::pull)1, .af=(unsigned char)5}>, stm32u3::gpio::pin<stm32u3::gpio::port_b, (unsigned int)5, stm32u3::gpio::pin_config{.mode=(stm32u3::gpio::mode)2, .speed=(stm32u3::gpio::speed)3, .af=(unsigned char)5}>, stm32u3::gpio::pin<stm32u3::gpio::port_a, (unsigned int)15, stm32u3::gpio::pin_config{.mode=(stm32u3::gpio::mode)1, .speed=(stm32u3::gpio::speed)3}>, stm32u3::gpio::pin<stm32u3::gpio::port_a, (unsigned int)2, stm32u3::gpio::pin_config{.mode=(stm32u3::gpio::mode)0, .exti=(stm32u3::gpio::exti_mode)1, .trigger=(stm32u3::gpio::exti_trigger)2}>, stm32u3::spi::master_config{.prescaler=(stm32u3::spi::prescaler)1073741824, .phase=(stm32u3::spi::phase)16777216, .polarity=(stm32u3::spi::polarity)0, .datasize=(stm32u3::spi::datasize)7, .nss=(stm32u3::spi::nss_mode)67108864, .drdy=(stm32u3::spi::drdy_level)0}>, stm32u3::gpio::pin<stm32u3::gpio::port_a, (unsigned int)15, stm32u3::gpio::pin_config{.mode=(stm32u3::gpio::mode)1, .speed=(stm32u3::gpio::speed)3}>, stm32u3::gpio::pin<stm32u3::gpio::port_a, (unsigned int)2, stm32u3::gpio::pin_config{.mode=(stm32u3::gpio::mode)0, .exti=(stm32u3::gpio::exti_mode)1, .trigger=(stm32u3::gpio::exti_trigger)2}>, stm32u3::gpio::pin<stm32u3::gpio::port_b, (unsigned int)7, stm32u3::gpio::pin_config{.mode=(stm32u3::gpio::mode)1, .speed=(stm32u3::gpio::speed)2}>, stm32u3::gpio::pin<stm32u3::gpio::port_b, (unsigned int)6, stm32u3::gpio::pin_config{.mode=(stm32u3::gpio::mode)1, .speed=(stm32u3::gpio::speed)2}>, stm32u3::drivers::hw_options{.spi_drdy_gated=(bool)1, .cs_setup_us=(unsigned int)1}>, (unsigned int)16>::step_
-                        0x2000'165f     0x1  Data  Wk  main.o [1]
+                        0x2000'1673     0x1  Data  Wk  main.o [1]
 stm32u3::spi::master<stm32u3::spi::spi1, stm32u3::gpio::pin<stm32u3::gpio::port_a, (unsigned int)1, stm32u3::gpio::pin_config{.mode=(stm32u3::gpio::mode)2, .speed=(stm32u3::gpio::speed)3, .af=(unsigned char)5}>, stm32u3::gpio::pin<stm32u3::gpio::port_b, (unsigned int)4, stm32u3::gpio::pin_config{.mode=(stm32u3::gpio::mode)2, .speed=(stm32u3::gpio::speed)3, .pull=(stm32u3::gpio::pull)1, .af=(unsigned char)5}>, stm32u3::gpio::pin<stm32u3::gpio::port_b, (unsigned int)5, stm32u3::gpio::pin_config{.mode=(stm32u3::gpio::mode)2, .speed=(stm32u3::gpio::speed)3, .af=(unsigned char)5}>, stm32u3::gpio::pin<stm32u3::gpio::port_a, (unsigned int)15, stm32u3::gpio::pin_config{.mode=(stm32u3::gpio::mode)1, .speed=(stm32u3::gpio::speed)3}>, stm32u3::gpio::pin<stm32u3::gpio::port_a, (unsigned int)2, stm32u3::gpio::pin_config{.mode=(stm32u3::gpio::mode)0, .exti=(stm32u3::gpio::exti_mode)1, .trigger=(stm32u3::gpio::exti_trigger)2}>, stm32u3::spi::master_config{.prescaler=(stm32u3::spi::prescaler)1073741824, .phase=(stm32u3::spi::phase)16777216, .polarity=(stm32u3::spi::polarity)0, .datasize=(stm32u3::spi::datasize)7, .nss=(stm32u3::spi::nss_mode)67108864, .drdy=(stm32u3::spi::drdy_level)0}>::busy_
-                        0x2000'1657     0x1  Data  Wk  main.o [1]
+                        0x2000'166b     0x1  Data  Wk  main.o [1]
 stm32u3::spi::master<stm32u3::spi::spi1, stm32u3::gpio::pin<stm32u3::gpio::port_a, (unsigned int)1, stm32u3::gpio::pin_config{.mode=(stm32u3::gpio::mode)2, .speed=(stm32u3::gpio::speed)3, .af=(unsigned char)5}>, stm32u3::gpio::pin<stm32u3::gpio::port_b, (unsigned int)4, stm32u3::gpio::pin_config{.mode=(stm32u3::gpio::mode)2, .speed=(stm32u3::gpio::speed)3, .pull=(stm32u3::gpio::pull)1, .af=(unsigned char)5}>, stm32u3::gpio::pin<stm32u3::gpio::port_b, (unsigned int)5, stm32u3::gpio::pin_config{.mode=(stm32u3::gpio::mode)2, .speed=(stm32u3::gpio::speed)3, .af=(unsigned char)5}>, stm32u3::gpio::pin<stm32u3::gpio::port_a, (unsigned int)15, stm32u3::gpio::pin_config{.mode=(stm32u3::gpio::mode)1, .speed=(stm32u3::gpio::speed)3}>, stm32u3::gpio::pin<stm32u3::gpio::port_a, (unsigned int)2, stm32u3::gpio::pin_config{.mode=(stm32u3::gpio::mode)0, .exti=(stm32u3::gpio::exti_mode)1, .trigger=(stm32u3::gpio::exti_trigger)2}>, stm32u3::spi::master_config{.prescaler=(stm32u3::spi::prescaler)1073741824, .phase=(stm32u3::spi::phase)16777216, .polarity=(stm32u3::spi::polarity)0, .datasize=(stm32u3::spi::datasize)7, .nss=(stm32u3::spi::nss_mode)67108864, .drdy=(stm32u3::spi::drdy_level)0}>::callback_
-                        0x2000'1618     0x4  Data  Wk  main.o [1]
+                        0x2000'162c     0x4  Data  Wk  main.o [1]
 stm32u3::spi::master<stm32u3::spi::spi1, stm32u3::gpio::pin<stm32u3::gpio::port_a, (unsigned int)1, stm32u3::gpio::pin_config{.mode=(stm32u3::gpio::mode)2, .speed=(stm32u3::gpio::speed)3, .af=(unsigned char)5}>, stm32u3::gpio::pin<stm32u3::gpio::port_b, (unsigned int)4, stm32u3::gpio::pin_config{.mode=(stm32u3::gpio::mode)2, .speed=(stm32u3::gpio::speed)3, .pull=(stm32u3::gpio::pull)1, .af=(unsigned char)5}>, stm32u3::gpio::pin<stm32u3::gpio::port_b, (unsigned int)5, stm32u3::gpio::pin_config{.mode=(stm32u3::gpio::mode)2, .speed=(stm32u3::gpio::speed)3, .af=(unsigned char)5}>, stm32u3::gpio::pin<stm32u3::gpio::port_a, (unsigned int)15, stm32u3::gpio::pin_config{.mode=(stm32u3::gpio::mode)1, .speed=(stm32u3::gpio::speed)3}>, stm32u3::gpio::pin<stm32u3::gpio::port_a, (unsigned int)2, stm32u3::gpio::pin_config{.mode=(stm32u3::gpio::mode)0, .exti=(stm32u3::gpio::exti_mode)1, .trigger=(stm32u3::gpio::exti_trigger)2}>, stm32u3::spi::master_config{.prescaler=(stm32u3::spi::prescaler)1073741824, .phase=(stm32u3::spi::phase)16777216, .polarity=(stm32u3::spi::polarity)0, .datasize=(stm32u3::spi::datasize)7, .nss=(stm32u3::spi::nss_mode)67108864, .drdy=(stm32u3::spi::drdy_level)0}>::dummy_rx_byte_
-                        0x2000'1659     0x1  Data  Wk  main.o [1]
+                        0x2000'166d     0x1  Data  Wk  main.o [1]
 stm32u3::spi::master<stm32u3::spi::spi1, stm32u3::gpio::pin<stm32u3::gpio::port_a, (unsigned int)1, stm32u3::gpio::pin_config{.mode=(stm32u3::gpio::mode)2, .speed=(stm32u3::gpio::speed)3, .af=(unsigned char)5}>, stm32u3::gpio::pin<stm32u3::gpio::port_b, (unsigned int)4, stm32u3::gpio::pin_config{.mode=(stm32u3::gpio::mode)2, .speed=(stm32u3::gpio::speed)3, .pull=(stm32u3::gpio::pull)1, .af=(unsigned char)5}>, stm32u3::gpio::pin<stm32u3::gpio::port_b, (unsigned int)5, stm32u3::gpio::pin_config{.mode=(stm32u3::gpio::mode)2, .speed=(stm32u3::gpio::speed)3, .af=(unsigned char)5}>, stm32u3::gpio::pin<stm32u3::gpio::port_a, (unsigned int)15, stm32u3::gpio::pin_config{.mode=(stm32u3::gpio::mode)1, .speed=(stm32u3::gpio::speed)3}>, stm32u3::gpio::pin<stm32u3::gpio::port_a, (unsigned int)2, stm32u3::gpio::pin_config{.mode=(stm32u3::gpio::mode)0, .exti=(stm32u3::gpio::exti_mode)1, .trigger=(stm32u3::gpio::exti_trigger)2}>, stm32u3::spi::master_config{.prescaler=(stm32u3::spi::prescaler)1073741824, .phase=(stm32u3::spi::phase)16777216, .polarity=(stm32u3::spi::polarity)0, .datasize=(stm32u3::spi::datasize)7, .nss=(stm32u3::spi::nss_mode)67108864, .drdy=(stm32u3::spi::drdy_level)0}>::dummy_tx_byte_
-                         0x800'21ae     0x1  Data  Wk  main.o [1]
+                         0x800'2146     0x1  Data  Wk  main.o [1]
 stm32u3::spi::master<stm32u3::spi::spi1, stm32u3::gpio::pin<stm32u3::gpio::port_a, (unsigned int)1, stm32u3::gpio::pin_config{.mode=(stm32u3::gpio::mode)2, .speed=(stm32u3::gpio::speed)3, .af=(unsigned char)5}>, stm32u3::gpio::pin<stm32u3::gpio::port_b, (unsigned int)4, stm32u3::gpio::pin_config{.mode=(stm32u3::gpio::mode)2, .speed=(stm32u3::gpio::speed)3, .pull=(stm32u3::gpio::pull)1, .af=(unsigned char)5}>, stm32u3::gpio::pin<stm32u3::gpio::port_b, (unsigned int)5, stm32u3::gpio::pin_config{.mode=(stm32u3::gpio::mode)2, .speed=(stm32u3::gpio::speed)3, .af=(unsigned char)5}>, stm32u3::gpio::pin<stm32u3::gpio::port_a, (unsigned int)15, stm32u3::gpio::pin_config{.mode=(stm32u3::gpio::mode)1, .speed=(stm32u3::gpio::speed)3}>, stm32u3::gpio::pin<stm32u3::gpio::port_a, (unsigned int)2, stm32u3::gpio::pin_config{.mode=(stm32u3::gpio::mode)0, .exti=(stm32u3::gpio::exti_mode)1, .trigger=(stm32u3::gpio::exti_trigger)2}>, stm32u3::spi::master_config{.prescaler=(stm32u3::spi::prescaler)1073741824, .phase=(stm32u3::spi::phase)16777216, .polarity=(stm32u3::spi::polarity)0, .datasize=(stm32u3::spi::datasize)7, .nss=(stm32u3::spi::nss_mode)67108864, .drdy=(stm32u3::spi::drdy_level)0}>::finish_dma(bool)
-                         0x800'3dc1    0x70  Code  Wk  main.o [1]
+                         0x800'3d3d    0x70  Code  Wk  main.o [1]
 stm32u3::spi::master<stm32u3::spi::spi1, stm32u3::gpio::pin<stm32u3::gpio::port_a, (unsigned int)1, stm32u3::gpio::pin_config{.mode=(stm32u3::gpio::mode)2, .speed=(stm32u3::gpio::speed)3, .af=(unsigned char)5}>, stm32u3::gpio::pin<stm32u3::gpio::port_b, (unsigned int)4, stm32u3::gpio::pin_config{.mode=(stm32u3::gpio::mode)2, .speed=(stm32u3::gpio::speed)3, .pull=(stm32u3::gpio::pull)1, .af=(unsigned char)5}>, stm32u3::gpio::pin<stm32u3::gpio::port_b, (unsigned int)5, stm32u3::gpio::pin_config{.mode=(stm32u3::gpio::mode)2, .speed=(stm32u3::gpio::speed)3, .af=(unsigned char)5}>, stm32u3::gpio::pin<stm32u3::gpio::port_a, (unsigned int)15, stm32u3::gpio::pin_config{.mode=(stm32u3::gpio::mode)1, .speed=(stm32u3::gpio::speed)3}>, stm32u3::gpio::pin<stm32u3::gpio::port_a, (unsigned int)2, stm32u3::gpio::pin_config{.mode=(stm32u3::gpio::mode)0, .exti=(stm32u3::gpio::exti_mode)1, .trigger=(stm32u3::gpio::exti_trigger)2}>, stm32u3::spi::master_config{.prescaler=(stm32u3::spi::prescaler)1073741824, .phase=(stm32u3::spi::phase)16777216, .polarity=(stm32u3::spi::polarity)0, .datasize=(stm32u3::spi::datasize)7, .nss=(stm32u3::spi::nss_mode)67108864, .drdy=(stm32u3::spi::drdy_level)0}>::init()
-                         0x800'2841   0x16c  Code  Wk  main.o [1]
+                         0x800'27dd   0x16c  Code  Wk  main.o [1]
 stm32u3::spi::master<stm32u3::spi::spi1, stm32u3::gpio::pin<stm32u3::gpio::port_a, (unsigned int)1, stm32u3::gpio::pin_config{.mode=(stm32u3::gpio::mode)2, .speed=(stm32u3::gpio::speed)3, .af=(unsigned char)5}>, stm32u3::gpio::pin<stm32u3::gpio::port_b, (unsigned int)4, stm32u3::gpio::pin_config{.mode=(stm32u3::gpio::mode)2, .speed=(stm32u3::gpio::speed)3, .pull=(stm32u3::gpio::pull)1, .af=(unsigned char)5}>, stm32u3::gpio::pin<stm32u3::gpio::port_b, (unsigned int)5, stm32u3::gpio::pin_config{.mode=(stm32u3::gpio::mode)2, .speed=(stm32u3::gpio::speed)3, .af=(unsigned char)5}>, stm32u3::gpio::pin<stm32u3::gpio::port_a, (unsigned int)15, stm32u3::gpio::pin_config{.mode=(stm32u3::gpio::mode)1, .speed=(stm32u3::gpio::speed)3}>, stm32u3::gpio::pin<stm32u3::gpio::port_a, (unsigned int)2, stm32u3::gpio::pin_config{.mode=(stm32u3::gpio::mode)0, .exti=(stm32u3::gpio::exti_mode)1, .trigger=(stm32u3::gpio::exti_trigger)2}>, stm32u3::spi::master_config{.prescaler=(stm32u3::spi::prescaler)1073741824, .phase=(stm32u3::spi::phase)16777216, .polarity=(stm32u3::spi::polarity)0, .datasize=(stm32u3::spi::datasize)7, .nss=(stm32u3::spi::nss_mode)67108864, .drdy=(stm32u3::spi::drdy_level)0}>::pending_rx_data_
-                        0x2000'1620     0x4  Data  Wk  main.o [1]
+                        0x2000'1634     0x4  Data  Wk  main.o [1]
 stm32u3::spi::master<stm32u3::spi::spi1, stm32u3::gpio::pin<stm32u3::gpio::port_a, (unsigned int)1, stm32u3::gpio::pin_config{.mode=(stm32u3::gpio::mode)2, .speed=(stm32u3::gpio::speed)3, .af=(unsigned char)5}>, stm32u3::gpio::pin<stm32u3::gpio::port_b, (unsigned int)4, stm32u3::gpio::pin_config{.mode=(stm32u3::gpio::mode)2, .speed=(stm32u3::gpio::speed)3, .pull=(stm32u3::gpio::pull)1, .af=(unsigned char)5}>, stm32u3::gpio::pin<stm32u3::gpio::port_b, (unsigned int)5, stm32u3::gpio::pin_config{.mode=(stm32u3::gpio::mode)2, .speed=(stm32u3::gpio::speed)3, .af=(unsigned char)5}>, stm32u3::gpio::pin<stm32u3::gpio::port_a, (unsigned int)15, stm32u3::gpio::pin_config{.mode=(stm32u3::gpio::mode)1, .speed=(stm32u3::gpio::speed)3}>, stm32u3::gpio::pin<stm32u3::gpio::port_a, (unsigned int)2, stm32u3::gpio::pin_config{.mode=(stm32u3::gpio::mode)0, .exti=(stm32u3::gpio::exti_mode)1, .trigger=(stm32u3::gpio::exti_trigger)2}>, stm32u3::spi::master_config{.prescaler=(stm32u3::spi::prescaler)1073741824, .phase=(stm32u3::spi::phase)16777216, .polarity=(stm32u3::spi::polarity)0, .datasize=(stm32u3::spi::datasize)7, .nss=(stm32u3::spi::nss_mode)67108864, .drdy=(stm32u3::spi::drdy_level)0}>::pending_size_
-                        0x2000'1654     0x2  Data  Wk  main.o [1]
+                        0x2000'1668     0x2  Data  Wk  main.o [1]
 stm32u3::spi::master<stm32u3::spi::spi1, stm32u3::gpio::pin<stm32u3::gpio::port_a, (unsigned int)1, stm32u3::gpio::pin_config{.mode=(stm32u3::gpio::mode)2, .speed=(stm32u3::gpio::speed)3, .af=(unsigned char)5}>, stm32u3::gpio::pin<stm32u3::gpio::port_b, (unsigned int)4, stm32u3::gpio::pin_config{.mode=(stm32u3::gpio::mode)2, .speed=(stm32u3::gpio::speed)3, .pull=(stm32u3::gpio::pull)1, .af=(unsigned char)5}>, stm32u3::gpio::pin<stm32u3::gpio::port_b, (unsigned int)5, stm32u3::gpio::pin_config{.mode=(stm32u3::gpio::mode)2, .speed=(stm32u3::gpio::speed)3, .af=(unsigned char)5}>, stm32u3::gpio::pin<stm32u3::gpio::port_a, (unsigned int)15, stm32u3::gpio::pin_config{.mode=(stm32u3::gpio::mode)1, .speed=(stm32u3::gpio::speed)3}>, stm32u3::gpio::pin<stm32u3::gpio::port_a, (unsigned int)2, stm32u3::gpio::pin_config{.mode=(stm32u3::gpio::mode)0, .exti=(stm32u3::gpio::exti_mode)1, .trigger=(stm32u3::gpio::exti_trigger)2}>, stm32u3::spi::master_config{.prescaler=(stm32u3::spi::prescaler)1073741824, .phase=(stm32u3::spi::phase)16777216, .polarity=(stm32u3::spi::polarity)0, .datasize=(stm32u3::spi::datasize)7, .nss=(stm32u3::spi::nss_mode)67108864, .drdy=(stm32u3::spi::drdy_level)0}>::pending_tx_data_
-                        0x2000'161c     0x4  Data  Wk  main.o [1]
+                        0x2000'1630     0x4  Data  Wk  main.o [1]
 stm32u3::spi::master<stm32u3::spi::spi1, stm32u3::gpio::pin<stm32u3::gpio::port_a, (unsigned int)1, stm32u3::gpio::pin_config{.mode=(stm32u3::gpio::mode)2, .speed=(stm32u3::gpio::speed)3, .af=(unsigned char)5}>, stm32u3::gpio::pin<stm32u3::gpio::port_b, (unsigned int)4, stm32u3::gpio::pin_config{.mode=(stm32u3::gpio::mode)2, .speed=(stm32u3::gpio::speed)3, .pull=(stm32u3::gpio::pull)1, .af=(unsigned char)5}>, stm32u3::gpio::pin<stm32u3::gpio::port_b, (unsigned int)5, stm32u3::gpio::pin_config{.mode=(stm32u3::gpio::mode)2, .speed=(stm32u3::gpio::speed)3, .af=(unsigned char)5}>, stm32u3::gpio::pin<stm32u3::gpio::port_a, (unsigned int)15, stm32u3::gpio::pin_config{.mode=(stm32u3::gpio::mode)1, .speed=(stm32u3::gpio::speed)3}>, stm32u3::gpio::pin<stm32u3::gpio::port_a, (unsigned int)2, stm32u3::gpio::pin_config{.mode=(stm32u3::gpio::mode)0, .exti=(stm32u3::gpio::exti_mode)1, .trigger=(stm32u3::gpio::exti_trigger)2}>, stm32u3::spi::master_config{.prescaler=(stm32u3::spi::prescaler)1073741824, .phase=(stm32u3::spi::phase)16777216, .polarity=(stm32u3::spi::polarity)0, .datasize=(stm32u3::spi::datasize)7, .nss=(stm32u3::spi::nss_mode)67108864, .drdy=(stm32u3::spi::drdy_level)0}>::start_dma_fn_
-                        0x2000'1624     0x4  Data  Wk  main.o [1]
+                        0x2000'1638     0x4  Data  Wk  main.o [1]
 stm32u3::spi::master<stm32u3::spi::spi1, stm32u3::gpio::pin<stm32u3::gpio::port_a, (unsigned int)1, stm32u3::gpio::pin_config{.mode=(stm32u3::gpio::mode)2, .speed=(stm32u3::gpio::speed)3, .af=(unsigned char)5}>, stm32u3::gpio::pin<stm32u3::gpio::port_b, (unsigned int)4, stm32u3::gpio::pin_config{.mode=(stm32u3::gpio::mode)2, .speed=(stm32u3::gpio::speed)3, .pull=(stm32u3::gpio::pull)1, .af=(unsigned char)5}>, stm32u3::gpio::pin<stm32u3::gpio::port_b, (unsigned int)5, stm32u3::gpio::pin_config{.mode=(stm32u3::gpio::mode)2, .speed=(stm32u3::gpio::speed)3, .af=(unsigned char)5}>, stm32u3::gpio::pin<stm32u3::gpio::port_a, (unsigned int)15, stm32u3::gpio::pin_config{.mode=(stm32u3::gpio::mode)1, .speed=(stm32u3::gpio::speed)3}>, stm32u3::gpio::pin<stm32u3::gpio::port_a, (unsigned int)2, stm32u3::gpio::pin_config{.mode=(stm32u3::gpio::mode)0, .exti=(stm32u3::gpio::exti_mode)1, .trigger=(stm32u3::gpio::exti_trigger)2}>, stm32u3::spi::master_config{.prescaler=(stm32u3::spi::prescaler)1073741824, .phase=(stm32u3::spi::phase)16777216, .polarity=(stm32u3::spi::polarity)0, .datasize=(stm32u3::spi::datasize)7, .nss=(stm32u3::spi::nss_mode)67108864, .drdy=(stm32u3::spi::drdy_level)0}>::transmit(std::span<unsigned char const, (unsigned int)4294967295>, unsigned int)
-                         0x800'56b1    0xb8  Code  Wk  main.o [1]
+                         0x800'56c9    0xb8  Code  Wk  main.o [1]
 stm32u3::spi::master<stm32u3::spi::spi1, stm32u3::gpio::pin<stm32u3::gpio::port_a, (unsigned int)1, stm32u3::gpio::pin_config{.mode=(stm32u3::gpio::mode)2, .speed=(stm32u3::gpio::speed)3, .af=(unsigned char)5}>, stm32u3::gpio::pin<stm32u3::gpio::port_b, (unsigned int)4, stm32u3::gpio::pin_config{.mode=(stm32u3::gpio::mode)2, .speed=(stm32u3::gpio::speed)3, .pull=(stm32u3::gpio::pull)1, .af=(unsigned char)5}>, stm32u3::gpio::pin<stm32u3::gpio::port_b, (unsigned int)5, stm32u3::gpio::pin_config{.mode=(stm32u3::gpio::mode)2, .speed=(stm32u3::gpio::speed)3, .af=(unsigned char)5}>, stm32u3::gpio::pin<stm32u3::gpio::port_a, (unsigned int)15, stm32u3::gpio::pin_config{.mode=(stm32u3::gpio::mode)1, .speed=(stm32u3::gpio::speed)3}>, stm32u3::gpio::pin<stm32u3::gpio::port_a, (unsigned int)2, stm32u3::gpio::pin_config{.mode=(stm32u3::gpio::mode)0, .exti=(stm32u3::gpio::exti_mode)1, .trigger=(stm32u3::gpio::exti_trigger)2}>, stm32u3::spi::master_config{.prescaler=(stm32u3::spi::prescaler)1073741824, .phase=(stm32u3::spi::phase)16777216, .polarity=(stm32u3::spi::polarity)0, .datasize=(stm32u3::spi::datasize)7, .nss=(stm32u3::spi::nss_mode)67108864, .drdy=(stm32u3::spi::drdy_level)0}>::transmit_receive(std::span<unsigned char const, (unsigned int)4294967295>, std::span<unsigned char, (unsigned int)4294967295>, unsigned int)
-                         0x800'5769    0xe0  Code  Wk  main.o [1]
+                         0x800'5781    0xe0  Code  Wk  main.o [1]
 stm32u3::spi::master<stm32u3::spi::spi1, stm32u3::gpio::pin<stm32u3::gpio::port_a, (unsigned int)1, stm32u3::gpio::pin_config{.mode=(stm32u3::gpio::mode)2, .speed=(stm32u3::gpio::speed)3, .af=(unsigned char)5}>, stm32u3::gpio::pin<stm32u3::gpio::port_b, (unsigned int)4, stm32u3::gpio::pin_config{.mode=(stm32u3::gpio::mode)2, .speed=(stm32u3::gpio::speed)3, .pull=(stm32u3::gpio::pull)1, .af=(unsigned char)5}>, stm32u3::gpio::pin<stm32u3::gpio::port_b, (unsigned int)5, stm32u3::gpio::pin_config{.mode=(stm32u3::gpio::mode)2, .speed=(stm32u3::gpio::speed)3, .af=(unsigned char)5}>, stm32u3::gpio::pin<stm32u3::gpio::port_a, (unsigned int)15, stm32u3::gpio::pin_config{.mode=(stm32u3::gpio::mode)1, .speed=(stm32u3::gpio::speed)3}>, stm32u3::gpio::pin<stm32u3::gpio::port_a, (unsigned int)2, stm32u3::gpio::pin_config{.mode=(stm32u3::gpio::mode)0, .exti=(stm32u3::gpio::exti_mode)1, .trigger=(stm32u3::gpio::exti_trigger)2}>, stm32u3::spi::master_config{.prescaler=(stm32u3::spi::prescaler)1073741824, .phase=(stm32u3::spi::phase)16777216, .polarity=(stm32u3::spi::polarity)0, .datasize=(stm32u3::spi::datasize)7, .nss=(stm32u3::spi::nss_mode)67108864, .drdy=(stm32u3::spi::drdy_level)0}>::waiting_drdy_
-                        0x2000'1658     0x1  Data  Wk  main.o [1]
+                        0x2000'166c     0x1  Data  Wk  main.o [1]
 stm32u3::swo::OStream<(unsigned char)0>& stm32u3::swo::OStream<(unsigned char)0>::operator <<<unsigned int>(unsigned int)
-                         0x800'2791    0xb0  Code  Wk  main.o [1]
+                         0x800'272d    0xb0  Code  Wk  main.o [1]
 stm32u3::swo::OStream<(unsigned char)0>::operator <<(stm32u3::swo::HexTag)
-                         0x800'33d1    0x90  Code  Wk  main.o [1]
+                         0x800'336d    0x90  Code  Wk  main.o [1]
 stm32u3::swo::Stimulus<(unsigned char)0>::wait_port()
-                         0x800'4401    0x3e  Code  Wk  main.o [1]
+                         0x800'437d    0x3e  Code  Wk  main.o [1]
 stm32u3::swo::Stimulus<(unsigned char)0>::write(void const *, unsigned int)
-                         0x800'2149    0x66  Code  Wk  main.o [1]
+                         0x800'20e1    0x66  Code  Wk  main.o [1]
 stm32u3::swo::format::utoa_hex(unsigned int, char *, bool)::string
-                         0x800'6e68    0x14  Data  Wk  main.o [1]
+                         0x800'6eac    0x14  Data  Wk  main.o [1]
 stm32u3::swo::format::utoa_hex(unsigned int, char *, bool)::string (instance 2)
-                         0x800'6e7c    0x14  Data  Wk  main.o [1]
+                         0x800'6ec0    0x14  Data  Wk  main.o [1]
 stm32u3::swo::stream<(unsigned char)0>
-                        0x2000'1656     0x1  Data  Wk  main.o [1]
-stm32u3::swo::swo_lock()
-                         0x800'36e5     0x2  Code  Wk  main.o [1]
-strlen                   0x800'2229          Code  Gb  strlen.o [5]
+                        0x2000'166a     0x1  Data  Wk  main.o [1]
+stm32u3::swo::swo_unlock()
+                         0x800'2729     0x2  Code  Wk  main.o [1]
+strlen                   0x800'21c1          Code  Gb  strlen.o [5]
 void stm32u3::fdcan::Driver<stm32u3::fdcan::Fdcan1Instance, (unsigned int)8>::drain<(unsigned int)0>()
-                         0x800'3e85    0xc4  Code  Wk  main.o [1]
+                         0x800'3e01    0xc4  Code  Wk  main.o [1]
 void stm32u3::fdcan::Driver<stm32u3::fdcan::Fdcan1Instance, (unsigned int)8>::drain<(unsigned int)1>()
-                         0x800'3f49    0xc4  Code  Wk  main.o [1]
+                         0x800'3ec5    0xc4  Code  Wk  main.o [1]
 void stm32u3::spi::master<stm32u3::spi::spi1, stm32u3::gpio::pin<stm32u3::gpio::port_a, (unsigned int)1, stm32u3::gpio::pin_config{.mode=(stm32u3::gpio::mode)2, .speed=(stm32u3::gpio::speed)3, .af=(unsigned char)5}>, stm32u3::gpio::pin<stm32u3::gpio::port_b, (unsigned int)4, stm32u3::gpio::pin_config{.mode=(stm32u3::gpio::mode)2, .speed=(stm32u3::gpio::speed)3, .pull=(stm32u3::gpio::pull)1, .af=(unsigned char)5}>, stm32u3::gpio::pin<stm32u3::gpio::port_b, (unsigned int)5, stm32u3::gpio::pin_config{.mode=(stm32u3::gpio::mode)2, .speed=(stm32u3::gpio::speed)3, .af=(unsigned char)5}>, stm32u3::gpio::pin<stm32u3::gpio::port_a, (unsigned int)15, stm32u3::gpio::pin_config{.mode=(stm32u3::gpio::mode)1, .speed=(stm32u3::gpio::speed)3}>, stm32u3::gpio::pin<stm32u3::gpio::port_a, (unsigned int)2, stm32u3::gpio::pin_config{.mode=(stm32u3::gpio::mode)0, .exti=(stm32u3::gpio::exti_mode)1, .trigger=(stm32u3::gpio::exti_trigger)2}>, stm32u3::spi::master_config{.prescaler=(stm32u3::spi::prescaler)1073741824, .phase=(stm32u3::spi::phase)16777216, .polarity=(stm32u3::spi::polarity)0, .datasize=(stm32u3::spi::datasize)7, .nss=(stm32u3::spi::nss_mode)67108864, .drdy=(stm32u3::spi::drdy_level)0}>::start_dma_impl<stm32u3::gpdma::config{.request=(unsigned int)7, .dir=(stm32u3::gpdma::direction)1, .src_width=(stm32u3::gpdma::width)0, .dst_width=(stm32u3::gpdma::width)0, .src_inc=(stm32u3::gpdma::increment)1, .dst_inc=(stm32u3::gpdma::increment)0, .prio=(stm32u3::gpdma::priority)1}, stm32u3::gpdma::config{.request=(unsigned int)6, .dir=(stm32u3::gpdma::direction)2, .src_width=(stm32u3::gpdma::width)0, .dst_width=(stm32u3::gpdma::width)0, .src_inc=(stm32u3::gpdma::increment)0, .dst_inc=(stm32u3::gpdma::increment)1, .prio=(stm32u3::gpdma::priority)1}>()
-                         0x800'6585   0x160  Code  Wk  main.o [1]
+                         0x800'6589   0x160  Code  Wk  main.o [1]
 
 
 [1] = C:\Documents\IAREWARM\thermomodule_without_trustzone\Debug\Obj
@@ -713,9 +717,9 @@ void stm32u3::spi::master<stm32u3::spi::spi1, stm32u3::gpio::pin<stm32u3::gpio::
 [5] = rt7M_tl.a
 [6] = shb_l.a
 
-  26'128 bytes of readonly  code memory
-   2'414 bytes of readonly  data memory
-   6'757 bytes of readwrite data memory
+  26'152 bytes of readonly  code memory
+   2'458 bytes of readonly  data memory
+   9'849 bytes of readwrite data memory
 
 Errors: none
 Warnings: none
