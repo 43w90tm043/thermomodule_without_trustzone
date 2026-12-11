@@ -8,6 +8,7 @@
 #include <cstring>
 #include <optional>
 #include <span>
+#include "crc.h"  
 
 namespace app
 {
@@ -29,7 +30,6 @@ class flash_log
     static constexpr uint32_t per_page    = 256U / rec_size;
     static constexpr uint32_t queue_size  = 16U;      // ~6 с при 2.5 SPS
     static constexpr uint32_t timeout_ms  = 1000U;
-    static constexpr uint32_t magic       = 0x544C4F47U;
 
     static_assert(Base % sector_size == 0U);
     static_assert(Size != 0U && Size % sector_size == 0U);
@@ -172,7 +172,15 @@ private:
 
     [[nodiscard]] static uint32_t checksum(const log_record& r) noexcept
     {
-        return magic ^ r.index ^ r.time_ms ^ std::bit_cast<uint32_t>(r.celsius);
+        const std::array<uint32_t, 3> words{
+            r.index, r.time_ms, std::bit_cast<uint32_t>(r.celsius)};
+
+        const uint32_t primask = __get_PRIMASK();
+        __disable_irq();
+        const uint32_t crc =
+            stm32u3::crc::peripheral::calculate(std::span<const uint32_t>{words});
+        __set_PRIMASK(primask);
+        return crc;
     }
 
     [[nodiscard]] static bool valid(const log_record& r, uint32_t index) noexcept

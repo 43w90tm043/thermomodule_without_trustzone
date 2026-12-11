@@ -718,6 +718,8 @@ int main()
     clock::dwt_init();
     clock::systick_init<1000>();
     
+    crc::peripheral::init(crc::crc32);
+    
     NVIC_SetPriority(GPDMA1_Channel9_IRQn, 5);
     NVIC_EnableIRQ(GPDMA1_Channel9_IRQn);
       if (const auto e = flash::init(); e == w25q::error::ok)
