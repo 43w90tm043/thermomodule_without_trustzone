@@ -394,7 +394,7 @@ static void fdcan_pins_init()
     return fdcan::make_frame(
         frame.id,
         std::span<const uint8_t>{&frame.data[0], static_cast<std::size_t>(frame.length)},
-        fdcan::BitRateSwitch::Off);
+        fdcan::BitRateSwitch::On);
 }
 
 using HcanProtocol = hcan::Protocol<4096, 1>;
@@ -747,7 +747,7 @@ int main()
     const fdcan::Config can_cfg{
         .timing = {
             .nominal = {.prescaler = 4, .sjw = 4, .seg1 = 17, .seg2 = 6},
-            .data    = {.prescaler = 1, .sjw = 6, .seg1 = 17, .seg2 = 6}},
+            .data    = {.prescaler = 2, .sjw = 6, .seg1 = 17, .seg2 = 6}}, //ЗАМЕНИТЬ ПРЕСКЕЙЛЕР НА 1 В РЕАЛЬНОМ ПРОЕКТЕ 
         .mode = fdcan::Mode::Normal};
 
     if (const auto e = fdcan::Fdcan1::init(can_cfg); e != fdcan::Error::Ok)
@@ -755,12 +755,12 @@ int main()
         swo::out << "fdcan init failed, err=" << static_cast<uint32_t>(e) << "\r\n";
     }
 
-    //wdg::Iwdg::init<
-            //wdg::IwdgPrescaler::div256,
-            //4095,
-            //4095,
-            //100,
-            //wdg::Ewi::enable>();
+    wdg::Iwdg::init<
+            wdg::IwdgPrescaler::div256,
+            4095,
+            4095,
+            100,
+            wdg::Ewi::enable>();
 
     while (true)
     {
@@ -768,7 +768,7 @@ int main()
             service_can();
             g_hcan.tick(clock::millis().count(), k_hcan_tick_period_ms);
             g_control.poll(static_cast<uint32_t>(clock::millis().count()));
-           // wdg::Iwdg::refresh();
+            wdg::Iwdg::refresh();
             __disable_irq();
             if (!g_control.needs_cpu()) { __WFI(); }
             __enable_irq();

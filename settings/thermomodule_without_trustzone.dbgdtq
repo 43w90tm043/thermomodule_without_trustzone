@@ -75,12 +75,12 @@
         <WIN_TIMELINE_GRAPH />
         <WIN_EXCEPTION_VIEWER>
             <col-names>
-                <item>HardFault exception.</item>
+                <item>_I0</item>
             </col-names>
             <col-widths>
                 <item>800</item>
             </col-widths>
         </WIN_EXCEPTION_VIEWER>
     </WindowStorage>
-    <VisibleWindows>WIN_CALL_STACK WIN_DEBUG_LOG WIN_EXCEPTION_VIEWER WIN_TERM_IO WIN_WORKSPACE</VisibleWindows>
+    <VisibleWindows>WIN_DEBUG_LOG WIN_DISASSEMBLY WIN_EXCEPTION_VIEWER WIN_TERM_IO WIN_WORKSPACE</VisibleWindows>
 </Project>
